@@ -47,10 +47,10 @@ def list_case_ids() -> list[str]:
     return sorted(p.name for p in CASES_DIR.iterdir() if (p / "case.json").is_file())
 
 
-def load_case(claim_id: str) -> CaseFile:
+def load_case(claim_id: str, cases_dir: Path = CASES_DIR) -> CaseFile:
     if not CLAIM_ID_PATTERN.match(claim_id):
         raise ValueError(f"invalid claim id: {claim_id!r}")
-    return CaseFile.model_validate_json((CASES_DIR / claim_id / "case.json").read_text(encoding="utf-8"))
+    return CaseFile.model_validate_json((cases_dir / claim_id / "case.json").read_text(encoding="utf-8"))
 
 
 def extract_pages(pdf_path: Path) -> list[str] | None:
@@ -65,10 +65,15 @@ def extract_pages(pdf_path: Path) -> list[str] | None:
     return pages
 
 
-def normalize(text: str) -> str:
-    """Normalise text for quote matching: Unicode NFC, no soft hyphens, collapsed whitespace, casefold."""
+def squash(text: str) -> str:
+    """Unicode NFC, no soft hyphens, whitespace (incl. line breaks) collapsed to single spaces."""
     text = unicodedata.normalize("NFC", text).replace("­", "")
-    return re.sub(r"\s+", " ", text).strip().casefold()
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def normalize(text: str) -> str:
+    """Normalise text for quote matching: squash() plus case-insensitive comparison."""
+    return squash(text).casefold()
 
 
 def load_policy() -> dict:

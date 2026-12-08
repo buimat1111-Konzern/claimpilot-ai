@@ -387,3 +387,13 @@ Stand Phase 1:
 8. **Ground Truth:** Das Feld `critical` markiert die Fälle, in denen eine falsche Freigabe Geld auszahlen würde, das nicht geschuldet ist (005–010).
 9. **SDK:** Installiert ist `anthropic` 2.18.0. Die API-Aufrufe in Phase 3 werden gegen das installierte SDK geprüft.
 10. **Git:** Die Identität ist ein lokaler Platzhalter (`ClaimPilot Developer`). Vor einer Veröffentlichung wird sie durch deine echte ersetzt.
+
+Stand Phase 2:
+
+11. **Fehlende Fakten als offene Punkte:** Neuer ID-Typ `MISSING_FACT:<key>`. Fehlt ein belegter Deckungsfakt, kann `REQUEST_DOCUMENTS` ihn anfordern. Bei REQUEST_INFORMATION gibt es dadurch immer etwas Anforderbares, und das Abschluss-Gate wird nicht zur Sackgasse.
+12. **Unlesbare Dokumente:** Jedes unlesbare Dokument ergibt `UNREADABLE_DOC:<doc_id>` und damit REQUEST_INFORMATION, nicht nur ein unlesbares Pflichtdokument. Grund: Was nicht lesbar ist, kann entscheidend sein.
+13. **Rechnungspositionen:** Python prüft den Betrag jeder Position gegen ihr Zitat. Die Beschreibung ist nur eine Beschriftung. Ein falsch gedeuteter Betrag (z. B. Stundensatz statt Positionssumme) ergibt CONFIRMED_ERROR, also eine Anforderung und keine Zahlung.
+14. **Invariante, zusätzliche Bedingung `REJECTED_FACT_PRESENT`:** Eine Freigabe wird auch dann blockiert, wenn zu einem entscheidungsrelevanten Fakt ein abgelehnter Beleg vorliegt.
+15. **Haftung veraltet mit:** `LiabilityResult` hat ein `stale`-Feld. Es wird zusammen mit der Bewertung ungültig.
+16. **Widerspruch vor Ausschluss:** Ein Konflikt (zwei Werte oder Tripwire) hat Vorrang vor einem Ausschluss. Fall 008 wird deshalb nicht abgelehnt, sondern menschlich geprüft.
+17. **Tests:** Hilfsfunktionen liegen in `tests/helpers.py`. `pyproject.toml` bindet sie über `pythonpath = ["tests"]` ein.
