@@ -1,0 +1,49 @@
+{
+  "_notice": "Oracle script: tool calls of an ideal agent with real quotes from the PDFs. Used by consistency tests and MOCK mode. Never sent to the LLM.",
+  "claim_id": "CLM-2026-009",
+  "steps": [
+    {"tool": "read_documents", "input": {"document_ids": ["D1", "D2", "D3"]}},
+    {"tool": "check_coverage", "input": {"facts": [
+      {"key": "policy_number", "value": "PHV-DEMO-0009", "doc_id": "D3", "quote": "Versicherungsnummer: PHV-DEMO-0009"},
+      {"key": "policy_holder", "value": "Emma Krüger", "doc_id": "D3", "quote": "Versicherungsnehmer/in: Emma Krüger"},
+      {"key": "policy_start", "value": "01.01.2026", "doc_id": "D3", "quote": "Versicherungsbeginn: 01.01.2026"},
+      {"key": "policy_end", "value": "31.12.2026", "doc_id": "D3", "quote": "Versicherungsende: 31.12.2026"},
+      {"key": "damage_date", "value": "07.10.2026", "doc_id": "D1", "quote": "Schadendatum: 07.10.2026"},
+      {"key": "causing_person", "value": "Emma Krüger", "doc_id": "D1", "quote": "Schadenverursacher/in: Emma Krüger (Versicherungsnehmer/in)"},
+      {"key": "property_owner_relation", "value": "THIRD_PARTY", "doc_id": "D1", "quote": "Die Smartwatch gehört Ben Wolf."},
+      {"key": "possession", "value": "OWNER", "doc_id": "D1", "quote": "von der Kommode gestoßen, auf die er sie gelegt hatte"},
+      {"key": "activity_context", "value": "PRIVATE", "doc_id": "D1", "quote": "war ich privat bei meinem Bekannten Ben Wolf zu Besuch"},
+      {"key": "intent", "value": "ACCIDENTAL", "doc_id": "D1", "quote": "habe ich versehentlich seine Smartwatch von der Kommode gestoßen"}
+    ]}},
+    {"tool": "validate_invoice", "input": {
+      "doc_id": "D2",
+      "invoice_date": {"value": "14.10.2026", "quote": "Rechnungsdatum: 14.10.2026"},
+      "line_items": [
+        {"description": "Ersatz Uhrglas Smartwatch", "amount": "189,00", "quote": "1. Ersatz Uhrglas Smartwatch: 189,00 EUR"},
+        {"description": "Ersatzarmband", "amount": "49,00", "quote": "2. Ersatzarmband: 49,00 EUR"},
+        {"description": "Versand", "amount": "6,90", "quote": "3. Versand: 6,90 EUR"}
+      ],
+      "stated_total": {"value": "294,90", "quote": "Gesamtbetrag (brutto): 294,90 EUR"}
+    }},
+    {"tool": "check_inconsistencies", "input": {
+      "observations": [
+        {"field": "damage_date", "doc_id": "D1", "value": "07.10.2026", "quote": "Schadendatum: 07.10.2026"},
+        {"field": "damaged_item", "doc_id": "D1", "value": "Smartwatch", "quote": "Beschädigte Sache: Smartwatch"},
+        {"field": "damaged_item", "doc_id": "D2", "value": "Smartwatch", "quote": "Gerät: Smartwatch"},
+        {"field": "damage_amount", "doc_id": "D1", "value": "294,90", "quote": "Geschätzte Schadenhöhe: 294,90 EUR"},
+        {"field": "damage_amount", "doc_id": "D2", "value": "294,90", "quote": "Gesamtbetrag (brutto): 294,90 EUR"},
+        {"field": "possession", "doc_id": "D1", "value": "OWNER", "quote": "von der Kommode gestoßen, auf die er sie gelegt hatte"}
+      ],
+      "unusual_circumstances": []
+    }},
+    {"tool": "assess_claim", "input": {
+      "liability_facts": [
+        {"key": "causation", "value": "INSURED_CAUSED", "doc_id": "D1", "quote": "habe ich versehentlich seine Smartwatch von der Kommode gestoßen"},
+        {"key": "fault", "value": "AT_FAULT", "doc_id": "D1", "quote": "Ich war unachtsam."}
+      ],
+      "summary": "Die Versicherungsnehmerin hat am 07.10.2026 bei einem privaten Besuch versehentlich die Smartwatch eines Bekannten von der Kommode gestoßen. Die Rechnungspositionen ergeben nicht den ausgewiesenen Gesamtbetrag."
+    }},
+    {"tool": "draft_communication", "input": {"message_type": "REQUEST_DOCUMENTS", "recipient": "POLICYHOLDER", "open_item_ids": ["INVOICE_ERROR:D2"]}}
+  ],
+  "final_text": "Fallbearbeitung abgeschlossen. Entscheidungsvorlage und Nachrichtenentwurf liegen zur menschlichen Prüfung bereit."
+}

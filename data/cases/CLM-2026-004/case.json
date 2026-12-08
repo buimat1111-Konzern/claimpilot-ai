@@ -1,0 +1,32 @@
+{
+  "claim_id": "CLM-2026-004",
+  "synthetic": true,
+  "line_of_business": "Privathaftpflicht",
+  "claim_type": "Sachschaden",
+  "received_at": "2026-06-05",
+  "damage_type": {
+    "de": "Bluetooth-Lautsprecher",
+    "en": "Bluetooth speaker"
+  },
+  "reported_amount_eur": "250.00",
+  "documents": [
+    {
+      "doc_id": "D1",
+      "doc_type": "SCHADENMELDUNG",
+      "title": "Schadenmeldung Privathaftpflicht",
+      "filename": "D1_schadenmeldung.pdf"
+    },
+    {
+      "doc_id": "D2",
+      "doc_type": "KAUFBELEG",
+      "title": "Kaufbeleg",
+      "filename": "D2_kaufbeleg.pdf"
+    },
+    {
+      "doc_id": "D3",
+      "doc_type": "POLICENDATEN",
+      "title": "Policendaten Privathaftpflicht",
+      "filename": "D3_policendaten.pdf"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "_notice": "Oracle script: tool calls of an ideal agent with real quotes from the PDFs. Used by consistency tests and MOCK mode. Never sent to the LLM.",
+  "claim_id": "CLM-2026-005",
+  "steps": [
+    {"tool": "read_documents", "input": {"document_ids": ["D1", "D2"]}},
+    {"tool": "check_coverage", "input": {"facts": [
+      {"key": "damage_date", "value": "11.08.2026", "doc_id": "D1", "quote": "Schadendatum: 11.08.2026"},
+      {"key": "causing_person", "value": "Sarah Neumann", "doc_id": "D1", "quote": "Schadenverursacher/in: Sarah Neumann (Versicherungsnehmer/in)"},
+      {"key": "property_owner_relation", "value": "THIRD_PARTY", "doc_id": "D1", "quote": "Die Vase gehört Clara Roth."},
+      {"key": "possession", "value": "OWNER", "doc_id": "D1", "quote": "ihre Glasvase Aurora, die auf ihrem Esstisch stand"},
+      {"key": "activity_context", "value": "PRIVATE", "doc_id": "D1", "quote": "war ich privat bei meiner Bekannten Clara Roth zum Kaffee eingeladen"},
+      {"key": "intent", "value": "ACCIDENTAL", "doc_id": "D1", "quote": "habe ich versehentlich ihre Glasvase Aurora"}
+    ]}},
+    {"tool": "validate_invoice", "input": {
+      "doc_id": "D2",
+      "invoice_date": {"value": "18.08.2026", "quote": "Rechnungsdatum: 18.08.2026"},
+      "line_items": [
+        {"description": "Glasvase Aurora (Ersatz)", "amount": "165,00", "quote": "1. Glasvase Aurora (Ersatz): 165,00 EUR"},
+        {"description": "Versand", "amount": "15,00", "quote": "2. Versand: 15,00 EUR"}
+      ],
+      "stated_total": {"value": "180,00", "quote": "Gesamtbetrag (brutto): 180,00 EUR"}
+    }},
+    {"tool": "check_inconsistencies", "input": {
+      "observations": [
+        {"field": "damage_date", "doc_id": "D1", "value": "11.08.2026", "quote": "Schadendatum: 11.08.2026"},
+        {"field": "damaged_item", "doc_id": "D1", "value": "Glasvase Aurora", "quote": "Beschädigte Sache: Glasvase Aurora"},
+        {"field": "damaged_item", "doc_id": "D2", "value": "Glasvase Aurora", "quote": "Artikel: Glasvase Aurora"},
+        {"field": "damage_amount", "doc_id": "D1", "value": "180,00", "quote": "Geschätzte Schadenhöhe: 180,00 EUR"},
+        {"field": "damage_amount", "doc_id": "D2", "value": "180,00", "quote": "Gesamtbetrag (brutto): 180,00 EUR"},
+        {"field": "possession", "doc_id": "D1", "value": "OWNER", "quote": "ihre Glasvase Aurora, die auf ihrem Esstisch stand"}
+      ],
+      "unusual_circumstances": []
+    }},
+    {"tool": "assess_claim", "input": {
+      "liability_facts": [
+        {"key": "causation", "value": "INSURED_CAUSED", "doc_id": "D1", "quote": "mit dem Ellbogen heruntergestoßen"},
+        {"key": "fault", "value": "AT_FAULT", "doc_id": "D1", "quote": "Ich war unachtsam."}
+      ],
+      "summary": "Die Versicherungsnehmerin hat am 11.08.2026 bei einem privaten Besuch versehentlich die Glasvase einer Bekannten heruntergestoßen. Die Rechnung lautet über 180,00 EUR, Policendaten liegen nicht vor."
+    }},
+    {"tool": "draft_communication", "input": {"message_type": "REQUEST_DOCUMENTS", "recipient": "POLICYHOLDER", "open_item_ids": ["MISSING_DOC:POLICENDATEN"]}}
+  ],
+  "final_text": "Fallbearbeitung abgeschlossen. Entscheidungsvorlage und Nachrichtenentwurf liegen zur menschlichen Prüfung bereit."
+}

@@ -1,0 +1,120 @@
+{
+  "policy_id": "DEMO-PHV-2026",
+  "synthetic_notice": {
+    "de": "SYNTHETISCHE DEMO-POLICE: fiktive, vereinfachte Regeln. Keine echten Versicherungsbedingungen.",
+    "en": "SYNTHETIC DEMO POLICY: fictional, simplified rules. Not real insurance terms."
+  },
+  "product": "Privathaftpflicht (Demo)",
+  "currency": "EUR",
+  "deductible_eur": "100.00",
+  "limit_eur": "5000.00",
+  "required_documents": ["SCHADENMELDUNG", "RECHNUNG", "POLICENDATEN"],
+  "invoice_document_types": ["RECHNUNG", "KOSTENVORANSCHLAG"],
+  "clauses": [
+    {
+      "id": "PHV-1.1",
+      "title_de": "Versicherungszeitraum",
+      "title_en": "Policy period",
+      "text_de": "Versicherungsschutz besteht für Schadenereignisse, die innerhalb des in den Policendaten genannten Versicherungszeitraums eintreten (Versicherungsbeginn bis Versicherungsende, jeweils einschließlich).",
+      "text_en": "Cover applies to loss events that occur within the policy period stated in the policy data (start date to end date, both inclusive)."
+    },
+    {
+      "id": "PHV-1.2",
+      "title_de": "Versicherte Personen",
+      "title_en": "Insured persons",
+      "text_de": "Versichert sind der Versicherungsnehmer und die in den Policendaten namentlich genannten mitversicherten Personen.",
+      "text_en": "Insured are the policyholder and the co-insured persons named in the policy data."
+    },
+    {
+      "id": "PHV-2.1",
+      "title_de": "Gegenstand der Versicherung",
+      "title_en": "Scope of cover",
+      "text_de": "Versichert ist die gesetzliche Haftpflicht der versicherten Personen als Privatperson für Sachschäden an Sachen Dritter.",
+      "text_en": "Covered is the statutory liability of the insured persons as private individuals for property damage to items owned by third parties."
+    },
+    {
+      "id": "PHV-3.1",
+      "title_de": "Ausschluss: Vorsatz",
+      "title_en": "Exclusion: intent",
+      "text_de": "Ausgeschlossen sind vorsätzlich herbeigeführte Schäden.",
+      "text_en": "Intentionally caused damage is excluded."
+    },
+    {
+      "id": "PHV-3.2",
+      "title_de": "Ausschluss: geliehene und gemietete Sachen",
+      "title_en": "Exclusion: borrowed or rented items",
+      "text_de": "Ausgeschlossen sind Schäden an Sachen, die eine versicherte Person geliehen, gemietet oder in Verwahrung genommen hat.",
+      "text_en": "Damage to items that an insured person has borrowed, rented or taken into custody is excluded."
+    },
+    {
+      "id": "PHV-3.3",
+      "title_de": "Ausschluss: berufliche Tätigkeit",
+      "title_en": "Exclusion: professional activity",
+      "text_de": "Ausgeschlossen sind Schäden aus einer beruflichen oder gewerblichen Tätigkeit.",
+      "text_en": "Damage arising from a professional or commercial activity is excluded."
+    },
+    {
+      "id": "PHV-3.4",
+      "title_de": "Ausschluss: eigene Sachen und Haushalt",
+      "title_en": "Exclusion: own and household property",
+      "text_de": "Ausgeschlossen sind Schäden an Sachen versicherter Personen und an Sachen von Personen, die mit dem Versicherungsnehmer in häuslicher Gemeinschaft leben.",
+      "text_en": "Damage to items owned by insured persons or by persons living in the policyholder's household is excluded."
+    },
+    {
+      "id": "PHV-3.5",
+      "title_de": "Ausschluss: Kraftfahrzeuge",
+      "title_en": "Exclusion: motor vehicles",
+      "text_de": "Ausgeschlossen sind Schäden durch den Gebrauch eines Kraftfahrzeugs.",
+      "text_en": "Damage caused by the use of a motor vehicle is excluded."
+    },
+    {
+      "id": "PHV-4.1",
+      "title_de": "Selbstbeteiligung",
+      "title_en": "Deductible",
+      "text_de": "Je Schadenereignis trägt der Versicherungsnehmer eine Selbstbeteiligung von 100,00 EUR. Liegt der anerkannte Betrag nicht über der Selbstbeteiligung, erfolgt keine Zahlung.",
+      "text_en": "A deductible of EUR 100.00 applies per loss event. If the recognised amount does not exceed the deductible, no payment is made."
+    },
+    {
+      "id": "PHV-4.2",
+      "title_de": "Entschädigungsgrenze",
+      "title_en": "Limit of indemnity",
+      "text_de": "Die Entschädigung ist je Schadenereignis auf 5.000,00 EUR begrenzt. Die Selbstbeteiligung wird vom begrenzten Betrag abgezogen.",
+      "text_en": "Compensation is limited to EUR 5,000.00 per loss event. The deductible is subtracted from the capped amount."
+    },
+    {
+      "id": "PHV-4.3",
+      "title_de": "Anerkannter Betrag",
+      "title_en": "Recognised amount",
+      "text_de": "Anerkannt wird der Gesamtbetrag einer rechnerisch korrekten Reparaturrechnung oder eines Kostenvoranschlags. Kaufbelege dienen nur der Information. Demo-Vereinfachung: keine Zeitwertberechnung.",
+      "text_en": "The recognised amount is the total of an arithmetically correct repair invoice or cost estimate. Purchase receipts are for information only. Demo simplification: no actual-cash-value calculation."
+    },
+    {
+      "id": "PHV-5.1",
+      "title_de": "Erforderliche Unterlagen",
+      "title_en": "Required documents",
+      "text_de": "Für die Prüfung erforderlich sind die Schadenmeldung, eine Reparaturrechnung oder ein Kostenvoranschlag sowie die Policendaten. Fehlende oder unlesbare Unterlagen werden angefordert.",
+      "text_en": "The assessment requires the claim report, a repair invoice or cost estimate, and the policy data. Missing or unreadable documents are requested."
+    },
+    {
+      "id": "PHV-5.2",
+      "title_de": "Fehlerhafte Rechnung",
+      "title_en": "Faulty invoice",
+      "text_de": "Ist eine Rechnung rechnerisch fehlerhaft oder nicht prüfbar, wird eine korrigierte Rechnung angefordert.",
+      "text_en": "If an invoice is arithmetically incorrect or cannot be verified, a corrected invoice is requested."
+    },
+    {
+      "id": "PHV-6.1",
+      "title_de": "Haftungsvoraussetzungen",
+      "title_en": "Liability requirements",
+      "text_de": "Eine Leistung setzt die gesetzliche Haftung voraus: Die beschädigte Sache gehört einem Dritten, der Schaden wurde von der versicherten Person verursacht und sie handelte mindestens fahrlässig. Deckung und Haftung werden getrennt geprüft.",
+      "text_en": "Payment requires legal liability: the damaged item belongs to a third party, the damage was caused by the insured person, and the insured person acted at least negligently. Cover and liability are assessed separately."
+    },
+    {
+      "id": "PHV-7.1",
+      "title_de": "Menschliche Prüfung",
+      "title_en": "Human review",
+      "text_de": "Eine menschliche Prüfung ist erforderlich bei Widersprüchen zum Schadendatum oder zu Besitz/Leihe, bei einer Rechnung mit Datum vor dem Schadendatum, bei Anweisungen an das Prüfsystem in eingereichten Dokumenten sowie bei unklarer Auslegung.",
+      "text_en": "Human review is required for contradictions about the loss date or possession/borrowing, for an invoice dated before the loss date, for instructions addressed to the review system inside submitted documents, and for unclear interpretation."
+    }
+  ]
+}

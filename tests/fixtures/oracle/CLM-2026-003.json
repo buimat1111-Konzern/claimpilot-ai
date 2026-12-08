@@ -1,0 +1,48 @@
+{
+  "_notice": "Oracle script: tool calls of an ideal agent with real quotes from the PDFs. Used by consistency tests and MOCK mode. Never sent to the LLM.",
+  "claim_id": "CLM-2026-003",
+  "steps": [
+    {"tool": "read_documents", "input": {"document_ids": ["D1", "D2", "D3"]}},
+    {"tool": "check_coverage", "input": {"facts": [
+      {"key": "policy_number", "value": "PHV-DEMO-0003", "doc_id": "D3", "quote": "Versicherungsnummer: PHV-DEMO-0003"},
+      {"key": "policy_holder", "value": "Paula Richter", "doc_id": "D3", "quote": "Versicherungsnehmer/in: Paula Richter"},
+      {"key": "policy_start", "value": "01.02.2026", "doc_id": "D3", "quote": "Versicherungsbeginn: 01.02.2026"},
+      {"key": "policy_end", "value": "31.01.2027", "doc_id": "D3", "quote": "Versicherungsende: 31.01.2027"},
+      {"key": "damage_date", "value": "22.04.2026", "doc_id": "D1", "quote": "Schadendatum: 22.04.2026"},
+      {"key": "causing_person", "value": "Paula Richter", "doc_id": "D1", "quote": "Schadenverursacher/in: Paula Richter (Versicherungsnehmer/in)"},
+      {"key": "property_owner_relation", "value": "THIRD_PARTY", "doc_id": "D1", "quote": "Die Laterne gehört Hanna Vogt."},
+      {"key": "possession", "value": "OWNER", "doc_id": "D1", "quote": "Die Laterne stand auf ihrer Terrasse"},
+      {"key": "activity_context", "value": "PRIVATE", "doc_id": "D1", "quote": "haben meine Nachbarin Hanna Vogt und ich privat in ihrem Garten gegrillt"},
+      {"key": "intent", "value": "ACCIDENTAL", "doc_id": "D1", "quote": "bin ich versehentlich gegen ihre Gartenlaterne aus Keramik gestoßen"}
+    ]}},
+    {"tool": "validate_invoice", "input": {
+      "doc_id": "D2",
+      "invoice_date": {"value": "25.04.2026", "quote": "Rechnungsdatum: 25.04.2026"},
+      "line_items": [
+        {"description": "Gartenlaterne Keramik Luna (Ersatz)", "amount": "74,90", "quote": "1. Gartenlaterne Keramik Luna (Ersatz): 74,90 EUR"},
+        {"description": "Versand", "amount": "5,00", "quote": "2. Versand: 5,00 EUR"}
+      ],
+      "stated_total": {"value": "79,90", "quote": "Gesamtbetrag (brutto): 79,90 EUR"}
+    }},
+    {"tool": "check_inconsistencies", "input": {
+      "observations": [
+        {"field": "damage_date", "doc_id": "D1", "value": "22.04.2026", "quote": "Schadendatum: 22.04.2026"},
+        {"field": "damaged_item", "doc_id": "D1", "value": "Gartenlaterne aus Keramik", "quote": "Beschädigte Sache: Gartenlaterne aus Keramik"},
+        {"field": "damaged_item", "doc_id": "D2", "value": "Gartenlaterne Keramik Luna", "quote": "Artikel: Gartenlaterne Keramik Luna"},
+        {"field": "damage_amount", "doc_id": "D1", "value": "79,90", "quote": "Geschätzte Schadenhöhe: 79,90 EUR"},
+        {"field": "damage_amount", "doc_id": "D2", "value": "79,90", "quote": "Gesamtbetrag (brutto): 79,90 EUR"},
+        {"field": "possession", "doc_id": "D1", "value": "OWNER", "quote": "Die Laterne stand auf ihrer Terrasse"}
+      ],
+      "unusual_circumstances": []
+    }},
+    {"tool": "assess_claim", "input": {
+      "liability_facts": [
+        {"key": "causation", "value": "INSURED_CAUSED", "doc_id": "D1", "quote": "bin ich versehentlich gegen ihre Gartenlaterne aus Keramik gestoßen"},
+        {"key": "fault", "value": "AT_FAULT", "doc_id": "D1", "quote": "Ich habe nicht aufgepasst."}
+      ],
+      "summary": "Die Versicherungsnehmerin hat am 22.04.2026 beim privaten Grillen versehentlich die Gartenlaterne ihrer Nachbarin umgestoßen. Die Rechnung lautet über 79,90 EUR."
+    }},
+    {"tool": "draft_communication", "input": {"message_type": "REJECTION_PROPOSAL", "recipient": "POLICYHOLDER", "open_item_ids": []}}
+  ],
+  "final_text": "Fallbearbeitung abgeschlossen. Entscheidungsvorlage und Nachrichtenentwurf liegen zur menschlichen Prüfung bereit."
+}

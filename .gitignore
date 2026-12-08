@@ -1,0 +1,22 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python / tooling
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Local run artefacts (audit logs, recordings); selected replays are copied elsewhere on purpose
+runs/*
+!runs/.gitkeep
+
+# Local Claude Code settings
+.claude/settings.local.json

@@ -1,0 +1,27 @@
+[project]
+name = "claimpilot-ai"
+version = "0.1.0"
+description = "ClaimPilot AI - bounded-autonomous claims agent for synthetic German liability (Privathaftpflicht) property-damage claims"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.18.0",
+    "pydantic>=2.14.4",
+    "pymupdf>=2.2",
+    "python-dotenv>=1.2.4",
+    "streamlit>=1.68.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "claimpilot"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

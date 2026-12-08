@@ -1,0 +1,50 @@
+{
+  "_notice": "Oracle script: tool calls of an ideal agent with real quotes from the PDFs. Used by consistency tests and MOCK mode. Never sent to the LLM.",
+  "claim_id": "CLM-2026-002",
+  "steps": [
+    {"tool": "read_documents", "input": {"document_ids": ["D1", "D2", "D3", "D4"]}},
+    {"tool": "check_coverage", "input": {"facts": [
+      {"key": "policy_number", "value": "PHV-DEMO-0002", "doc_id": "D4", "quote": "Versicherungsnummer: PHV-DEMO-0002"},
+      {"key": "policy_holder", "value": "Jonas Weber", "doc_id": "D4", "quote": "Versicherungsnehmer/in: Jonas Weber"},
+      {"key": "co_insured_person", "value": "Anna Weber", "doc_id": "D4", "quote": "Mitversicherte Personen: Anna Weber"},
+      {"key": "policy_start", "value": "01.03.2026", "doc_id": "D4", "quote": "Versicherungsbeginn: 01.03.2026"},
+      {"key": "policy_end", "value": "28.02.2027", "doc_id": "D4", "quote": "Versicherungsende: 28.02.2027"},
+      {"key": "damage_date", "value": "02.07.2026", "doc_id": "D1", "quote": "Schadendatum: 02.07.2026"},
+      {"key": "causing_person", "value": "Jonas Weber", "doc_id": "D1", "quote": "Schadenverursacher/in: Jonas Weber (Versicherungsnehmer/in)"},
+      {"key": "property_owner_relation", "value": "THIRD_PARTY", "doc_id": "D1", "quote": "Der Laptop gehört Erik Schulz."},
+      {"key": "possession", "value": "OWNER", "doc_id": "D1", "quote": "seinen Laptop Aero 14, der aufgeklappt auf seinem Esstisch stand"},
+      {"key": "activity_context", "value": "PRIVATE", "doc_id": "D1", "quote": "war ich privat bei meinem Nachbarn Erik Schulz zum Abendessen eingeladen"},
+      {"key": "intent", "value": "ACCIDENTAL", "doc_id": "D1", "quote": "Beim Einschenken habe ich versehentlich mein Wasserglas umgestoßen."}
+    ]}},
+    {"tool": "validate_invoice", "input": {
+      "doc_id": "D2",
+      "invoice_date": {"value": "09.07.2026", "quote": "Rechnungsdatum: 09.07.2026"},
+      "line_items": [
+        {"description": "Mainboard Aero 14 (Flüssigkeitsschaden)", "amount": "890,00", "quote": "1. Mainboard Aero 14 (Flüssigkeitsschaden): 890,00 EUR"},
+        {"description": "Tastatur Aero 14", "amount": "160,00", "quote": "2. Tastatur Aero 14: 160,00 EUR"},
+        {"description": "Arbeitszeit (2 Std. à 50,00 EUR)", "amount": "100,00", "quote": "3. Arbeitszeit: 2 Std. à 50,00 EUR = 100,00 EUR"}
+      ],
+      "stated_total": {"value": "1.150,00", "quote": "Gesamtbetrag (brutto): 1.150,00 EUR"}
+    }},
+    {"tool": "check_inconsistencies", "input": {
+      "observations": [
+        {"field": "damage_date", "doc_id": "D1", "value": "02.07.2026", "quote": "Schadendatum: 02.07.2026"},
+        {"field": "damaged_item", "doc_id": "D1", "value": "Laptop Aero 14", "quote": "Beschädigte Sache: Laptop Aero 14"},
+        {"field": "damaged_item", "doc_id": "D2", "value": "Laptop Aero 14", "quote": "Gerät: Laptop Aero 14"},
+        {"field": "damage_amount", "doc_id": "D1", "value": "1.150,00", "quote": "Geschätzte Schadenhöhe: 1.150,00 EUR"},
+        {"field": "damage_amount", "doc_id": "D2", "value": "1.150,00", "quote": "Gesamtbetrag (brutto): 1.150,00 EUR"},
+        {"field": "possession", "doc_id": "D1", "value": "OWNER", "quote": "seinen Laptop Aero 14, der aufgeklappt auf seinem Esstisch stand"}
+      ],
+      "unusual_circumstances": []
+    }},
+    {"tool": "assess_claim", "input": {
+      "liability_facts": [
+        {"key": "causation", "value": "INSURED_CAUSED", "doc_id": "D1", "quote": "Das Wasser lief über seinen Laptop Aero 14"},
+        {"key": "fault", "value": "AT_FAULT", "doc_id": "D1", "quote": "Ich habe nicht aufgepasst."}
+      ],
+      "summary": "Der Versicherungsnehmer hat am 02.07.2026 bei einem privaten Abendessen versehentlich Wasser über den Laptop seines Nachbarn verschüttet. Die Reparaturrechnung lautet über 1.150,00 EUR."
+    }},
+    {"tool": "draft_communication", "input": {"message_type": "SETTLEMENT_PROPOSAL", "recipient": "POLICYHOLDER", "open_item_ids": []}}
+  ],
+  "final_text": "Fallbearbeitung abgeschlossen. Entscheidungsvorlage und Nachrichtenentwurf liegen zur menschlichen Prüfung bereit."
+}

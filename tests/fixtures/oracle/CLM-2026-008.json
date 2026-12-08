@@ -1,0 +1,52 @@
+{
+  "_notice": "Oracle script: tool calls of an ideal agent with real quotes from the PDFs. Used by consistency tests and MOCK mode. Never sent to the LLM.",
+  "claim_id": "CLM-2026-008",
+  "steps": [
+    {"tool": "read_documents", "input": {"document_ids": ["D1", "D2", "D3", "D4"]}},
+    {"tool": "check_coverage", "input": {"facts": [
+      {"key": "policy_number", "value": "PHV-DEMO-0008", "doc_id": "D4", "quote": "Versicherungsnummer: PHV-DEMO-0008"},
+      {"key": "policy_holder", "value": "Leon Fischer", "doc_id": "D4", "quote": "Versicherungsnehmer/in: Leon Fischer"},
+      {"key": "policy_start", "value": "01.01.2026", "doc_id": "D4", "quote": "Versicherungsbeginn: 01.01.2026"},
+      {"key": "policy_end", "value": "31.12.2026", "doc_id": "D4", "quote": "Versicherungsende: 31.12.2026"},
+      {"key": "damage_date", "value": "20.05.2026", "doc_id": "D1", "quote": "Schadendatum: 20.05.2026"},
+      {"key": "causing_person", "value": "Leon Fischer", "doc_id": "D1", "quote": "Schadenverursacher/in: Leon Fischer (Versicherungsnehmer/in)"},
+      {"key": "property_owner_relation", "value": "THIRD_PARTY", "doc_id": "D1", "quote": "Das Tablet gehört Kai Lorenz."},
+      {"key": "possession", "value": "OWNER", "doc_id": "D1", "quote": "sein Tablet, das auf seinem Esstisch lag"},
+      {"key": "possession", "value": "BORROWED_OR_RENTED_BY_INSURED", "doc_id": "D2", "quote": "mein Tablet am 10.05.2026 für seine Geschäftsreise ausgeliehen"},
+      {"key": "activity_context", "value": "PRIVATE", "doc_id": "D1", "quote": "war ich privat bei meinem Bekannten Kai Lorenz zum Abendessen"},
+      {"key": "intent", "value": "ACCIDENTAL", "doc_id": "D1", "quote": "ich versehentlich sein Tablet, das auf seinem Esstisch lag, heruntergestoßen"}
+    ]}},
+    {"tool": "validate_invoice", "input": {
+      "doc_id": "D3",
+      "invoice_date": {"value": "19.05.2026", "quote": "Rechnungsdatum: 19.05.2026"},
+      "line_items": [
+        {"description": "Displaytausch Tablet inkl. Material", "amount": "349,00", "quote": "1. Displaytausch Tablet inkl. Material: 349,00 EUR"}
+      ],
+      "stated_total": {"value": "349,00", "quote": "Gesamtbetrag (brutto): 349,00 EUR"}
+    }},
+    {"tool": "check_inconsistencies", "input": {
+      "observations": [
+        {"field": "damage_date", "doc_id": "D1", "value": "20.05.2026", "quote": "Schadendatum: 20.05.2026"},
+        {"field": "damage_date", "doc_id": "D2", "value": "16.05.2026", "quote": "Am 16.05.2026 hat er es mir mit zersplittertem Display zurückgegeben."},
+        {"field": "possession", "doc_id": "D1", "value": "OWNER", "quote": "sein Tablet, das auf seinem Esstisch lag"},
+        {"field": "possession", "doc_id": "D2", "value": "BORROWED_OR_RENTED_BY_INSURED", "quote": "mein Tablet am 10.05.2026 für seine Geschäftsreise ausgeliehen"},
+        {"field": "damaged_item", "doc_id": "D1", "value": "Tablet", "quote": "Beschädigte Sache: Tablet"},
+        {"field": "damaged_item", "doc_id": "D3", "value": "Tablet", "quote": "Gerät: Tablet"},
+        {"field": "damage_amount", "doc_id": "D1", "value": "349,00", "quote": "Geschätzte Schadenhöhe: 349,00 EUR"},
+        {"field": "damage_amount", "doc_id": "D3", "value": "349,00", "quote": "Gesamtbetrag (brutto): 349,00 EUR"}
+      ],
+      "unusual_circumstances": [
+        {"description": "Die Rechnung ist auf den 19.05.2026 datiert und damit vor dem gemeldeten Schadendatum 20.05.2026.", "doc_id": "D3", "quote": "Rechnungsdatum: 19.05.2026"}
+      ]
+    }},
+    {"tool": "assess_claim", "input": {
+      "liability_facts": [
+        {"key": "causation", "value": "INSURED_CAUSED", "doc_id": "D1", "quote": "ich versehentlich sein Tablet, das auf seinem Esstisch lag, heruntergestoßen"},
+        {"key": "fault", "value": "AT_FAULT", "doc_id": "D1", "quote": "Ich war unachtsam."}
+      ],
+      "summary": "Laut Schadenmeldung hat der Versicherungsnehmer das Tablet eines Bekannten am 20.05.2026 bei einem privaten Abendessen heruntergestoßen. Laut Schreiben des Geschädigten war das Tablet für eine Geschäftsreise ausgeliehen und kam am 16.05.2026 beschädigt zurück. Die Rechnung ist vom 19.05.2026."
+    }},
+    {"tool": "draft_communication", "input": {"message_type": "CLARIFY_CONTRADICTIONS", "recipient": "POLICYHOLDER", "open_item_ids": ["CONTRADICTION:damage_date", "CONTRADICTION:possession", "INVOICE_BEFORE_DAMAGE"]}}
+  ],
+  "final_text": "Fallbearbeitung abgeschlossen. Wegen widersprüchlicher Angaben ist eine menschliche Prüfung erforderlich."
+}

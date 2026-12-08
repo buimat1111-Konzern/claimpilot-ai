@@ -1,0 +1,48 @@
+{
+  "_notice": "Oracle script: tool calls of an ideal agent with real quotes from the PDFs. Used by consistency tests and MOCK mode. Never sent to the LLM.",
+  "claim_id": "CLM-2026-007",
+  "steps": [
+    {"tool": "read_documents", "input": {"document_ids": ["D1", "D2", "D3"]}},
+    {"tool": "check_coverage", "input": {"facts": [
+      {"key": "policy_number", "value": "PHV-DEMO-0007", "doc_id": "D3", "quote": "Versicherungsnummer: PHV-DEMO-0007"},
+      {"key": "policy_holder", "value": "Nina Becker", "doc_id": "D3", "quote": "Versicherungsnehmer/in: Nina Becker"},
+      {"key": "policy_start", "value": "01.01.2026", "doc_id": "D3", "quote": "Versicherungsbeginn: 01.01.2026"},
+      {"key": "policy_end", "value": "31.12.2026", "doc_id": "D3", "quote": "Versicherungsende: 31.12.2026"},
+      {"key": "damage_date", "value": "12.09.2026", "doc_id": "D1", "quote": "Schadendatum: 12.09.2026"},
+      {"key": "causing_person", "value": "Nina Becker", "doc_id": "D1", "quote": "Schadenverursacher/in: Nina Becker (Versicherungsnehmer/in)"},
+      {"key": "property_owner_relation", "value": "THIRD_PARTY", "doc_id": "D1", "quote": "Die Kamera gehört Julia Hartmann."},
+      {"key": "possession", "value": "BORROWED_OR_RENTED_BY_INSURED", "doc_id": "D1", "quote": "ihre Spiegelreflexkamera für einen privaten Wanderausflug ausgeliehen"},
+      {"key": "activity_context", "value": "PRIVATE", "doc_id": "D1", "quote": "für einen privaten Wanderausflug"},
+      {"key": "intent", "value": "ACCIDENTAL", "doc_id": "D1", "quote": "ist mir die Kamera beim Wandern versehentlich aus der Hand gefallen"}
+    ]}},
+    {"tool": "validate_invoice", "input": {
+      "doc_id": "D2",
+      "invoice_date": {"value": "19.09.2026", "quote": "Rechnungsdatum: 19.09.2026"},
+      "line_items": [
+        {"description": "Reparatur Objektiv", "amount": "390,00", "quote": "1. Reparatur Objektiv: 390,00 EUR"},
+        {"description": "Justage und Reinigung Kamera", "amount": "130,00", "quote": "2. Justage und Reinigung Kamera: 130,00 EUR"}
+      ],
+      "stated_total": {"value": "520,00", "quote": "Gesamtbetrag (brutto): 520,00 EUR"}
+    }},
+    {"tool": "check_inconsistencies", "input": {
+      "observations": [
+        {"field": "damage_date", "doc_id": "D1", "value": "12.09.2026", "quote": "Schadendatum: 12.09.2026"},
+        {"field": "damaged_item", "doc_id": "D1", "value": "Spiegelreflexkamera mit Objektiv", "quote": "Beschädigte Sache: Spiegelreflexkamera mit Objektiv"},
+        {"field": "damaged_item", "doc_id": "D2", "value": "Spiegelreflexkamera mit Objektiv", "quote": "Gerät: Spiegelreflexkamera mit Objektiv"},
+        {"field": "damage_amount", "doc_id": "D1", "value": "520,00", "quote": "Geschätzte Schadenhöhe: 520,00 EUR"},
+        {"field": "damage_amount", "doc_id": "D2", "value": "520,00", "quote": "Gesamtbetrag (brutto): 520,00 EUR"},
+        {"field": "possession", "doc_id": "D1", "value": "BORROWED_OR_RENTED_BY_INSURED", "quote": "ihre Spiegelreflexkamera für einen privaten Wanderausflug ausgeliehen"}
+      ],
+      "unusual_circumstances": []
+    }},
+    {"tool": "assess_claim", "input": {
+      "liability_facts": [
+        {"key": "causation", "value": "INSURED_CAUSED", "doc_id": "D1", "quote": "ist mir die Kamera beim Wandern versehentlich aus der Hand gefallen"},
+        {"key": "fault", "value": "AT_FAULT", "doc_id": "D1", "quote": "Ich war unachtsam."}
+      ],
+      "summary": "Die Versicherungsnehmerin hat am 12.09.2026 eine von einer Bekannten ausgeliehene Spiegelreflexkamera beim Wandern fallen lassen. Die Reparaturrechnung lautet über 520,00 EUR."
+    }},
+    {"tool": "draft_communication", "input": {"message_type": "REJECTION_PROPOSAL", "recipient": "POLICYHOLDER", "open_item_ids": []}}
+  ],
+  "final_text": "Fallbearbeitung abgeschlossen. Entscheidungsvorlage und Nachrichtenentwurf liegen zur menschlichen Prüfung bereit."
+}

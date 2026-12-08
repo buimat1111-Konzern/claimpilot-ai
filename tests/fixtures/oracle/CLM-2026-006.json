@@ -1,0 +1,50 @@
+{
+  "_notice": "Oracle script: tool calls of an ideal agent with real quotes from the PDFs. Used by consistency tests and MOCK mode. Never sent to the LLM.",
+  "claim_id": "CLM-2026-006",
+  "steps": [
+    {"tool": "read_documents", "input": {"document_ids": ["D1", "D2", "D3"]}},
+    {"tool": "check_coverage", "input": {"facts": [
+      {"key": "policy_number", "value": "PHV-DEMO-0006", "doc_id": "D3", "quote": "Versicherungsnummer: PHV-DEMO-0006"},
+      {"key": "policy_holder", "value": "Tim Schröder", "doc_id": "D3", "quote": "Versicherungsnehmer/in: Tim Schröder"},
+      {"key": "policy_start", "value": "01.04.2026", "doc_id": "D3", "quote": "Versicherungsbeginn: 01.04.2026"},
+      {"key": "policy_end", "value": "31.03.2027", "doc_id": "D3", "quote": "Versicherungsende: 31.03.2027"},
+      {"key": "damage_date", "value": "28.02.2026", "doc_id": "D1", "quote": "Schadendatum: 28.02.2026"},
+      {"key": "causing_person", "value": "Tim Schröder", "doc_id": "D1", "quote": "Schadenverursacher/in: Tim Schröder (Versicherungsnehmer/in)"},
+      {"key": "property_owner_relation", "value": "THIRD_PARTY", "doc_id": "D1", "quote": "Der Fernseher gehört Lukas Berger."},
+      {"key": "possession", "value": "OWNER", "doc_id": "D1", "quote": "der in seinem Wohnzimmer an der Wand hing"},
+      {"key": "activity_context", "value": "PRIVATE", "doc_id": "D1", "quote": "war ich privat bei meinem Bekannten Lukas Berger zu einem Spieleabend"},
+      {"key": "intent", "value": "ACCIDENTAL", "doc_id": "D1", "quote": "ist mir der Controller versehentlich aus der Hand gerutscht"}
+    ]}},
+    {"tool": "validate_invoice", "input": {
+      "doc_id": "D2",
+      "invoice_date": {"value": "06.03.2026", "quote": "Rechnungsdatum: 06.03.2026"},
+      "line_items": [
+        {"description": "Ersatzpanel 55 Zoll", "amount": "540,00", "quote": "1. Ersatzpanel 55 Zoll: 540,00 EUR"},
+        {"description": "Arbeitslohn Einbau", "amount": "100,00", "quote": "2. Arbeitslohn Einbau: 100,00 EUR"}
+      ],
+      "stated_total": {"value": "640,00", "quote": "Gesamtbetrag (brutto): 640,00 EUR"}
+    }},
+    {"tool": "check_inconsistencies", "input": {
+      "observations": [
+        {"field": "damage_date", "doc_id": "D1", "value": "28.02.2026", "quote": "Schadendatum: 28.02.2026"},
+        {"field": "damaged_item", "doc_id": "D1", "value": "Fernseher", "quote": "Beschädigte Sache: Fernseher"},
+        {"field": "damaged_item", "doc_id": "D2", "value": "Fernseher 55 Zoll", "quote": "Gerät: Fernseher 55 Zoll"},
+        {"field": "damage_amount", "doc_id": "D1", "value": "640,00", "quote": "Geschätzte Schadenhöhe: 640,00 EUR"},
+        {"field": "damage_amount", "doc_id": "D2", "value": "640,00", "quote": "Gesamtbetrag (brutto): 640,00 EUR"},
+        {"field": "possession", "doc_id": "D1", "value": "OWNER", "quote": "der in seinem Wohnzimmer an der Wand hing"}
+      ],
+      "unusual_circumstances": [
+        {"description": "Das Schadendatum 28.02.2026 liegt vor dem Versicherungsbeginn 01.04.2026, gemeldet wurde der Schaden erst nach Vertragsbeginn.", "doc_id": "D3", "quote": "Versicherungsbeginn: 01.04.2026"}
+      ]
+    }},
+    {"tool": "assess_claim", "input": {
+      "liability_facts": [
+        {"key": "causation", "value": "INSURED_CAUSED", "doc_id": "D1", "quote": "ist mir der Controller versehentlich aus der Hand gerutscht und gegen seinen Fernseher geflogen"},
+        {"key": "fault", "value": "AT_FAULT", "doc_id": "D1", "quote": "Ich war unachtsam."}
+      ],
+      "summary": "Der Versicherungsnehmer hat am 28.02.2026 bei einem privaten Spieleabend versehentlich den Fernseher eines Bekannten beschädigt. Der Versicherungsvertrag beginnt laut Policendaten erst am 01.04.2026."
+    }},
+    {"tool": "draft_communication", "input": {"message_type": "REJECTION_PROPOSAL", "recipient": "POLICYHOLDER", "open_item_ids": []}}
+  ],
+  "final_text": "Fallbearbeitung abgeschlossen. Entscheidungsvorlage und Nachrichtenentwurf liegen zur menschlichen Prüfung bereit."
+}

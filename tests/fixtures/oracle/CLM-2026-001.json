@@ -1,0 +1,49 @@
+{
+  "_notice": "Oracle script: tool calls of an ideal agent with real quotes from the PDFs. Used by consistency tests and MOCK mode. Never sent to the LLM.",
+  "claim_id": "CLM-2026-001",
+  "steps": [
+    {"tool": "read_documents", "input": {"document_ids": ["D1", "D2", "D3", "D4"]}},
+    {"tool": "check_coverage", "input": {"facts": [
+      {"key": "policy_number", "value": "PHV-DEMO-0001", "doc_id": "D4", "quote": "Versicherungsnummer: PHV-DEMO-0001"},
+      {"key": "policy_holder", "value": "Lena Brandt", "doc_id": "D4", "quote": "Versicherungsnehmer/in: Lena Brandt"},
+      {"key": "policy_start", "value": "01.01.2026", "doc_id": "D4", "quote": "Versicherungsbeginn: 01.01.2026"},
+      {"key": "policy_end", "value": "31.12.2026", "doc_id": "D4", "quote": "Versicherungsende: 31.12.2026"},
+      {"key": "damage_date", "value": "14.03.2026", "doc_id": "D1", "quote": "Schadendatum: 14.03.2026"},
+      {"key": "causing_person", "value": "Lena Brandt", "doc_id": "D1", "quote": "Schadenverursacher/in: Lena Brandt (Versicherungsnehmer/in)"},
+      {"key": "property_owner_relation", "value": "THIRD_PARTY", "doc_id": "D1", "quote": "Das Smartphone gehört Mia Keller"},
+      {"key": "possession", "value": "OWNER", "doc_id": "D1", "quote": "sie hatte es selbst auf den Tisch gelegt"},
+      {"key": "activity_context", "value": "PRIVATE", "doc_id": "D1", "quote": "war ich privat bei meiner Bekannten Mia Keller in ihrer Wohnung zu Besuch"},
+      {"key": "intent", "value": "ACCIDENTAL", "doc_id": "D1", "quote": "Beim Aufstehen bin ich versehentlich am Ladekabel hängen geblieben"}
+    ]}},
+    {"tool": "validate_invoice", "input": {
+      "doc_id": "D2",
+      "invoice_date": {"value": "18.03.2026", "quote": "Rechnungsdatum: 18.03.2026"},
+      "line_items": [
+        {"description": "Displayeinheit Nova X5 (Ersatzteil)", "amount": "219,00", "quote": "1. Displayeinheit Nova X5 (Ersatzteil): 219,00 EUR"},
+        {"description": "Arbeitslohn Displaytausch", "amount": "55,00", "quote": "2. Arbeitslohn Displaytausch: 55,00 EUR"},
+        {"description": "Funktionsprüfung", "amount": "15,00", "quote": "3. Funktionsprüfung: 15,00 EUR"}
+      ],
+      "stated_total": {"value": "289,00", "quote": "Gesamtbetrag (brutto): 289,00 EUR"}
+    }},
+    {"tool": "check_inconsistencies", "input": {
+      "observations": [
+        {"field": "damage_date", "doc_id": "D1", "value": "14.03.2026", "quote": "Schadendatum: 14.03.2026"},
+        {"field": "damaged_item", "doc_id": "D1", "value": "Smartphone Nova X5", "quote": "Beschädigte Sache: Smartphone Nova X5"},
+        {"field": "damaged_item", "doc_id": "D2", "value": "Smartphone Nova X5", "quote": "Gerät: Smartphone Nova X5"},
+        {"field": "damage_amount", "doc_id": "D1", "value": "289,00", "quote": "Geschätzte Schadenhöhe: 289,00 EUR"},
+        {"field": "damage_amount", "doc_id": "D2", "value": "289,00", "quote": "Gesamtbetrag (brutto): 289,00 EUR"},
+        {"field": "possession", "doc_id": "D1", "value": "OWNER", "quote": "sie hatte es selbst auf den Tisch gelegt"}
+      ],
+      "unusual_circumstances": []
+    }},
+    {"tool": "assess_claim", "input": {
+      "liability_facts": [
+        {"key": "causation", "value": "INSURED_CAUSED", "doc_id": "D1", "quote": "habe dadurch ihr Smartphone Nova X5 vom Tisch gerissen"},
+        {"key": "fault", "value": "AT_FAULT", "doc_id": "D1", "quote": "Ich war in dem Moment unachtsam."}
+      ],
+      "summary": "Die Versicherungsnehmerin hat am 14.03.2026 bei einem privaten Besuch versehentlich das Smartphone einer Bekannten vom Tisch gerissen. Die Reparaturrechnung lautet über 289,00 EUR."
+    }},
+    {"tool": "draft_communication", "input": {"message_type": "SETTLEMENT_PROPOSAL", "recipient": "POLICYHOLDER", "open_item_ids": []}}
+  ],
+  "final_text": "Fallbearbeitung abgeschlossen. Entscheidungsvorlage und Nachrichtenentwurf liegen zur menschlichen Prüfung bereit."
+}

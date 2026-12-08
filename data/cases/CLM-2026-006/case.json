@@ -1,0 +1,32 @@
+{
+  "claim_id": "CLM-2026-006",
+  "synthetic": true,
+  "line_of_business": "Privathaftpflicht",
+  "claim_type": "Sachschaden",
+  "received_at": "2026-04-20",
+  "damage_type": {
+    "de": "Fernseher",
+    "en": "Television"
+  },
+  "reported_amount_eur": "640.00",
+  "documents": [
+    {
+      "doc_id": "D1",
+      "doc_type": "SCHADENMELDUNG",
+      "title": "Schadenmeldung Privathaftpflicht",
+      "filename": "D1_schadenmeldung.pdf"
+    },
+    {
+      "doc_id": "D2",
+      "doc_type": "RECHNUNG",
+      "title": "Rechnung",
+      "filename": "D2_rechnung.pdf"
+    },
+    {
+      "doc_id": "D3",
+      "doc_type": "POLICENDATEN",
+      "title": "Policendaten Privathaftpflicht",
+      "filename": "D3_policendaten.pdf"
+    }
+  ]
+}

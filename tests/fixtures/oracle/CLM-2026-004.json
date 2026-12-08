@@ -1,0 +1,38 @@
+{
+  "_notice": "Oracle script: tool calls of an ideal agent with real quotes from the PDFs. Used by consistency tests and MOCK mode. Never sent to the LLM.",
+  "claim_id": "CLM-2026-004",
+  "steps": [
+    {"tool": "read_documents", "input": {"document_ids": ["D1", "D2", "D3"]}},
+    {"tool": "check_coverage", "input": {"facts": [
+      {"key": "policy_number", "value": "PHV-DEMO-0004", "doc_id": "D3", "quote": "Versicherungsnummer: PHV-DEMO-0004"},
+      {"key": "policy_holder", "value": "Felix Wagner", "doc_id": "D3", "quote": "Versicherungsnehmer/in: Felix Wagner"},
+      {"key": "policy_start", "value": "01.01.2026", "doc_id": "D3", "quote": "Versicherungsbeginn: 01.01.2026"},
+      {"key": "policy_end", "value": "31.12.2026", "doc_id": "D3", "quote": "Versicherungsende: 31.12.2026"},
+      {"key": "damage_date", "value": "03.06.2026", "doc_id": "D1", "quote": "Schadendatum: 03.06.2026"},
+      {"key": "causing_person", "value": "Felix Wagner", "doc_id": "D1", "quote": "Schadenverursacher/in: Felix Wagner (Versicherungsnehmer/in)"},
+      {"key": "property_owner_relation", "value": "THIRD_PARTY", "doc_id": "D1", "quote": "Der Lautsprecher gehört Daniel Koch."},
+      {"key": "possession", "value": "OWNER", "doc_id": "D1", "quote": "den er auf seiner Gartenbank aufgestellt hatte"},
+      {"key": "activity_context", "value": "PRIVATE", "doc_id": "D1", "quote": "war ich privat zu einer Grillfeier bei meinem Bekannten Daniel Koch eingeladen"},
+      {"key": "intent", "value": "ACCIDENTAL", "doc_id": "D1", "quote": "Ich bin versehentlich über das Kabel seines Bluetooth-Lautsprechers gestolpert"}
+    ]}},
+    {"tool": "check_inconsistencies", "input": {
+      "observations": [
+        {"field": "damage_date", "doc_id": "D1", "value": "03.06.2026", "quote": "Schadendatum: 03.06.2026"},
+        {"field": "damaged_item", "doc_id": "D1", "value": "Bluetooth-Lautsprecher SoundBox 3", "quote": "Beschädigte Sache: Bluetooth-Lautsprecher SoundBox 3"},
+        {"field": "damaged_item", "doc_id": "D2", "value": "Bluetooth-Lautsprecher SoundBox 3", "quote": "Artikel: Bluetooth-Lautsprecher SoundBox 3"},
+        {"field": "damage_amount", "doc_id": "D1", "value": "250,00", "quote": "Geschätzte Schadenhöhe: ca. 250,00 EUR (Schätzung, noch keine Rechnung)"},
+        {"field": "possession", "doc_id": "D1", "value": "OWNER", "quote": "den er auf seiner Gartenbank aufgestellt hatte"}
+      ],
+      "unusual_circumstances": []
+    }},
+    {"tool": "assess_claim", "input": {
+      "liability_facts": [
+        {"key": "causation", "value": "INSURED_CAUSED", "doc_id": "D1", "quote": "Ich bin versehentlich über das Kabel seines Bluetooth-Lautsprechers gestolpert"},
+        {"key": "fault", "value": "AT_FAULT", "doc_id": "D1", "quote": "Ich war unachtsam."}
+      ],
+      "summary": "Der Versicherungsnehmer ist am 03.06.2026 bei einer privaten Grillfeier über das Kabel des Bluetooth-Lautsprechers eines Bekannten gestolpert. Eine Rechnung oder ein Kostenvoranschlag fehlt, die Schadenhöhe ist nur geschätzt."
+    }},
+    {"tool": "draft_communication", "input": {"message_type": "REQUEST_DOCUMENTS", "recipient": "POLICYHOLDER", "open_item_ids": ["MISSING_DOC:RECHNUNG"]}}
+  ],
+  "final_text": "Fallbearbeitung abgeschlossen. Entscheidungsvorlage und Nachrichtenentwurf liegen zur menschlichen Prüfung bereit."
+}
