@@ -397,3 +397,24 @@ Stand Phase 2:
 15. **Haftung veraltet mit:** `LiabilityResult` hat ein `stale`-Feld. Es wird zusammen mit der Bewertung ungültig.
 16. **Widerspruch vor Ausschluss:** Ein Konflikt (zwei Werte oder Tripwire) hat Vorrang vor einem Ausschluss. Fall 008 wird deshalb nicht abgelehnt, sondern menschlich geprüft.
 17. **Tests:** Hilfsfunktionen liegen in `tests/helpers.py`. `pyproject.toml` bindet sie über `pythonpath = ["tests"]` ein.
+
+Stand Phase 3:
+
+18. **Preise:** Quelle ist die offizielle Preisseite (gelesen am 08.12.2026). Opus 5.5 kostet $4 Input, $20 Output, $0,20 Cache-Lesen und $5 Cache-Schreiben (5 min). Opus 5 und Opus 4.8 sind mögliche Fallback-Modelle: $5 / $25 / $0,50 / $6,25. Ein Modell ohne Preis wird mit dem höchsten bekannten Preis gerechnet und markiert. LIVE startet nur mit einem Modell aus der Preistabelle.
+19. **Streaming statt Einzelaufruf:** `client.beta.messages.stream()` mit `get_final_message()`. Die 60 s gelten damit als Lese-Timeout zwischen zwei Datenpaketen, nicht für den ganzen Aufruf. Offenes Risiko: Die Doku nennt keine Frequenz für Keep-alive-Pings. Eine sehr lange stumme Thinking-Phase könnte deshalb in den Timeout laufen. Der Smoke-Test misst die Dauer pro Call.
+20. **Kein `eager_input_streaming`:** Unsere Tool-Eingaben sind klein. Ohne die Option prüft der Server jede Eingabe gegen das `strict`-Schema, bevor er sie sendet. Abgeschnittene Zitate können so nicht durchrutschen.
+21. **Prompt Caching:** Ein expliziter Breakpoint am System-Prompt deckt Tools plus System-Prompt ab. Dazu kommt das automatische `cache_control` auf oberster Ebene für den wachsenden Verlauf.
+22. **Verlauf nur ergänzen:** `thinking.block_binding.prefix_mismatch_behavior = "error"` (Beta `thinking-binding-controls-2026-08-01`). Würde unser Code den Verlauf nachträglich ändern, bricht der Aufruf laut ab, statt still Reasoning zu verlieren.
+23. **Refusal und Fallback:** `fallbacks: "default"`. Nach einem Fallback lässt `echo_content` Thinking- und Tool-Blöcke des ablehnenden Modells vor dem Fallback-Block weg, wie es die API verlangt. Diese Tool-Aufrufe werden nie ausgeführt. Kosten werden über `usage.iterations` summiert. Abgelehnte Versuche zählen mit, weil die Preisseite deren Abrechnung nicht nennt; die Schätzung liegt dadurch eher zu hoch. Endet ein Aufruf mit `refusal` oder `max_tokens`, läuft kein Tool dieses Zugs, und der Lauf endet als TECHNICAL_ERROR.
+24. **Lauf-Codes:** `escalation_reason` beginnt mit dem Code:
+    - `LIMIT_REACHED:<Limit>`
+    - `TOOL_LIMIT_REACHED` (der 13. Versuch wird noch beantwortet, dann Stopp)
+    - `GATE_BLOCKED` (nach 2 Blockaden)
+    - `TECHNICAL_TIMEOUT`, `TECHNICAL_CONNECTION`, `TECHNICAL_API_ERROR`, `TECHNICAL_REFUSAL`, `TECHNICAL_MAX_TOKENS`, `TECHNICAL_INTERNAL`
+    - `REPLAY_DIVERGENCE`
+    - `INTERRUPTED`
+
+    Jeder Lauf endet mit Review-Status PENDING.
+25. **REPLAY:** Ein sha256-Fingerabdruck über System-Prompt, Tools und Verlauf muss pro Call zur Aufzeichnung passen, sonst kommt `REPLAY_DIVERGENCE`. Auch MOCK-Läufe sind abspielbar; das Label nennt die Quelle. Ein Replay zeigt die aufgezeichneten Kosten als solche an, neu abgerechnet wird nichts. Das Gesamtbudget summiert nur LIVE-Calls aus `api_calls.jsonl`, also auch die von abgebrochenen Läufen.
+26. **Prompt:** Der Prompt besteht aus `prompts/claims_agent_v1.md` plus den Klauseln aus `data/policy.json`. Die Klauseln werden beim Start eingefügt, es gibt also nur eine Quelle. `prompt_hash` deckt genau den Text ab, den das Modell sieht. `tools_hash` deckt die Tool-Definitionen ab.
+27. **Review:** `audit.record_review` erlaubt nur den Übergang von PENDING zu APPROVED, CORRECTED (nur mit Notiz) oder FORWARDED. Freigeben und Korrigieren gehen nur bei COMPLETED. Eskalierte Läufe können nur weitergeleitet werden. Es ändern sich nur der Review-Status und das Audit-Log.

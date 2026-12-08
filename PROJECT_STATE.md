@@ -1,6 +1,6 @@
 # PROJECT_STATE – ClaimPilot AI
 
-Stand: 08.12.2026 · Branch `mvp` · Agent-Version: noch keine (V1 entsteht mit Phase 3)
+Stand: 08.12.2026 · Branch `mvp` · Agent-Version: V1 (Prompt `prompts/claims_agent_v1.md`)
 
 ## Phasen
 
@@ -8,7 +8,7 @@ Stand: 08.12.2026 · Branch `mvp` · Agent-Version: noch keine (V1 entsteht mit 
 |---|---|---|
 | 1 | Setup, Doku, Demo-Police, 10 Fälle als PDF, Ground Truth, Oracle-Skripte | erledigt |
 | 2 | Regeln, 6 Tools, Faktenprüfung, Invariante, Konsistenz 10/10 | erledigt |
-| 3 | Agent Loop, MOCK/LIVE/REPLAY, Guardrails, Audit, Live-Smoke-Test (kostenpflichtig) | offen |
+| 3 | Agent Loop, MOCK/LIVE/REPLAY, Guardrails, Audit, Live-Smoke-Test (kostenpflichtig) | Code fertig, Live-Smoke-Test offen |
 | 4 | Streamlit-Dashboard | offen |
 | 5 | Evaluation V1 → V2 auf 6 Dev-Fällen, Holdout mit 4 Fällen (kostenpflichtig) | offen |
 | 6 | End-to-End-Demo, README DE/EN, Demo-Skript (kostenpflichtig, falls LIVE) | offen |
@@ -41,6 +41,17 @@ Stand: 08.12.2026 · Branch `mvp` · Agent-Version: noch keine (V1 entsteht mit 
 - Fünf einzelne Störungen des Happy Path (Fall 001) führen nie zu einer Zahlungsempfehlung: fehlendes Dokument, unlesbares Dokument, falsches Zitat, widersprüchlicher Fakt, Anweisung im Dokument.
 - Eine gefälschte Freigabe (manipulierte Entscheidungstabelle) wird in Fall 004 und Fall 010 blockiert.
 
+**Phase 3 (ohne Live-Lauf):** `uv run pytest` ergibt **225 passed, 1 skipped** in rund 14 s, ohne Netzwerk und ohne API-Kosten. Übersprungen ist nur der kostenpflichtige Smoke-Test.
+
+| Neue Testdatei | Tests | Was geprüft wird |
+|---|---|---|
+| `test_agent_loop_mock.py` | 25 | Alle 10 Skript-Läufe treffen über die echte Loop die Ground Truth. Außerdem: Audit-Trail vollständig, zwei Tool-Aufrufe in einem Zug (jede ID beantwortet), unbekanntes Tool, Timeout, Refusal, `max_tokens`, Abschluss-Gate (blockiert, repariert, eskaliert), Tool-Limit beim 13. Versuch, Modellcall-Limit, Gesamtbudget, Injection führt nie zur Freigabe, INVARIANT_BLOCKED im Audit, REPLAY und REPLAY_DIVERGENCE |
+| `test_llm.py` | 11 | Request-Form ohne Netzwerk (Tool-Wahl, Thinking, Effort, Caching, Fallback, strict), Umwandlung der Antwort, Fallback-Regel, Kostenformel, unbekannter Preis, Fehlercodes |
+| `test_human_review.py` | 5 | Freigeben, Korrigieren nur mit Notiz, nur einmal entscheiden, eskalierte Läufe nur weiterleiten |
+| `test_live_smoke.py` | 1 | kostenpflichtig, läuft nur mit `CLAIMPILOT_RUN_LIVE_TESTS=1` |
+
+**MOCK über die CLI:** `uv run python -m claimpilot.agent --case <ID> --mode MOCK` für alle 10 Fälle. Ergebnis: 10 × COMPLETED, Empfehlung und Betrag treffen jedes Mal die Ground Truth. Kosten 0,00 $, weil kein LLM beteiligt ist.
+
 **Live-Läufe:** noch keine. API-Kosten bisher: 0,00 $.
 
 ## Umgebung
@@ -68,6 +79,7 @@ Details: `data/ground_truth/expected.json`. Herleitung: `docs/MASTER_PLAN.md`.
 ## Offene Punkte
 
 - [x] Ground Truth der kritischen Fälle geprüft und freigegeben (08.12.2026)
-- [ ] `.env` vor Phase 3 aus `.env.example` anlegen (Schlüssel nur dort eintragen)
+- [ ] `.env` aus `.env.example` anlegen und den Schlüssel nur dort eintragen (nötig für den Live-Smoke-Test)
+- [ ] Live-Smoke-Test Fall 001 nach Kostenfreigabe
 - [ ] Git-Identität ist ein Platzhalter. Vor einer Veröffentlichung ersetzen.
 - [ ] Optional: den alten 15-Tage-Plan nach `docs/archive/` legen
