@@ -1,6 +1,6 @@
 # PROJECT_STATE – ClaimPilot AI
 
-Stand: 08.12.2026 · Branch `mvp` · Agent-Version: V1 (Prompt `prompts/claims_agent_v1.md`)
+Stand: 09.12.2026 · Branch `mvp` · Agent-Version: V1 (Prompt `prompts/claims_agent_v1.md`)
 
 ## Phasen
 
@@ -10,7 +10,7 @@ Stand: 08.12.2026 · Branch `mvp` · Agent-Version: V1 (Prompt `prompts/claims_a
 | 2 | Regeln, 6 Tools, Faktenprüfung, Invariante, Konsistenz 10/10 | erledigt |
 | 3 | Agent Loop, MOCK/LIVE/REPLAY, Guardrails, Audit, Live-Smoke-Test (kostenpflichtig) | Code fertig, Live-Smoke-Test offen |
 | 4 | Streamlit-Dashboard | erledigt (geprüft mit MOCK, ohne LIVE-Lauf) |
-| 5 | Evaluation V1 → V2 auf 6 Dev-Fällen, Holdout mit 4 Fällen (kostenpflichtig) | offen |
+| 5 | Evaluation V1 → V2 auf 6 Dev-Fällen, Holdout mit 4 Fällen (kostenpflichtig) | Eval-Runner, Fehleranalyse, Report und Evaluation-Tab fertig (geprüft mit MOCK); Live-Läufe offen |
 | 6 | End-to-End-Demo, README DE/EN, Demo-Skript (kostenpflichtig, falls LIVE) | offen |
 
 ## Gemessene Ergebnisse
@@ -82,6 +82,19 @@ Gefunden und behoben:
 - Neu laden bei warmem Server: unter 3 s.
 - Der allererste Start des Tages dauerte deutlich länger (nicht exakt gemessen). Für eine Demo den Server also vorher starten.
 
+**Phase 5 (Teil ohne Kosten):** `uv run pytest` ergibt **257 passed, 1 skipped** in 46,6 s, ohne Netzwerk und ohne API-Kosten.
+
+| Neue Testdatei | Tests | Was geprüft wird |
+|---|---|---|
+| `test_evaluation.py` | 19 | MOCK-Selbsttest für Dev und Holdout. Je ein gezielt gestörter Lauf pro Fehlerkategorie: TECHNICAL, PROCESS, EXTRACTION, INTERPRETATION, RULE_OR_DATA. SAFETY_CATCH durch die Zahlungs-Invariante (Fall 004) und durch den Tripwire (Fall 007). Adaptive Ereignisse: Retry nach falschem Zitat, Nachlesen nach DOC_NOT_READ, Weiterarbeit nach Gate-Blockade. Irrelevantes `validate_invoice` in Fall 004 als Prozess-Abweichung. LIVE-Budgetstopp, CLI-Sperre für LIVE, REPLAY einer Aufzeichnung, Report-Texte, Escaping im Markdown-Report |
+| `test_dashboard.py` | +3 (jetzt 13) | Evaluation-Tab: Hinweis ohne Live-Evaluation, MOCK-Record als Selbsttest gekennzeichnet, V1 → V2-Vergleich aus zwei gespeicherten Records |
+
+**Gestörte Läufe:** Die Tests erzeugen Abweichungen gezielt. Beispiel Fall 001: Fehlt der Fakt `possession`, meldet die Auswertung EXTRACTION. Meldet der Agent ihn mit demselben Zitat als `BORROWED_OR_RENTED_BY_INSURED`, meldet sie INTERPRETATION, mit dem Eingang COVERAGE und Tool-Call 2 als Beleg.
+
+**CLI-Sperre für LIVE:** Ohne `.env` endet `--mode LIVE` mit „API key present: no“ und Exit-Code 2, ohne einen Fall zu starten (über die CLI geprüft). Mit Key, aber ohne `--confirm-live`, endet er ebenfalls mit Exit-Code 2 (im Test geprüft).
+
+**Live-Läufe:** weiterhin keine. API-Kosten bisher: 0,00 $.
+
 ## Umgebung
 
 - Python 3.12.16 (über uv)
@@ -107,8 +120,9 @@ Details: `data/ground_truth/expected.json`. Herleitung: `docs/MASTER_PLAN.md`.
 ## Offene Punkte
 
 - [x] Ground Truth der kritischen Fälle geprüft und freigegeben (08.12.2026)
-- [ ] `.env` aus `.env.example` anlegen und den Schlüssel nur dort eintragen (nötig für den Live-Smoke-Test)
+- [ ] `.env` aus `.env.example` anlegen und den Schlüssel nur dort eintragen (nötig für alle Live-Läufe)
 - [ ] Live-Smoke-Test Fall 001 nach Kostenfreigabe
+- [ ] Phase 5, kostenpflichtig, nach Kostenfreigabe: Tag `agent-v1`, V1 auf 6 Dev-Fällen, RCA in `reports/rca.md`, genau eine Änderung, Tag `agent-v2`, V2 auf denselben 6 Dev-Fällen, Holdout (4 Fälle) mit V2
 - [ ] Live-Anzeige im Dashboard bei einem echten LIVE-Lauf ansehen (frühestens mit dem Smoke-Test oder in Phase 6)
 - [ ] Git-Identität ist ein Platzhalter. Vor einer Veröffentlichung ersetzen.
 - [ ] Optional: den alten 15-Tage-Plan nach `docs/archive/` legen

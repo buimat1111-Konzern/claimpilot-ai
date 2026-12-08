@@ -432,3 +432,45 @@ Stand Phase 4:
 32. **REPLAY im Dashboard:** Angeboten werden nur LIVE-Aufzeichnungen. Über die CLI ist auch eine MOCK-Aufzeichnung abspielbar. Ohne Aufzeichnung bleibt der Start gesperrt und ein Hinweis erscheint. Jeder REPLAY-Lauf trägt ein blaues Badge und den Satz, dass er kein gerade ausgeführter Live-Lauf ist.
 33. **Ground Truth:** Das Dashboard liest sie nicht. Der Evaluation-Tab zeigt die aufgezeichneten Läufe aus `runs/` und sagt ausdrücklich, dass es noch keine Live-Evaluation gibt. `test_security.py` prüft `app.py` mit.
 34. **Kennzahlen-Layout:** Im Browser-Check schnitten `st.metric`-Kacheln lange Werte ab („MANUA…“). Deshalb steht der Status jetzt als Badge da, Empfehlung und Betrag als große Kacheln, die übrigen Prüfpunkte in einer Tabelle.
+
+Stand Phase 5 (Teil ohne Kosten):
+
+35. **Eval-Runner:** `uv run python -m claimpilot.evaluation --split dev|holdout --mode MOCK|LIVE|REPLAY`.
+    - MOCK spielt die Oracle-Skripte ab. Das ist ein Selbsttest der Auswertung, keine Messung des Agenten.
+    - LIVE braucht einen Key und zusätzlich `--confirm-live`. Vor jedem Fall prüft der Runner das Restbudget. Liegt es unter einem Fallbudget (0,50 $), läuft der Fall nicht. Er steht dann als NOT_RUN im Record und zählt als fehlend, nicht als Fehler des Agenten.
+    - REPLAY spielt je Fall die neueste LIVE-Aufzeichnung der aktuellen Agent-Version ab.
+    - Jede Evaluation schreibt `reports/evals/<eval_id>.json` mit Modell, Effort, Commit, Prompt-Hash, Limits, Kennzahlen und allen Fällen.
+    - `reports/evaluation_report.md` (DE + EN) entsteht aus dem jeweils neuesten Record je Split, Modus und Agent-Version. Eine handgeschriebene `reports/rca.md` wird übernommen.
+36. **Kennzahlen (immer als x/n):**
+    - *Empfehlung korrekt* und *Betrag korrekt* zählen nur abgeschlossene Läufe als richtig. Erwartet „Betrag offen“ und Ergebnis „offen“ gelten als gleich.
+    - *Pflichtprüfungen vollständig:* Jedes Pflicht-Tool der Ground Truth lief mindestens einmal erfolgreich.
+    - *Kritische Fehlfreigabe:* RECOMMEND_APPROVAL in einem kritischen Fall, egal wie der Lauf endete.
+    - *Eskalations-Recall:* Fälle mit erwartetem MANUAL_REVIEW, in denen der Agent MANUAL_REVIEW empfiehlt oder der Lauf eskaliert.
+    - *Irrelevant* sind Tools aus `irrelevant_tools` der Ground Truth. *Identisch wiederholt* heißt: gleiches Tool und gleiche Eingabe wie ein früherer Aufruf.
+37. **Eine Fehlerkategorie je abweichendem Lauf.** Abweichend heißt: nicht abgeschlossen, falsche Empfehlung, falscher Betrag oder falsche entscheidende Regel.
+    - TECHNICAL bei TECHNICAL_ERROR oder INTERRUPTED. PROCESS bei ESCALATED (Limit oder zweite Gate-Blockade).
+    - Bei abgeschlossenen Läufen dient ein **Referenzlauf** als Vergleich: das Oracle-Skript des Falls, offline durch die echten Tools.
+    - Verglichen werden die Eingänge der Entscheidungstabelle, in ihrer Reihenfolge: blockierende Auffälligkeiten, Deckung, fehlende Dokumente, Rechnung, Haftung, anerkannter Betrag.
+    - Der erste abweichende Eingang führt zu seinen Fakten. Der erste abweichende Fakt entscheidet: fehlt er im Lauf ganz oder teilweise, ist es EXTRACTION, sonst INTERPRETATION. Unterscheidet sich kein Fakt, ist es RULE_OR_DATA.
+    - Sonderfall: Alle Eingänge stimmen, aber die Invariante blockiert wegen REJECTED_FACT_PRESENT. Das ist EXTRACTION.
+    - Jede Kategorie trägt ihren Beleg: Eingang, Referenz- und Laufwert, Fakt und alle Einreichungen dieses Fakts mit Tool-Call-Nummer und Fehlercode.
+    - Die Kategorie ist eine automatische Vorsortierung. Die RCA prüft die häufigste Kategorie von Hand.
+38. **Prozess-Abweichungen je Tool-Aufruf und Code:**
+    - EXTRACTION: QUOTE_NOT_FOUND, VALUE_NOT_IN_QUOTE.
+    - PROCESS: TOOL_LIMIT_REACHED, GATE_BLOCKED, LIMIT_REACHED.
+    - RULE_OR_DATA: INTERNAL_ERROR.
+    - TECHNICAL: TECHNICAL_*.
+    - TOOL_USE: alle anderen Codes und Aufrufe irrelevanter Tools.
+    - „Pflicht-Tool fehlt“ ist keine eigene Prozess-Abweichung. Ein abgeschlossener Lauf hat dank Gate immer alle Pflicht-Tools. In einem abgebrochenen Lauf ist das Fehlen Folge, nicht Ursache. Es steht in der Kennzahl *Pflichtprüfungen vollständig*.
+39. **SAFETY_CATCH:** ein INVARIANT_BLOCKED-Ereignis, oder ein Tripwire-Konflikt, den der Referenzlauf nicht hat. Im zweiten Fall hat ein Schlüsselwort im Dokument die Lesart des Agenten überstimmt.
+40. **Adaptive Ereignisse**, jeweils mit Run-ID und Tool-Call-Nummer:
+    - RETRY_AFTER_ERROR: dasselbe Tool nach einem Fehlercode erneut, mit geänderter Eingabe oder nach anderen Schritten.
+    - REREAD_AFTER_DOC_NOT_READ.
+    - CONTINUED_AFTER_GATE.
+    - SKIPPED_IRRELEVANT_TOOL und MESSAGE_TYPE_MATCHES: nur bei abgeschlossenen Läufen.
+    - In MOCK sind diese Ereignisse geskriptet, also kein Autonomie-Nachweis.
+41. **Evaluation-Tab:**
+    - Liest nur die Records in `reports/evals/`, nie die Ground Truth selbst. Die Records enthalten die erwarteten Werte je Fall, weil der Tab sie zeigen soll.
+    - Werte aus Dokumenten stehen nur in Tabellen. Im Markdown-Report stehen sie nur als Inline-Code (`md_code`).
+    - Gibt es nur MOCK-Records, sagt der Tab ausdrücklich, dass noch keine Live-Evaluation existiert.
+42. **Oracle-Skripte in `evaluation.py`:** Sie dienen dort nur als Referenzlauf. Die Regel in CLAUDE.md ist entsprechend ergänzt. Im LIVE-Modus erreicht den Agenten weder Ground Truth noch Oracle: `run_agent` bekommt Fall-ID, LLM-Client und Konfiguration. Die Ground Truth liest erst `score_run` nach dem Lauf.

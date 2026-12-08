@@ -1,17 +1,19 @@
 """The dashboard, driven headless with Streamlit's AppTest: no browser, no network, no cost.
 
-Runs go to a temporary folder, .env is never loaded, and no test starts a LIVE run.
+Runs and evaluation records go to a temporary folder, .env is never loaded, and no test starts a LIVE run.
 """
 
 import json
 
 import dotenv
 import pytest
+from helpers import GROUND_TRUTH
 from streamlit.testing.v1 import AppTest
 
-from claimpilot import audit, llm
+from claimpilot import audit, evaluation, llm
 from claimpilot.agent import run_agent
 from claimpilot.documents import PROJECT_ROOT, list_case_ids
+from claimpilot.guardrails import Limits
 from claimpilot.llm import MockLLM, text_block, turn
 from claimpilot.state import ReviewStatus
 
@@ -22,6 +24,7 @@ MARKDOWN_ELEMENTS = ("markdown", "caption", "title", "header", "subheader", "inf
 @pytest.fixture
 def app(tmp_path, monkeypatch):
     monkeypatch.setattr(audit, "RUNS_DIR", tmp_path)
+    monkeypatch.setattr(evaluation, "EVALS_DIR", tmp_path / "evals")
     monkeypatch.setattr(dotenv, "load_dotenv", lambda *args, **kwargs: False)
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     at = AppTest.from_file(APP, default_timeout=60)
@@ -139,3 +142,42 @@ def test_the_language_toggle_switches_to_english(app):
     app.segmented_control(key="lang").set_value("en").run()
     assert app.caption[0].value.startswith("Synthetic demo claims.")
     assert app.dataframe[0].value.columns[0] == "Claim"
+
+
+# --- evaluation view --------------------------------------------------------------------------------------------
+
+
+def open_evaluation(at):
+    at.segmented_control(key="view").set_value("evaluation").run()
+    assert not at.exception
+
+
+def test_the_evaluation_view_says_that_no_live_evaluation_exists(app):
+    open_evaluation(app)
+    assert app.info[0].value.startswith("Noch keine Live-Evaluation des Agenten.")
+
+
+def test_the_evaluation_view_shows_the_mock_self_test_as_such(app, tmp_path):
+    record = evaluation.run_eval("holdout", "MOCK", runs_dir=tmp_path, evals_dir=tmp_path / "evals")
+    open_evaluation(app)
+    assert app.info[0].value.startswith("Noch keine Live-Evaluation des Agenten.")  # a self-test is no measurement
+    overview, cases = app.dataframe[0].value, app.dataframe[1].value
+    assert list(overview["Eval"]) == [record["eval_id"]] and list(overview["Empfehlung korrekt"]) == ["4/4"]
+    assert app.selectbox(key="eval_choice").value == record["eval_id"]
+    assert any(caption.value.startswith("Selbsttest:") for caption in app.caption)
+    assert list(cases["Fall"]) == ["CLM-2026-002", "CLM-2026-005", "CLM-2026-007", "CLM-2026-010"]
+    assert all(result.endswith("(ok)") for result in cases["Ergebnis"])
+
+
+def test_the_evaluation_view_compares_v1_and_v2(app, tmp_path):
+    state = run_agent("CLM-2026-001", MockLLM.from_script("CLM-2026-001"), runs_dir=tmp_path)
+    case = evaluation.score_run(tmp_path / state.run_id, GROUND_TRUTH["CLM-2026-001"])
+    record = evaluation.build_record("dev", "LIVE", [case], Limits())
+    (tmp_path / "evals").mkdir()
+    for version, created in (("V1", "2026-12-09T10:00:00+01:00"), ("V2", "2026-12-09T11:00:00+01:00")):
+        stored = record | {"eval_id": f"test-{version}", "agent_version": version, "created_at": created}
+        (tmp_path / "evals" / f"test-{version}.json").write_text(json.dumps(stored), encoding="utf-8")
+    open_evaluation(app)
+    assert not app.info  # LIVE records exist
+    metrics = next(frame.value for frame in app.dataframe if list(frame.value.columns) == ["Kennzahl", "V1", "V2"])
+    assert metrics.iloc[0].tolist() == ["Empfehlung korrekt", "1/1", "1/1"]

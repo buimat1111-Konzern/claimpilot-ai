@@ -22,7 +22,7 @@ from typing import Any
 import streamlit as st
 from dotenv import load_dotenv
 
-from claimpilot import audit
+from claimpilot import audit, evaluation
 from claimpilot import insurance_rules as rules
 from claimpilot.agent import AGENT_VERSION, AgentConfig, run_agent
 from claimpilot.documents import CASES_DIR, PROJECT_ROOT, extract_pages, list_case_ids, load_case
@@ -242,10 +242,52 @@ TEXTS: dict[str, tuple[str, str]] = {  # (German, English); fixed strings, the o
     "audit": ("Audit-Log (roh, audit.jsonl)", "Audit log (raw, audit.jsonl)"),
     "state_unreadable": ("Der Zustand dieses Laufs ist nicht lesbar.", "The state of this run cannot be read."),
     # evaluation
-    "eval_empty": ("Noch keine Live-Evaluation. Phase 5 misst V1 und V2 auf denselben 6 Dev-Fällen und danach den "
-                   "Holdout. Hier erscheinen dann nur gemessene Werte.",
-                   "No live evaluation yet. Phase 5 measures V1 and V2 on the same 6 dev claims, then the holdout. "
-                   "Only measured values will appear here."),
+    "eval_empty": ("Noch keine Live-Evaluation des Agenten. Phase 5 misst V1 und V2 auf denselben 6 Dev-Fällen und "
+                   "danach den Holdout. Hier erscheinen dann nur gemessene Werte.",
+                   "No live evaluation of the agent yet. Phase 5 measures V1 and V2 on the same 6 dev claims, then "
+                   "the holdout. Only measured values will appear here."),
+    "eval_overview": ("Evaluationen", "Evaluations"),
+    "eval_overview_hint": ("Je Zeile ein Lauf von python -m claimpilot.evaluation, neueste zuerst. MOCK ist ein "
+                           "Selbsttest der Auswertung, keine Messung des Agenten. Kosten sind berechnete Schätzungen.",
+                           "One row per run of python -m claimpilot.evaluation, newest first. MOCK is a self-test "
+                           "of the evaluation, not a measurement of the agent. Costs are calculated estimates."),
+    "eval_compare": ("V1 → V2 auf denselben Dev-Fällen (LIVE)", "V1 → V2 on the same dev claims (LIVE)"),
+    "eval_compare_missing": ("Noch nicht gemessen: Dafür braucht es je eine LIVE-Evaluation von V1 und V2.",
+                             "Not measured yet: this needs one LIVE evaluation each of V1 and V2."),
+    "eval_detail": ("Details einer Evaluation", "Details of one evaluation"),
+    "eval_choice": ("Evaluation", "Evaluation"),
+    "eval_selftest": ("Selbsttest: Die MOCK-Läufe spielen feste Referenzskripte ab. Erwartet sind 0 Abweichungen. "
+                      "Über den Agenten sagt das nichts.",
+                      "Self-test: the MOCK runs play fixed reference scripts. 0 deviations are expected. "
+                      "This says nothing about the agent."),
+    "eval_setup": ("Modell {model}, Effort {effort}, Commit {commit}, Prompt-Hash {prompt}, erstellt {created}",
+                   "Model {model}, effort {effort}, commit {commit}, prompt hash {prompt}, created {created}"),
+    "eval_not_run": ("{count} Fälle sind nicht gelaufen. Sie zählen als fehlend, nicht als Fehler des Agenten.",
+                     "{count} claims did not run. They count as missing, not as agent failures."),
+    "eval_cases": ("Fälle", "Claims"),
+    "eval_deviations": ("Abweichungen und Fehlerkategorie", "Deviations and error category"),
+    "eval_process": ("Prozess-Abweichungen je Tool-Aufruf", "Process deviations per tool call"),
+    "eval_safety": ("Safety Catches", "Safety catches"),
+    "eval_adaptive": ("Adaptive Ereignisse (aus dem Audit-Log)", "Adaptive events (from the audit log)"),
+    "none": ("keine", "none"),
+    "col_eval": ("Eval", "Eval"),
+    "col_split": ("Split", "Split"),
+    "col_model": ("Modell", "Model"),
+    "col_cases": ("Fälle", "Claims"),
+    "col_categories": ("Fehlerkategorien", "Error categories"),
+    "col_metric": ("Kennzahl", "Metric"),
+    "col_expected": ("Erwartet", "Expected"),
+    "col_reason": ("Grund", "Reason"),
+    "col_problems": ("Abweichung", "Deviation"),
+    "col_input": ("Entscheidungs-Eingang", "Decision input"),
+    "col_reference": ("Referenz", "Reference"),
+    "col_in_run": ("im Lauf", "in the run"),
+    "col_submissions": ("Einreichungen", "Submissions"),
+    "col_code": ("Code", "Code"),
+    "col_tool_call": ("Tool-Aufruf", "Tool call"),
+    "col_detail": ("Detail", "Detail"),
+    "col_event": ("Ereignis", "Event"),
+    "col_guardrail": ("Guardrail", "Guardrail"),
     "eval_runs": ("Aufgezeichnete Läufe und ihre Tool-Sequenzen", "Recorded runs and their tool sequences"),
     "eval_runs_hint": ("MOCK-Läufe folgen festen Skripten. Ihre Sequenzen zeigen keine Modellentscheidung. "
                        "Aussagekräftig für die Autonomie sind nur LIVE-Läufe.",
@@ -799,8 +841,131 @@ def execute_run(request: dict[str, Any], config: AgentConfig, key_present: bool)
 # --- page ----------------------------------------------------------------------------------------------------
 
 
-def evaluation() -> None:
-    st.info(t("eval_empty"))
+OVERVIEW_METRICS = ("recommendation_accuracy", "amount_accuracy", "completion_rate", "critical_false_approvals",
+                    "escalation_recall", "technical_error_rate")
+RATE_LABELS = {key: (de, en) for key, de, en in evaluation.RATE_METRICS}
+
+
+def eval_records() -> list[dict[str, Any]]:
+    """The records of python -m claimpilot.evaluation, oldest first. The dashboard reads only these."""
+    return evaluation.load_records(evaluation.EVALS_DIR)  # looked up on every call, so tests can redirect it
+
+
+def share(metric: dict[str, int]) -> str:
+    return f"{metric['x']}/{metric['n']}" if metric["n"] else "–"
+
+
+def metric_label(key: str) -> str:
+    de, en = RATE_LABELS[key]
+    return de if lang() == "de" else en
+
+
+def shown(value: Any) -> str:
+    if isinstance(value, list):
+        return ", ".join(str(item) for item in value) or "–"
+    return "–" if value is None else str(value)
+
+
+def eval_overview(records: list[dict[str, Any]]) -> None:
+    rows = []
+    for record in reversed(records):  # newest first
+        m = record["metrics"]
+        rows.append({
+            t("col_eval"): record["eval_id"], t("col_split"): record["split"], t("col_mode"): record["mode"],
+            t("col_agent"): record["agent_version"], t("col_model"): shown(record["model"]),
+            t("col_cases"): share(m["cases_run"]), **{metric_label(key): share(m[key]) for key in OVERVIEW_METRICS},
+            t("col_categories"): evaluation.fmt_counts(m["outcome_categories"]),
+            t("col_duration"): shown(m["duration_mean_s"]), t("col_cost"): m["cost_total_usd"],
+        })
+    table(rows)
+
+
+def eval_comparison(records: list[dict[str, Any]]) -> None:
+    pair = {r["agent_version"]: r for r in evaluation.latest_records(records)
+            if r["split"] == "dev" and r["mode"] == "LIVE"}
+    if not {"V1", "V2"} <= pair.keys():
+        st.text(t("eval_compare_missing"))
+        return
+    v1, v2 = pair["V1"], pair["V2"]
+    table([{t("col_metric"): metric_label(key), "V1": share(v1["metrics"][key]), "V2": share(v2["metrics"][key])}
+           for key in RATE_LABELS])
+    later = {case["claim_id"]: case for case in v2["cases"]}
+    table([{
+        t("col_id"): case["claim_id"], t("col_expected"): evaluation.expected_text(case, later.get(case["claim_id"])),
+        "V1": evaluation.outcome_text(case), "V2": evaluation.outcome_text(later.get(case["claim_id"])),
+        f"{t('col_sequence')} V1": evaluation.sequence_text(case),
+        f"{t('col_sequence')} V2": evaluation.sequence_text(later.get(case["claim_id"])),
+    } for case in v1["cases"]])
+
+
+def eval_detail(record: dict[str, Any]) -> None:
+    mode = record["mode"]
+    st.badge(t(f"badge_{mode}"), color=MODE_COLORS[mode])
+    if mode == "MOCK":
+        st.caption(t("eval_selftest"))
+    st.text(t("eval_setup", model=shown(record["model"]), effort=shown(record["effort"]),
+              commit=record["git_commit"], prompt=shown(record["prompt_hash"]), created=record["created_at"]))
+    not_run = [case for case in record["cases"] if case["status"] == "NOT_RUN"]
+    if not_run:
+        st.warning(t("eval_not_run", count=len(not_run)))
+        table([{t("col_id"): case["claim_id"], t("col_reason"): case["reason"]} for case in not_run])
+    ran = [case for case in record["cases"] if case["status"] != "NOT_RUN"]
+    deviations = [(case, case["deviation"], case["deviation"].get("fact") or {}) for case in ran if case["deviation"]]
+    sections = (
+        ("eval_cases", [{
+            t("col_id"): case["claim_id"], t("col_expected"): evaluation.expected_text(case),
+            t("col_result"): evaluation.outcome_text(case), t("col_status"): case["status"],
+            t("col_tool_calls"): case["tool_calls"], t("col_model_calls"): case["model_calls"],
+            t("col_cost"): f"{Decimal(case['cost_usd']):.4f}", t("col_duration"): f"{case['duration_s']:.1f}",
+            t("col_sequence"): evaluation.sequence_text(case), t("col_run"): case["run_id"],
+        } for case in ran]),
+        ("eval_deviations", [{
+            t("col_id"): case["claim_id"], t("col_category"): deviation["category"],
+            t("col_problems"): shown(deviation["problems"]), t("col_input"): deviation["input"],
+            t("col_reference"): shown(deviation["reference"]), t("col_in_run"): shown(deviation["run"]),
+            t("col_fact"): shown(fact.get("key")), f"{t('col_fact')}: {t('col_reference')}": shown(fact.get("reference")),
+            f"{t('col_fact')}: {t('col_in_run')}": shown(fact.get("run")),
+            t("col_submissions"): shown([f"#{s['tool_call']} {'verified' if s['verified'] else s['error_code']}: "
+                                         f"{s['value']}" for s in fact.get("submissions", [])]),
+        } for case, deviation, fact in deviations]),
+        ("eval_process", [{
+            t("col_id"): case["claim_id"], t("col_category"): item["category"], t("col_code"): item["code"],
+            t("col_tool_call"): shown(item["tool_call"]), t("col_tool"): shown(item["tool"]),
+            t("col_detail"): shown(item["detail"]),
+        } for case in ran for item in case["process_deviations"]]),
+        ("eval_safety", [{
+            t("col_id"): case["claim_id"], t("col_guardrail"): item["guardrail"],
+            t("col_tool_call"): shown(item["tool_call"]), t("col_detail"): shown(item["detail"]),
+        } for case in ran for item in case["safety_catches"]]),
+        ("eval_adaptive", [{
+            t("col_id"): case["claim_id"], t("col_event"): item["event"], t("col_tool_call"): shown(item["tool_call"]),
+            t("col_detail"): item["detail"], t("col_run"): item["run_id"],
+        } for case in ran for item in case["adaptive_events"]]),
+    )
+    for key, rows in sections:
+        st.markdown(f"**{t(key)}**")
+        if rows:
+            table(rows)
+        else:
+            st.text(t("none"))
+
+
+def evaluation_view() -> None:
+    records = eval_records()
+    if not any(record["mode"] != "MOCK" for record in records):
+        st.info(t("eval_empty"))
+    if records:
+        st.subheader(t("eval_overview"))
+        st.caption(t("eval_overview_hint"))
+        eval_overview(records)
+        st.subheader(t("eval_compare"))
+        eval_comparison(records)
+        st.subheader(t("eval_detail"))
+        ids = [record["eval_id"] for record in reversed(records)]
+        if st.session_state.get("eval_choice") not in ids:
+            st.session_state["eval_choice"] = ids[0]
+        choice = st.selectbox(t("eval_choice"), ids, key="eval_choice")
+        eval_detail(next(record for record in records if record["eval_id"] == choice))
     st.subheader(t("eval_runs"))
     st.caption(t("eval_runs_hint"))
     metas = sorted(audit.find_runs(runs_dir()), key=lambda meta: (meta["claim_id"], meta["started_at"]))
@@ -854,7 +1019,7 @@ def main() -> None:
         elif view == "workspace":
             workspace(config, key_present)
         else:
-            evaluation()
+            evaluation_view()
 
 
 main()
