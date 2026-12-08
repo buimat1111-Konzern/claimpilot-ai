@@ -93,6 +93,32 @@ Gefunden und behoben:
 
 **CLI-Sperre für LIVE:** Ohne `.env` endet `--mode LIVE` mit „API key present: no“ und Exit-Code 2, ohne einen Fall zu starten (über die CLI geprüft). Mit Key, aber ohne `--confirm-live`, endet er ebenfalls mit Exit-Code 2 (im Test geprüft).
 
+**MOCK-Selbsttest über die CLI** auf Commit `a28e5ed`. Die Records liegen in `reports/evals/`, der Bericht in `reports/evaluation_report.md`.
+
+| Kennzahl | Dev (6 Fälle) | Holdout (4 Fälle) |
+|---|---|---|
+| Empfehlung, Betrag, Abschluss, entscheidende Regel, Nachrichtentyp, Pflichtprüfungen | je 6/6 | je 4/4 |
+| Pflicht-Tools abgedeckt | 35/35 | 24/24 |
+| Kritische Fehlfreigaben | 0/3 | 0/3 |
+| Eskalations-Recall | 1/1 | 1/1 |
+| Technische Fehler | 0/6 | 0/4 |
+| Abweichungen, Prozess-Abweichungen, Safety Catches | 0 | 0 |
+| Adaptive Ereignisse | MESSAGE_TYPE_MATCHES 6, SKIPPED_IRRELEVANT_TOOL 1 (Fall 004) | MESSAGE_TYPE_MATCHES 4 |
+| Unterschiedliche Tool-Sequenzen | 2/6 | 1/4 |
+| Kosten | 0 $ | 0 $ |
+
+Das prüft die Auswertung, nicht den Agenten. MOCK spielt die Oracle-Skripte ab. Darum sind 0 Abweichungen erwartet, und die adaptiven Ereignisse sind geskriptet.
+
+**Browser-Check** des Evaluation-Tabs im Browser-Pane, 0,00 $:
+- Oben steht „Noch keine Live-Evaluation des Agenten.“
+- Die Übersicht zeigt genau die beiden neuen Records, den neuesten zuerst.
+- V1 → V2 steht als „Noch nicht gemessen“.
+- Details des Holdout-Records:
+  - MOCK-Badge, Hinweis „Selbsttest“, Modell, Commit `a28e5ed`, Prompt-Hash
+  - Abweichungen, Prozess-Abweichungen und Safety Catches jeweils „keine“
+  - adaptive Ereignisse als Tabelle mit 4 × MESSAGE_TYPE_MATCHES
+- Die Browser-Konsole meldet keine Fehler.
+
 **Live-Läufe:** weiterhin keine. API-Kosten bisher: 0,00 $.
 
 ## Umgebung
@@ -125,4 +151,5 @@ Details: `data/ground_truth/expected.json`. Herleitung: `docs/MASTER_PLAN.md`.
 - [ ] Phase 5, kostenpflichtig, nach Kostenfreigabe: Tag `agent-v1`, V1 auf 6 Dev-Fällen, RCA in `reports/rca.md`, genau eine Änderung, Tag `agent-v2`, V2 auf denselben 6 Dev-Fällen, Holdout (4 Fälle) mit V2
 - [ ] Live-Anzeige im Dashboard bei einem echten LIVE-Lauf ansehen (frühestens mit dem Smoke-Test oder in Phase 6)
 - [ ] Git-Identität ist ein Platzhalter. Vor einer Veröffentlichung ersetzen.
+- [ ] Vor einer Veröffentlichung entscheiden, ob die Run-Ordner der Evaluationen mit ins Repo kommen. `runs/` ist git-ignoriert, aber Report und Records verweisen auf Run-IDs.
 - [ ] Optional: den alten 15-Tage-Plan nach `docs/archive/` legen
