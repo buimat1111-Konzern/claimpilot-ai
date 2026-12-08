@@ -1,0 +1,15 @@
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true
+# Local only: the page can start paid LIVE runs, so it must not be reachable from the network.
+address = "localhost"
+
+[client]
+# No "Deploy" button: this project is never published to a cloud.
+toolbarMode = "minimal"
+
+[runner]
+# No implicit rendering: a bare expression in app.py must never turn into Markdown.
+magicEnabled = false

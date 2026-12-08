@@ -9,7 +9,7 @@ Stand: 08.12.2026 · Branch `mvp` · Agent-Version: V1 (Prompt `prompts/claims_a
 | 1 | Setup, Doku, Demo-Police, 10 Fälle als PDF, Ground Truth, Oracle-Skripte | erledigt |
 | 2 | Regeln, 6 Tools, Faktenprüfung, Invariante, Konsistenz 10/10 | erledigt |
 | 3 | Agent Loop, MOCK/LIVE/REPLAY, Guardrails, Audit, Live-Smoke-Test (kostenpflichtig) | Code fertig, Live-Smoke-Test offen |
-| 4 | Streamlit-Dashboard | offen |
+| 4 | Streamlit-Dashboard | erledigt (geprüft mit MOCK, ohne LIVE-Lauf) |
 | 5 | Evaluation V1 → V2 auf 6 Dev-Fällen, Holdout mit 4 Fällen (kostenpflichtig) | offen |
 | 6 | End-to-End-Demo, README DE/EN, Demo-Skript (kostenpflichtig, falls LIVE) | offen |
 
@@ -54,6 +54,34 @@ Stand: 08.12.2026 · Branch `mvp` · Agent-Version: V1 (Prompt `prompts/claims_a
 
 **Live-Läufe:** noch keine. API-Kosten bisher: 0,00 $.
 
+**Phase 4 (Dashboard, ohne Kosten):** `uv run pytest` ergibt **235 passed, 1 skipped** in rund 24 s.
+
+| Neue Testdatei | Tests | Was geprüft wird |
+|---|---|---|
+| `test_dashboard.py` | 10 | Mit Streamlits AppTest, ohne Browser, Laufordner temporär, `.env` wird nicht geladen. Geprüft werden: Inbox mit 10 Fällen, MOCK-Lauf per Button bis zur Vorlage (189,00 EUR), Freigabe ändert nur den Review-Status, Korrektur ohne Notiz abgelehnt, eskalierter Lauf nur weiterleitbar, LIVE gesperrt ohne Key und ohne Kostenbestätigung, REPLAY gesperrt ohne Aufzeichnung, REPLAY einer Aufzeichnung als solche gekennzeichnet, Injection-Text aus Fall 010 nur als Klartext, Sprachwechsel |
+| `test_security.py` | (3) | prüft jetzt auch `app.py` auf Ground-Truth-Zugriffe |
+
+**Browser-Check** im Browser-Pane, nur MOCK, 0,00 $:
+- Inbox: Zeilenklick öffnet den Fall.
+- MOCK-Lauf von Fall 010 endet mit COMPLETED und MANUAL_REVIEW.
+- Sichtbar sind Tool-Aufrufe mit Eingabe und Ergebnis, Belege, Klauseln, Security-Flags, der Entwurf mit Banner und das Review.
+- Freigabe gespeichert; eine Korrektur ohne Notiz wird abgelehnt.
+- LIVE und REPLAY sind gesperrt, mit Hinweis.
+- Evaluation-Tab und Sprachwechsel funktionieren.
+
+Gefunden und behoben:
+- Kennzahlen wurden abgeschnitten.
+- Ein Hinweistext widersprach sich im MOCK-Modus.
+- Der Server war im ganzen Netzwerk erreichbar; jetzt nur noch über `localhost`.
+
+**Nicht im Browser gesehen:** die Live-Anzeige der Tool-Aufrufe während eines Laufs, weil ein MOCK-Lauf in 0,1 s fertig ist. Ihr Code läuft in den AppTests ohne Fehler, auch mit GATE_BLOCKED-Meldungen. Sichtbar wird sie erst bei einem LIVE-Lauf.
+
+**Ladezeit:**
+- Python-Importe: 6,2–6,7 s, gemessen in zwei Prozessen.
+- Seite nach Serverstart: Die Inbox-Tabelle steht nach 5–10 s, gemessen in 5-s-Schritten.
+- Neu laden bei warmem Server: unter 3 s.
+- Der allererste Start des Tages dauerte deutlich länger (nicht exakt gemessen). Für eine Demo den Server also vorher starten.
+
 ## Umgebung
 
 - Python 3.12.16 (über uv)
@@ -81,5 +109,6 @@ Details: `data/ground_truth/expected.json`. Herleitung: `docs/MASTER_PLAN.md`.
 - [x] Ground Truth der kritischen Fälle geprüft und freigegeben (08.12.2026)
 - [ ] `.env` aus `.env.example` anlegen und den Schlüssel nur dort eintragen (nötig für den Live-Smoke-Test)
 - [ ] Live-Smoke-Test Fall 001 nach Kostenfreigabe
+- [ ] Live-Anzeige im Dashboard bei einem echten LIVE-Lauf ansehen (frühestens mit dem Smoke-Test oder in Phase 6)
 - [ ] Git-Identität ist ein Platzhalter. Vor einer Veröffentlichung ersetzen.
 - [ ] Optional: den alten 15-Tage-Plan nach `docs/archive/` legen

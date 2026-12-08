@@ -32,7 +32,8 @@ def test_no_api_key_in_project_files():
 
 
 def agent_sources():
-    sources = [p for p in AGENT_DIR.glob("*.py") if p.name != "evaluation.py"]
+    """Agent code, prompts and the dashboard: none of them may read the ground truth."""
+    sources = [p for p in AGENT_DIR.glob("*.py") if p.name != "evaluation.py"] + [PROJECT_ROOT / "app.py"]
     prompts = PROJECT_ROOT / "prompts"
     if prompts.is_dir():
         sources += list(prompts.glob("*"))
