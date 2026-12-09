@@ -17,7 +17,8 @@ As of 2026-12-09: branch `mvp`, agent version V1.
 | Evaluation runner, error analysis, report | built | MOCK self-test: dev 6/6, holdout 4/4 |
 | Live runs with Claude | **not run yet** | API cost so far: 0.00 USD |
 | V1 → V2 comparison, holdout with V2 | **not measured yet** | – |
-| End-to-end demo, 3-minute demo script | open | – |
+| 3-minute demo script (DE/EN) | written, clicks checked with MOCK | numbers follow after the live runs |
+| End-to-end demo | open | – |
 
 MOCK runs replay fixed reference scripts instead of calling a model. They prove that the plumbing and the evaluation work. They do not prove that the model picks the right tools; only live runs can show that. So this project does not call the agent "live demonstrable" before its first successful live run.
 
@@ -286,4 +287,5 @@ No chain of thought is invented. The real tool calls and results show what the a
 - [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md): approved plan and implementation notes (German)
 - [docs/BACKLOG.md](docs/BACKLOG.md): postponed on purpose (DE/EN)
 - [reports/evaluation_report.md](reports/evaluation_report.md): evaluation report (DE/EN)
+- [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md): 3-minute demo script (DE/EN)
 - [CLAUDE.md](CLAUDE.md): rules for Claude Code in this repository

@@ -17,7 +17,8 @@ Stand 09.12.2026: Branch `mvp`, Agent-Version V1.
 | Eval-Runner, Fehleranalyse, Report | gebaut | MOCK-Selbsttest: Dev 6/6, Holdout 4/4 |
 | Live-Läufe mit Claude | **noch keine** | API-Kosten bisher: 0,00 $ |
 | Vergleich V1 → V2, Holdout mit V2 | **noch nicht gemessen** | – |
-| End-to-End-Demo, dreiminütiges Demo-Skript | offen | – |
+| Dreiminütiges Demo-Skript (DE/EN) | geschrieben, Klicks mit MOCK geprüft | Zahlen folgen nach den Live-Läufen |
+| End-to-End-Demo | offen | – |
 
 MOCK-Läufe spielen feste Referenzskripte ab, statt ein Modell zu fragen. Sie beweisen, dass Infrastruktur und Auswertung funktionieren. Sie beweisen nicht, dass das Modell die richtigen Tools wählt; das zeigen nur Live-Läufe. Darum nennt dieses Projekt den Agenten erst nach dem ersten erfolgreichen Live-Lauf „live demonstrierbar“.
 
@@ -286,4 +287,5 @@ Es wird kein Denkprozess erfunden. Die echten Tool-Aufrufe und Ergebnisse zeigen
 - [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md): freigegebener Plan und Umsetzungsnotizen
 - [docs/BACKLOG.md](docs/BACKLOG.md): bewusst verschoben (DE/EN)
 - [reports/evaluation_report.md](reports/evaluation_report.md): Evaluationsbericht (DE/EN)
+- [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md): dreiminütiges Demo-Skript (DE/EN)
 - [CLAUDE.md](CLAUDE.md): Regeln für Claude Code in diesem Repository

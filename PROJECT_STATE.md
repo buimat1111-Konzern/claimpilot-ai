@@ -11,7 +11,7 @@ Stand: 09.12.2026 · Branch `mvp` · Agent-Version: V1 (Prompt `prompts/claims_a
 | 3 | Agent Loop, MOCK/LIVE/REPLAY, Guardrails, Audit, Live-Smoke-Test (kostenpflichtig) | Code fertig, Live-Smoke-Test offen |
 | 4 | Streamlit-Dashboard | erledigt (geprüft mit MOCK, ohne LIVE-Lauf) |
 | 5 | Evaluation V1 → V2 auf 6 Dev-Fällen, Holdout mit 4 Fällen (kostenpflichtig) | Eval-Runner, Fehleranalyse, Report und Evaluation-Tab fertig (geprüft mit MOCK); Live-Läufe offen |
-| 6 | End-to-End-Demo, README DE/EN, Demo-Skript (kostenpflichtig, falls LIVE) | README DE/EN fertig (ohne Kosten); End-to-End-Demo und Demo-Skript offen |
+| 6 | End-to-End-Demo, README DE/EN, Demo-Skript (kostenpflichtig, falls LIVE) | README DE/EN und Demo-Skript fertig (ohne Kosten); End-to-End-Demo offen |
 
 ## Gemessene Ergebnisse
 
@@ -131,6 +131,15 @@ Das prüft die Auswertung, nicht den Agenten. MOCK spielt die Oracle-Skripte ab.
 - Nicht erneut ausgeführt: der MOCK-Selbsttest der Evaluation (er hätte einen weiteren Record neben die committeten gelegt) und die LIVE-Befehle (kostenpflichtig).
 - Korrigiert: `.env.example` behauptete, `CLAIMPILOT_MODE` gelte auch fürs Dashboard. Das Dashboard startet aber immer in MOCK.
 
+**Phase 6 (Demo-Skript, ohne Kosten):** `docs/DEMO_SCRIPT.md`, DE + EN, drei Minuten: Fall 001 mit Freigabe, Angriffsfall 010, Evaluation. Geprüft im Browser-Pane mit MOCK, 0,00 $:
+- Fall 001 endet mit COMPLETED, RECOMMEND_APPROVAL und 189,00 EUR. „Freigeben“ zeigt „Review gespeichert: APPROVED. Es wurde nichts gezahlt und nichts versendet.“, und im Audit-Log steht ein REVIEW-Eintrag.
+- Fall 010 zeigt MANUAL_REVIEW, Betrag offen und den Hinweis auf Anweisungen im Dokument.
+- REPLAY ohne Aufzeichnung meldet „Für diesen Fall gibt es noch keine LIVE-Aufzeichnung. REPLAY braucht zuerst einen LIVE-Lauf.“
+- Alle im Skript zitierten Beschriftungen stehen auf Deutsch und Englisch genau so im Code.
+- Die Sprechtexte haben 327 Wörter (DE) und 359 (EN). Das Timing ist nur aus der Wortzahl geschätzt, noch nicht mit Stoppuhr geprobt.
+- Ladezeit heute: Die Inbox-Tabelle stand 8–16 s nach dem Serverstart.
+- Zahlen, die erst die Live-Läufe liefern, stehen als Platzhalter ‹…› im Skript.
+
 ## Umgebung
 
 - Python 3.12.16 (über uv)
@@ -159,6 +168,7 @@ Details: `data/ground_truth/expected.json`. Herleitung: `docs/MASTER_PLAN.md`.
 - [ ] `.env` aus `.env.example` anlegen und den Schlüssel nur dort eintragen (nötig für alle Live-Läufe)
 - [ ] Live-Smoke-Test Fall 001 nach Kostenfreigabe
 - [ ] Phase 5, kostenpflichtig, nach Kostenfreigabe: Tag `agent-v1`, V1 auf 6 Dev-Fällen, RCA in `reports/rca.md`, genau eine Änderung, Tag `agent-v2`, V2 auf denselben 6 Dev-Fällen, Holdout (4 Fälle) mit V2
+- [ ] Platzhalter ‹…› im Demo-Skript nach den Live-Läufen füllen; die Demo einmal mit Stoppuhr proben
 - [ ] Live-Anzeige im Dashboard bei einem echten LIVE-Lauf ansehen (frühestens mit dem Smoke-Test oder in Phase 6)
 - [ ] Git-Identität ist ein Platzhalter. Vor einer Veröffentlichung ersetzen.
 - [ ] Vor einer Veröffentlichung entscheiden, ob die Run-Ordner der Evaluationen mit ins Repo kommen. `runs/` ist git-ignoriert, aber Report und Records verweisen auf Run-IDs.
