@@ -11,7 +11,7 @@ Stand: 09.12.2026 · Branch `mvp` · Agent-Version: V1 (Prompt `prompts/claims_a
 | 3 | Agent Loop, MOCK/LIVE/REPLAY, Guardrails, Audit, Live-Smoke-Test (kostenpflichtig) | Code fertig, Live-Smoke-Test offen |
 | 4 | Streamlit-Dashboard | erledigt (geprüft mit MOCK, ohne LIVE-Lauf) |
 | 5 | Evaluation V1 → V2 auf 6 Dev-Fällen, Holdout mit 4 Fällen (kostenpflichtig) | Eval-Runner, Fehleranalyse, Report und Evaluation-Tab fertig (geprüft mit MOCK); Live-Läufe offen |
-| 6 | End-to-End-Demo, README DE/EN, Demo-Skript (kostenpflichtig, falls LIVE) | offen |
+| 6 | End-to-End-Demo, README DE/EN, Demo-Skript (kostenpflichtig, falls LIVE) | README DE/EN fertig (ohne Kosten); End-to-End-Demo und Demo-Skript offen |
 
 ## Gemessene Ergebnisse
 
@@ -120,6 +120,16 @@ Das prüft die Auswertung, nicht den Agenten. MOCK spielt die Oracle-Skripte ab.
 - Die Browser-Konsole meldet keine Fehler.
 
 **Live-Läufe:** weiterhin keine. API-Kosten bisher: 0,00 $.
+
+**Phase 6 (README, ohne Kosten):** `README.md` (EN) und `README.de.md` (DE), gleich aufgebaut. Geprüft wurde:
+- Alle 8 lokalen Links je README zeigen auf vorhandene Dateien.
+- Die kostenlosen Befehle laufen:
+  - `uv sync --dry-run` meldet „Would make no changes“.
+  - Der MOCK-Lauf von Fall 001 über die CLI endet mit COMPLETED, 6/12 Tool-Aufrufen und 0 $.
+  - REPLAY ohne Aufzeichnung meldet „No recorded LIVE run of CLM-2026-001 to replay.“
+  - `--report` erzeugt den Bericht byte-gleich neu.
+- Nicht erneut ausgeführt: der MOCK-Selbsttest der Evaluation (er hätte einen weiteren Record neben die committeten gelegt) und die LIVE-Befehle (kostenpflichtig).
+- Korrigiert: `.env.example` behauptete, `CLAIMPILOT_MODE` gelte auch fürs Dashboard. Das Dashboard startet aber immer in MOCK.
 
 ## Umgebung
 
