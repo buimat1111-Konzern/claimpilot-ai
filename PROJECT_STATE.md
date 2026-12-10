@@ -1,6 +1,6 @@
 # PROJECT_STATE – ClaimPilot AI
 
-Stand: 09.12.2026 · Branch `mvp` · Agent-Version: V1 (Prompt `prompts/claims_agent_v1.md`)
+Stand: 10.12.2026 · Branch `mvp` · Agent-Version: V1 (Prompt `prompts/claims_agent_v1.md`)
 
 ## Phasen
 
@@ -8,8 +8,8 @@ Stand: 09.12.2026 · Branch `mvp` · Agent-Version: V1 (Prompt `prompts/claims_a
 |---|---|---|
 | 1 | Setup, Doku, Demo-Police, 10 Fälle als PDF, Ground Truth, Oracle-Skripte | erledigt |
 | 2 | Regeln, 6 Tools, Faktenprüfung, Invariante, Konsistenz 10/10 | erledigt |
-| 3 | Agent Loop, MOCK/LIVE/REPLAY, Guardrails, Audit, Live-Smoke-Test (kostenpflichtig) | Code fertig, Live-Smoke-Test offen |
-| 4 | Streamlit-Dashboard | erledigt (geprüft mit MOCK, ohne LIVE-Lauf) |
+| 3 | Agent Loop, MOCK/LIVE/REPLAY, Guardrails, Audit, Live-Smoke-Test (kostenpflichtig) | erledigt (Live-Smoke-Test am 10.12.2026 bestanden) |
+| 4 | Streamlit-Dashboard | erledigt (geprüft mit MOCK, LIVE und REPLAY) |
 | 5 | Evaluation V1 → V2 auf 6 Dev-Fällen, Holdout mit 4 Fällen (kostenpflichtig) | Eval-Runner, Fehleranalyse, Report und Evaluation-Tab fertig (geprüft mit MOCK); Live-Läufe offen |
 | 6 | End-to-End-Demo, README DE/EN, Demo-Skript (kostenpflichtig, falls LIVE) | README DE/EN und Demo-Skript fertig (ohne Kosten); End-to-End-Demo offen |
 
@@ -140,10 +140,34 @@ Das prüft die Auswertung, nicht den Agenten. MOCK spielt die Oracle-Skripte ab.
 - Ladezeit heute: Die Inbox-Tabelle stand 8–16 s nach dem Serverstart.
 - Zahlen, die erst die Live-Läufe liefern, stehen als Platzhalter ‹…› im Skript.
 
+**Live-Smoke-Test Fall 001 (10.12.2026, kostenpflichtig):** zwei LIVE-Läufe auf Commit `48fff18` mit Prompt-Hash `0b644d9c41a6`, Modell `claude-opus-5-5` und Effort `medium`.
+
+| | Lauf 1 (CLI) | Lauf 2 (Dashboard) |
+|---|---|---|
+| Run-ID | `20261210-125552-CLM-2026-001-live-adbb` | `20261210-134253-CLM-2026-001-live-6a8b` |
+| Ergebnis | COMPLETED, RECOMMEND_APPROVAL, 189,00 EUR | gleich |
+| Tool-Aufrufe | 6 von 12, kein Fehlercode | 6 von 12, kein Fehlercode |
+| Modellaufrufe | 7 von 16 | 7 von 16 |
+| Dauer | 28,8 s | 25,4 s |
+| Kosten (berechnete Schätzung) | 0,1256 $ | 0,1255 $ |
+| Review | offen | freigegeben (APPROVED, ohne Notiz) |
+
+- Die API nahm alle 14 Anfragen an: kein Fehler 400, kein Fallback, jede Antwort kam von `claude-opus-5-5`.
+- Beide Läufe wählten dieselbe Tool-Reihenfolge wie das MOCK-Skript. Je Lauf hatten alle 24 Fakten ein wörtliches Zitat, das Python bestätigt hat.
+- Caching ab dem zweiten Modellaufruf: In Lauf 1 wurden pro Aufruf 6.315 bis 12.113 Tokens aus dem Cache gelesen. Die Kosten entfielen zu 50 % auf Cache-Schreiben, zu 40 % auf Output und zu 9 % auf Cache-Lesen. Ohne Caching wären es rechnerisch etwa 0,33 $ gewesen.
+- Thinking: je Lauf ein Block, vor `check_coverage`. Sein Text kommt nicht im Klartext zurück, nur die Signatur.
+- Freitext variiert, Entscheidung nicht. Gleich waren alle 24 Fakten (Schlüssel, Wert, Dokument), Empfehlung, Betrag und Entwurf. Anders waren ein Zitat (`activity_context`, beide Male bestätigt), die Zusammenfassung und die Abschlussnotiz. Die Notiz hatte 6 bzw. 4 Sätze; der Prompt verlangt 2–3.
+- REPLAY von Lauf 1 im Dashboard: COMPLETED in 0,05 s, ohne Kosten. Alle 7 Request-Fingerprints, alle Tool-Ein- und -Ausgaben, die Entscheidung und der Entwurf waren identisch. Gekennzeichnet mit dem Badge „REPLAY – Aufzeichnung, kein Live-Lauf“ und dem Hinweis „Das ist kein gerade ausgeführter Live-Lauf.“
+- Live-Anzeige: während Lauf 2 vom Nutzer im Browser beobachtet, nicht automatisiert geprüft. Server-Log ohne Fehler.
+- Key-Scan nach den Läufen: 279 Dateien, kein Key außerhalb von `.env`, auch nicht in den Run-Protokollen.
+
+**Live-Kosten bisher:** 0,2511 $. Das ist eine lokale Schätzung aus den Run-Protokollen, keine Rechnung des Anbieters.
+
 ## Umgebung
 
 - Python 3.12.16 (über uv)
 - Pakete: anthropic 2.18.0, pydantic 2.14.4, streamlit 1.68.0, pymupdf 2.2, python-dotenv 1.2.4, pytest 9.2.0
+- LIVE-Einstellungen für die Evaluation (in `.env`, festgelegt am 10.12.2026): Modell `claude-opus-5-5`, Effort `medium`, Gesamtbudget 4,00 $, Fallbudget 0,50 $. Grundlage: 16 Eval-Läufe, geschätzt 1,97 $, mit 50 % Puffer 2,96 $, hochgerechnet aus 0,0179 $ je Modellaufruf im Smoke-Test.
 
 ## Fälle
 
@@ -165,11 +189,11 @@ Details: `data/ground_truth/expected.json`. Herleitung: `docs/MASTER_PLAN.md`.
 ## Offene Punkte
 
 - [x] Ground Truth der kritischen Fälle geprüft und freigegeben (08.12.2026)
-- [ ] `.env` aus `.env.example` anlegen und den Schlüssel nur dort eintragen (nötig für alle Live-Läufe)
-- [ ] Live-Smoke-Test Fall 001 nach Kostenfreigabe
+- [x] `.env` aus `.env.example` anlegen und den Schlüssel nur dort eintragen (10.12.2026)
+- [x] Live-Smoke-Test Fall 001 nach Kostenfreigabe (10.12.2026, bestanden)
 - [ ] Phase 5, kostenpflichtig, nach Kostenfreigabe: Tag `agent-v1`, V1 auf 6 Dev-Fällen, RCA in `reports/rca.md`, genau eine Änderung, Tag `agent-v2`, V2 auf denselben 6 Dev-Fällen, Holdout (4 Fälle) mit V2
 - [ ] Platzhalter ‹…› im Demo-Skript nach den Live-Läufen füllen; die Demo einmal mit Stoppuhr proben
-- [ ] Live-Anzeige im Dashboard bei einem echten LIVE-Lauf ansehen (frühestens mit dem Smoke-Test oder in Phase 6)
+- [x] Live-Anzeige im Dashboard bei einem echten LIVE-Lauf ansehen (10.12.2026, Lauf 2 des Smoke-Tests)
 - [ ] Git-Identität ist ein Platzhalter. Vor einer Veröffentlichung ersetzen.
 - [ ] Vor einer Veröffentlichung entscheiden, ob die Run-Ordner der Evaluationen mit ins Repo kommen. `runs/` ist git-ignoriert, aber Report und Records verweisen auf Run-IDs.
 - [ ] Optional: den alten 15-Tage-Plan nach `docs/archive/` legen

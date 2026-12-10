@@ -8,14 +8,14 @@ ClaimPilot AI is a bounded-autonomous **single agent** for synthetic German pers
 
 ## Status
 
-As of 2026-12-09: branch `mvp`, agent version V1.
+As of 2026-12-10: branch `mvp`, agent version V1.
 
 | Part | State | Measured |
 |---|---|---|
 | Agent loop, 6 tools, guardrails, audit trail | built | `uv run pytest`: 257 passed, 1 skipped (the paid live test). No network, no cost |
-| Dashboard (Streamlit) | built | checked in the browser with MOCK runs |
+| Dashboard (Streamlit) | built | checked in the browser with MOCK, LIVE and REPLAY runs |
 | Evaluation runner, error analysis, report | built | MOCK self-test: dev 6/6, holdout 4/4 |
-| Live runs with Claude | **not run yet** | API cost so far: 0.00 USD |
+| Live runs with Claude | smoke test of claim 001 passed (2 runs) | both COMPLETED with 189.00 EUR as expected; about 0.13 USD and 25–29 s each |
 | V1 → V2 comparison, holdout with V2 | **not measured yet** | – |
 | 3-minute demo script (DE/EN) | written, clicks checked with MOCK | numbers follow after the live runs |
 | End-to-end demo | open | – |
@@ -230,7 +230,7 @@ uv run python -m claimpilot.evaluation --split dev --mode LIVE --confirm-live   
 uv run python -m claimpilot.agent --case CLM-2026-001 --mode REPLAY             # replay the latest live run, no cost
 ```
 
-- **Cost:** the planning estimate, not yet measured, is 0.15–0.35 USD per claim with Opus 5.5 at effort `medium`.
+- **Cost:** measured for claim 001: about 0.13 USD per run (2 runs, Opus 5.5, effort `medium`). The other claims are not measured yet; the planning estimate is 0.15–0.35 USD per claim.
 - **Budget stop:** the evaluation starts no further claim once less than one claim budget (0.50 USD) is left of the total budget.
 - **In the dashboard:** LIVE needs a key and an explicit cost confirmation.
 

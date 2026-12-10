@@ -8,14 +8,14 @@ ClaimPilot AI ist ein begrenzt autonomer **Single-Agent** für synthetische Sach
 
 ## Stand
 
-Stand 09.12.2026: Branch `mvp`, Agent-Version V1.
+Stand 10.12.2026: Branch `mvp`, Agent-Version V1.
 
 | Teil | Zustand | Gemessen |
 |---|---|---|
 | Agent Loop, 6 Tools, Guardrails, Audit-Trail | gebaut | `uv run pytest`: 257 passed, 1 skipped (der kostenpflichtige Live-Test). Ohne Netzwerk, ohne Kosten |
-| Dashboard (Streamlit) | gebaut | im Browser mit MOCK-Läufen geprüft |
+| Dashboard (Streamlit) | gebaut | im Browser mit MOCK-, LIVE- und REPLAY-Läufen geprüft |
 | Eval-Runner, Fehleranalyse, Report | gebaut | MOCK-Selbsttest: Dev 6/6, Holdout 4/4 |
-| Live-Läufe mit Claude | **noch keine** | API-Kosten bisher: 0,00 $ |
+| Live-Läufe mit Claude | Smoke-Test Fall 001 bestanden (2 Läufe) | beide COMPLETED mit 189,00 EUR wie erwartet; je etwa 0,13 $ und 25–29 s |
 | Vergleich V1 → V2, Holdout mit V2 | **noch nicht gemessen** | – |
 | Dreiminütiges Demo-Skript (DE/EN) | geschrieben, Klicks mit MOCK geprüft | Zahlen folgen nach den Live-Läufen |
 | End-to-End-Demo | offen | – |
@@ -230,7 +230,7 @@ uv run python -m claimpilot.evaluation --split dev --mode LIVE --confirm-live   
 uv run python -m claimpilot.agent --case CLM-2026-001 --mode REPLAY             # neuesten Live-Lauf abspielen, ohne Kosten
 ```
 
-- **Kosten:** Die Planungsschätzung, noch nicht gemessen, liegt bei 0,15–0,35 $ je Fall mit Opus 5.5 und Effort `medium`.
+- **Kosten:** Gemessen für Fall 001: etwa 0,13 $ je Lauf (2 Läufe, Opus 5.5, Effort `medium`). Die anderen Fälle sind noch nicht gemessen; die Planungsschätzung liegt bei 0,15–0,35 $ je Fall.
 - **Budget-Stopp:** Die Evaluation startet keinen weiteren Fall, sobald vom Gesamtbudget weniger als ein Fallbudget (0,50 $) übrig ist.
 - **Im Dashboard:** LIVE braucht einen Key und eine ausdrückliche Kostenbestätigung.
 
