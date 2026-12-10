@@ -14,9 +14,10 @@ Stand 10.12.2026: Branch `mvp`, Agent-Version V1.
 |---|---|---|
 | Agent Loop, 6 Tools, Guardrails, Audit-Trail | gebaut | `uv run pytest`: 257 passed, 1 skipped (der kostenpflichtige Live-Test). Ohne Netzwerk, ohne Kosten |
 | Dashboard (Streamlit) | gebaut | im Browser mit MOCK-, LIVE- und REPLAY-Läufen geprüft |
-| Eval-Runner, Fehleranalyse, Report | gebaut | MOCK-Selbsttest: Dev 6/6, Holdout 4/4 |
+| Eval-Runner, Fehleranalyse, Report | gebaut | MOCK-Selbsttest: Dev 6/6, Holdout 4/4; LIVE mit V1 auf Dev: 6/6 |
 | Live-Läufe mit Claude | Smoke-Test Fall 001 bestanden (2 Läufe) | beide COMPLETED mit 189,00 EUR wie erwartet; je etwa 0,13 $ und 25–29 s |
-| Vergleich V1 → V2, Holdout mit V2 | **noch nicht gemessen** | – |
+| Vergleich V1 → V2 | **entfällt**: V1 hatte auf Dev keine Abweichung | – |
+| Holdout (4 Fälle) mit V1 | **noch nicht gemessen** | – |
 | Dreiminütiges Demo-Skript (DE/EN) | geschrieben, Klicks mit MOCK geprüft | Zahlen folgen nach den Live-Läufen |
 | End-to-End-Demo | offen | – |
 
@@ -181,7 +182,9 @@ Jede Evaluation wird als JSON-Record in `reports/evals/` gespeichert. Der Berich
   4. Dieselben 6 Dev-Fälle mit gleichem Modell, Effort und gleichen Limits laufen lassen.
   5. Den Holdout einmal mit V2 laufen lassen.
 
-**Ergebnisse bisher:** noch keine Live-Evaluation. Der MOCK-Selbsttest ergibt Dev 6/6 und Holdout 4/4 mit 0 Abweichungen. Das prüft die Auswertung, nicht den Agenten. Details stehen in [reports/evaluation_report.md](reports/evaluation_report.md).
+  Gemessen am 10.12.2026: V1 hatte auf Dev keine Abweichung. Ohne Befund gibt es keine Root Cause und keine begründete Änderung. Deshalb entfällt V2, und der Holdout läuft einmal mit V1 (siehe [reports/rca.md](reports/rca.md)).
+
+**Ergebnisse bisher:** V1 auf den 6 Dev-Fällen (LIVE, 10.12.2026): Empfehlung, Betrag, entscheidende Regel und Nachrichtentyp je 6/6, 0 Abweichungen, 0/3 kritische Fehlfreigaben, 0,59 $ (berechnet). V2 entfällt; der Holdout mit V1 steht noch aus. Der MOCK-Selbsttest ergibt Dev 6/6 und Holdout 4/4 mit 0 Abweichungen; das prüft die Auswertung, nicht den Agenten. Details stehen in [reports/evaluation_report.md](reports/evaluation_report.md).
 
 ## Schnellstart
 

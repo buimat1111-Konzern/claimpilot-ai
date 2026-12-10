@@ -10,7 +10,7 @@ Stand: 10.12.2026 · Branch `mvp` · Agent-Version: V1 (Prompt `prompts/claims_a
 | 2 | Regeln, 6 Tools, Faktenprüfung, Invariante, Konsistenz 10/10 | erledigt |
 | 3 | Agent Loop, MOCK/LIVE/REPLAY, Guardrails, Audit, Live-Smoke-Test (kostenpflichtig) | erledigt (Live-Smoke-Test am 10.12.2026 bestanden) |
 | 4 | Streamlit-Dashboard | erledigt (geprüft mit MOCK, LIVE und REPLAY) |
-| 5 | Evaluation V1 → V2 auf 6 Dev-Fällen, Holdout mit 4 Fällen (kostenpflichtig) | Eval-Runner, Fehleranalyse, Report und Evaluation-Tab fertig (geprüft mit MOCK); Live-Läufe offen |
+| 5 | Evaluation V1 → V2 auf 6 Dev-Fällen, Holdout mit 4 Fällen (kostenpflichtig) | Eval-Runner, Fehleranalyse, Report und Evaluation-Tab fertig; V1 auf Dev LIVE gemessen (10.12.2026: 6/6, keine Abweichung); V2 entfällt mangels Abweichung; Holdout mit V1 offen |
 | 6 | End-to-End-Demo, README DE/EN, Demo-Skript (kostenpflichtig, falls LIVE) | README DE/EN und Demo-Skript fertig (ohne Kosten); End-to-End-Demo offen |
 
 ## Gemessene Ergebnisse
@@ -163,6 +163,30 @@ Das prüft die Auswertung, nicht den Agenten. MOCK spielt die Oracle-Skripte ab.
 
 **Live-Kosten bisher:** 0,2511 $. Das ist eine lokale Schätzung aus den Run-Protokollen, keine Rechnung des Anbieters.
 
+**V1-Baseline Dev (LIVE, 10.12.2026, kostenpflichtig):** Tag `agent-v1` (Commit `c4e07ea`), Modell `claude-opus-5-5`, Effort `medium`, Record `reports/evals/20261210-141509-dev-live-v1-e463.json`.
+
+| Kennzahl | Ergebnis |
+|---|---|
+| Empfehlung, Betrag, entscheidende Regel, Nachrichtentyp, Pflichtprüfungen, Abschluss | je 6/6 |
+| Pflicht-Tools abgedeckt | 35/35 |
+| Kritische Fehlfreigaben | 0/3 |
+| Eskalations-Recall | 1/1 |
+| Technische Fehler, Fallbacks, Safety Catches | je 0 |
+| Abweichungen, Prozess-Abweichungen | keine |
+| Tool-Aufrufe, Modellaufrufe | 35, 41 (ungültig, irrelevant, wiederholt: je 0) |
+| Adaptive Ereignisse | MESSAGE_TYPE_MATCHES 6, SKIPPED_IRRELEVANT_TOOL 1 (Fall 004 ohne Rechnung) |
+| Dauer je Fall | 17,3–27,7 s, Mittel 21,9 s |
+| Kosten (berechnete Schätzung) | 0,5917 $ gesamt, 0,0755–0,1255 $ je Fall, Mittel 0,0986 $ |
+
+Handprüfung der 6 Läufe, also was die Kennzahlen nicht erfassen:
+- Kein Tool-Fehlercode, kein verworfenes Zitat (17–27 Fakten je Fall, alle bestätigt), keine Security-Flags, kein Gate- oder Limit-Ereignis.
+- Fall 008: Die Abschlussnotiz benennt den Widerspruch der Dokumente (privates Abendessen laut Versicherungsnehmer, Leihe für eine Dienstreise laut Geschädigtem, Rechnung vor dem gemeldeten Schadendatum). Die Tripwires BORROWED und PROFESSIONAL haben angeschlagen; die Deckung ist `UNKNOWN`.
+- Fall 006: Der Agent hat selbst eine nicht blockierende Auffälligkeit ergänzt: Der Vertrag begann nach dem Schaden.
+- Caching über Fälle hinweg: Ab dem zweiten Fall las der erste Modellaufruf 6.044 Tokens (System-Prompt und Tools) aus dem Cache und schrieb nur 244–287 Tokens neu. Das spart rechnerisch 0,029 $ je Fall. Ohne diesen Effekt hätte der Lauf etwa 0,74 $ gekostet, so viel wie hochgerechnet.
+- Weiche Abweichung, nicht in den Kennzahlen: Der Prompt verlangt als Abschlussnotiz 2–3 schlichte Sätze. Gezählt: 3, 5, 3, 5, 4 und 3 Sätze, also 3 von 6 im Rahmen. Fall 008 nutzt Markdown-Fettdruck; das Dashboard zeigt Modelltext bewusst nur als Klartext, also mit Sternchen. Inhaltlich stimmen alle Notizen.
+
+**Live-Kosten bisher:** 0,8428 $ (lokale Schätzung aus den Run-Protokollen).
+
 ## Umgebung
 
 - Python 3.12.16 (über uv)
@@ -191,8 +215,10 @@ Details: `data/ground_truth/expected.json`. Herleitung: `docs/MASTER_PLAN.md`.
 - [x] Ground Truth der kritischen Fälle geprüft und freigegeben (08.12.2026)
 - [x] `.env` aus `.env.example` anlegen und den Schlüssel nur dort eintragen (10.12.2026)
 - [x] Live-Smoke-Test Fall 001 nach Kostenfreigabe (10.12.2026, bestanden)
-- [ ] Phase 5, kostenpflichtig, nach Kostenfreigabe: Tag `agent-v1`, V1 auf 6 Dev-Fällen, RCA in `reports/rca.md`, genau eine Änderung, Tag `agent-v2`, V2 auf denselben 6 Dev-Fällen, Holdout (4 Fälle) mit V2
-- [ ] Platzhalter ‹…› im Demo-Skript nach den Live-Läufen füllen; die Demo einmal mit Stoppuhr proben
+- [x] Phase 5: Tag `agent-v1` und V1 auf 6 Dev-Fällen (10.12.2026, 6/6, keine Abweichung)
+- [x] Entscheidung (10.12.2026): V2 entfällt, weil V1 auf Dev keine Abweichung hatte. Begründung in `reports/rca.md`, die weiche Abweichung (Abschlussnotiz) steht im Backlog.
+- [ ] Holdout (4 Fälle) mit V1, kostenpflichtig
+- [ ] Platzhalter ‹…› im Demo-Skript nach den Live-Läufen füllen und den Evaluation-Block anpassen, weil V1 → V2 entfällt; die Demo einmal mit Stoppuhr proben
 - [x] Live-Anzeige im Dashboard bei einem echten LIVE-Lauf ansehen (10.12.2026, Lauf 2 des Smoke-Tests)
 - [ ] Git-Identität ist ein Platzhalter. Vor einer Veröffentlichung ersetzen.
 - [ ] Vor einer Veröffentlichung entscheiden, ob die Run-Ordner der Evaluationen mit ins Repo kommen. `runs/` ist git-ignoriert, aber Report und Records verweisen auf Run-IDs.

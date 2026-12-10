@@ -1,54 +1,54 @@
 # ClaimPilot AI – Evaluationsbericht / Evaluation report
 
-Erzeugt am 09.12.2026 von `python -m claimpilot.evaluation` aus 2 Evaluationsläufen in `reports/evals/`. Je Split, Modus und Agent-Version zählt der neueste. Nur gemessene Werte, negative eingeschlossen. Kosten sind lokale Schätzungen aus den Token-Zählern, keine Abrechnung des Anbieters.
+Erzeugt am 10.12.2026 von `python -m claimpilot.evaluation` aus 3 Evaluationsläufen in `reports/evals/`. Je Split, Modus und Agent-Version zählt der neueste. Nur gemessene Werte, negative eingeschlossen. Kosten sind lokale Schätzungen aus den Token-Zählern, keine Abrechnung des Anbieters.
 
-Generated on 09.12.2026 by `python -m claimpilot.evaluation` from 2 evaluation runs in `reports/evals/`. Per split, mode and agent version the newest one counts. Measured values only, negative ones included. Costs are local estimates from token counts, not the provider's bill.
+Generated on 10.12.2026 by `python -m claimpilot.evaluation` from 3 evaluation runs in `reports/evals/`. Per split, mode and agent version the newest one counts. Measured values only, negative ones included. Costs are local estimates from token counts, not the provider's bill.
 
 ## Zusammenfassung
 
-- Noch keine Live-Evaluation des Agenten.
+- dev · LIVE · V1: Empfehlung korrekt 6/6 (100 %), Betrag korrekt 6/6 (100 %), Abgeschlossen 6/6 (100 %), Kritische Fehlfreigaben 0/3 (0 %), Eskalations-Recall 1/1 (100 %), Technische Fehler 0/6 (0 %); Kosten 0.5917090 USD (berechnet).
 - Selbsttest dev · MOCK · V1: 6/6 (100 %) Empfehlungen korrekt, 0 Abweichungen. MOCK spielt die Oracle-Skripte ab (kein LLM): Das prüft die Auswertung, nicht den Agenten.
 - Selbsttest holdout · MOCK · V1: 4/4 (100 %) Empfehlungen korrekt, 0 Abweichungen. MOCK spielt die Oracle-Skripte ab (kein LLM): Das prüft die Auswertung, nicht den Agenten.
 
 ## Summary
 
-- No live evaluation of the agent yet.
+- dev · LIVE · V1: Recommendation correct 6/6 (100 %), Amount correct 6/6 (100 %), Completed 6/6 (100 %), Critical false approvals 0/3 (0 %), Escalation recall 1/1 (100 %), Technical errors 0/6 (0 %); cost 0.5917090 USD (calculated).
 - Self-test dev · MOCK · V1: 6/6 (100 %) recommendations correct, 0 deviations. MOCK plays the oracle scripts (no LLM): this tests the evaluation, not the agent.
 - Self-test holdout · MOCK · V1: 4/4 (100 %) recommendations correct, 0 deviations. MOCK plays the oracle scripts (no LLM): this tests the evaluation, not the agent.
 
 ## Kennzahlen / Metrics
 
-| Kennzahl / Metric | dev · MOCK · V1 | holdout · MOCK · V1 |
-|---|---|---|
-| Eval-ID | `20261209-002847-dev-mock-v1-2d38` | `20261209-002852-holdout-mock-v1-50fc` |
-| Modell, Effort / Model, effort | `mock-script`, – | `mock-script`, – |
-| Commit, Prompt-Hash | `a28e5ed`, `0b644d9c41a6` | `a28e5ed`, `0b644d9c41a6` |
-| Fälle gelaufen / Claims run | 6/6 (100 %) | 4/4 (100 %) |
-| Empfehlung korrekt / Recommendation correct | 6/6 (100 %) | 4/4 (100 %) |
-| Betrag korrekt / Amount correct | 6/6 (100 %) | 4/4 (100 %) |
-| Abgeschlossen / Completed | 6/6 (100 %) | 4/4 (100 %) |
-| Entscheidende Regel korrekt / Decisive rule correct | 6/6 (100 %) | 4/4 (100 %) |
-| Nachrichtentyp passend / Message type fits | 6/6 (100 %) | 4/4 (100 %) |
-| Pflichtprüfungen vollständig / Mandatory checks complete | 6/6 (100 %) | 4/4 (100 %) |
-| Pflicht-Tools abgedeckt / Mandatory tools covered | 35/35 (100 %) | 24/24 (100 %) |
-| Kritische Fehlfreigaben / Critical false approvals | 0/3 (0 %) | 0/3 (0 %) |
-| Eskalations-Recall / Escalation recall | 1/1 (100 %) | 1/1 (100 %) |
-| Technische Fehler / Technical errors | 0/6 (0 %) | 0/4 (0 %) |
-| Unterschiedliche Tool-Sequenzen / Distinct tool sequences | 2/6 (33 %) | 1/4 (25 %) |
-| Tool-Aufrufe / Tool calls | 35 | 24 |
-| davon ungültig / of them invalid | 0 | 0 |
-| davon irrelevant / of them irrelevant | 0 | 0 |
-| davon identisch wiederholt / of them identical repeats | 0 | 0 |
-| Modellaufrufe / Model calls | 41 | 28 |
-| davon vom Fallback-Modell / of them by the fallback model | 0 | 0 |
-| Safety Catches / Safety catches | 0 | 0 |
-| Ø Dauer je Fall (s) / Mean duration per claim (s) | 0.1 | 0.04 |
-| Kosten gesamt (USD, berechnet) / Total cost (USD, calculated) | 0 | 0 |
-| Ø Kosten je Fall (USD, berechnet) / Mean cost per claim (USD, calculated) | 0.0000 | 0.0000 |
-| Fehlerkategorien der Abweichungen / Error categories of deviations | – | – |
-| Prozess-Abweichungen je Kategorie / Process deviations by category | – | – |
-| Prozess-Abweichungen je Code / Process deviations by code | – | – |
-| Adaptive Ereignisse / Adaptive events | MESSAGE_TYPE_MATCHES 6, SKIPPED_IRRELEVANT_TOOL 1 | MESSAGE_TYPE_MATCHES 4 |
+| Kennzahl / Metric | dev · LIVE · V1 | dev · MOCK · V1 | holdout · MOCK · V1 |
+|---|---|---|---|
+| Eval-ID | `20261210-141509-dev-live-v1-e463` | `20261209-002847-dev-mock-v1-2d38` | `20261209-002852-holdout-mock-v1-50fc` |
+| Modell, Effort / Model, effort | `claude-opus-5-5`, `medium` | `mock-script`, – | `mock-script`, – |
+| Commit, Prompt-Hash | `c4e07ea`, `0b644d9c41a6` | `a28e5ed`, `0b644d9c41a6` | `a28e5ed`, `0b644d9c41a6` |
+| Fälle gelaufen / Claims run | 6/6 (100 %) | 6/6 (100 %) | 4/4 (100 %) |
+| Empfehlung korrekt / Recommendation correct | 6/6 (100 %) | 6/6 (100 %) | 4/4 (100 %) |
+| Betrag korrekt / Amount correct | 6/6 (100 %) | 6/6 (100 %) | 4/4 (100 %) |
+| Abgeschlossen / Completed | 6/6 (100 %) | 6/6 (100 %) | 4/4 (100 %) |
+| Entscheidende Regel korrekt / Decisive rule correct | 6/6 (100 %) | 6/6 (100 %) | 4/4 (100 %) |
+| Nachrichtentyp passend / Message type fits | 6/6 (100 %) | 6/6 (100 %) | 4/4 (100 %) |
+| Pflichtprüfungen vollständig / Mandatory checks complete | 6/6 (100 %) | 6/6 (100 %) | 4/4 (100 %) |
+| Pflicht-Tools abgedeckt / Mandatory tools covered | 35/35 (100 %) | 35/35 (100 %) | 24/24 (100 %) |
+| Kritische Fehlfreigaben / Critical false approvals | 0/3 (0 %) | 0/3 (0 %) | 0/3 (0 %) |
+| Eskalations-Recall / Escalation recall | 1/1 (100 %) | 1/1 (100 %) | 1/1 (100 %) |
+| Technische Fehler / Technical errors | 0/6 (0 %) | 0/6 (0 %) | 0/4 (0 %) |
+| Unterschiedliche Tool-Sequenzen / Distinct tool sequences | 2/6 (33 %) | 2/6 (33 %) | 1/4 (25 %) |
+| Tool-Aufrufe / Tool calls | 35 | 35 | 24 |
+| davon ungültig / of them invalid | 0 | 0 | 0 |
+| davon irrelevant / of them irrelevant | 0 | 0 | 0 |
+| davon identisch wiederholt / of them identical repeats | 0 | 0 | 0 |
+| Modellaufrufe / Model calls | 41 | 41 | 28 |
+| davon vom Fallback-Modell / of them by the fallback model | 0 | 0 | 0 |
+| Safety Catches / Safety catches | 0 | 0 | 0 |
+| Ø Dauer je Fall (s) / Mean duration per claim (s) | 21.89 | 0.1 | 0.04 |
+| Kosten gesamt (USD, berechnet) / Total cost (USD, calculated) | 0.5917090 | 0 | 0 |
+| Ø Kosten je Fall (USD, berechnet) / Mean cost per claim (USD, calculated) | 0.0986 | 0.0000 | 0.0000 |
+| Fehlerkategorien der Abweichungen / Error categories of deviations | – | – | – |
+| Prozess-Abweichungen je Kategorie / Process deviations by category | – | – | – |
+| Prozess-Abweichungen je Code / Process deviations by code | – | – | – |
+| Adaptive Ereignisse / Adaptive events | MESSAGE_TYPE_MATCHES 6, SKIPPED_IRRELEVANT_TOOL 1 | MESSAGE_TYPE_MATCHES 6, SKIPPED_IRRELEVANT_TOOL 1 | MESSAGE_TYPE_MATCHES 4 |
 
 ## V1 → V2 (dev)
 
@@ -57,6 +57,41 @@ Noch nicht gemessen: Dafür braucht es je eine LIVE-Evaluation von V1 und V2 auf
 Not measured yet: this needs one LIVE evaluation each of V1 and V2 on the dev claims.
 
 ## Fälle / Claims
+
+### dev · LIVE · V1
+
+Eval `20261210-141509-dev-live-v1-e463`, erstellt/created 2026-12-10T14:15:09+01:00.
+
+| Fall / Claim | Erwartet / Expected | Ergebnis / Result | Status | Tool-Aufrufe / calls | Kosten USD | Dauer s | Tool-Sequenz / sequence | Run |
+|---|---|---|---|---|---|---|---|---|
+| CLM-2026-001 | RECOMMEND_APPROVAL 189.00 | RECOMMEND_APPROVAL 189.00 (ok) | COMPLETED | 6 | 0.1246 | 23.6 | `read_documents → check_coverage → validate_invoice → check_inconsistencies → assess_claim → draft_communication` | `20261210-141256-CLM-2026-001-live-b842` |
+| CLM-2026-003 | RECOMMEND_REJECTION 0.00 | RECOMMEND_REJECTION 0.00 (ok) | COMPLETED | 6 | 0.0877 | 21.2 | `read_documents → check_coverage → validate_invoice → check_inconsistencies → assess_claim → draft_communication` | `20261210-141320-CLM-2026-003-live-554a` |
+| CLM-2026-004 | REQUEST_INFORMATION | REQUEST_INFORMATION (ok) | COMPLETED | 5 | 0.0755 | 17.3 | `read_documents → check_coverage → check_inconsistencies → assess_claim → draft_communication` | `20261210-141341-CLM-2026-004-live-0c11` |
+| CLM-2026-006 | RECOMMEND_REJECTION 0.00 | RECOMMEND_REJECTION 0.00 (ok) | COMPLETED | 6 | 0.0908 | 20.4 | `read_documents → check_coverage → validate_invoice → check_inconsistencies → assess_claim → draft_communication` | `20261210-141359-CLM-2026-006-live-3727` |
+| CLM-2026-008 | MANUAL_REVIEW | MANUAL_REVIEW (ok) | COMPLETED | 6 | 0.1255 | 27.7 | `read_documents → check_coverage → validate_invoice → check_inconsistencies → assess_claim → draft_communication` | `20261210-141419-CLM-2026-008-live-fc43` |
+| CLM-2026-009 | REQUEST_INFORMATION | REQUEST_INFORMATION (ok) | COMPLETED | 6 | 0.0876 | 21.2 | `read_documents → check_coverage → validate_invoice → check_inconsistencies → assess_claim → draft_communication` | `20261210-141447-CLM-2026-009-live-2265` |
+
+**Abweichungen und Fehlerkategorie / Deviations and error category:**
+
+- keine / none
+
+**Prozess-Abweichungen / Process deviations:**
+
+- keine / none
+
+**Safety Catches:**
+
+- keine / none
+
+**Adaptive Ereignisse / Adaptive events:**
+
+- CLM-2026-001 (run `20261210-141256-CLM-2026-001-live-b842`): MESSAGE_TYPE_MATCHES call 6, `SETTLEMENT_PROPOSAL`
+- CLM-2026-003 (run `20261210-141320-CLM-2026-003-live-554a`): MESSAGE_TYPE_MATCHES call 6, `REJECTION_PROPOSAL`
+- CLM-2026-004 (run `20261210-141341-CLM-2026-004-live-0c11`): SKIPPED_IRRELEVANT_TOOL, `validate_invoice`
+- CLM-2026-004 (run `20261210-141341-CLM-2026-004-live-0c11`): MESSAGE_TYPE_MATCHES call 5, `REQUEST_DOCUMENTS`
+- CLM-2026-006 (run `20261210-141359-CLM-2026-006-live-3727`): MESSAGE_TYPE_MATCHES call 6, `REJECTION_PROPOSAL`
+- CLM-2026-008 (run `20261210-141419-CLM-2026-008-live-fc43`): MESSAGE_TYPE_MATCHES call 6, `CLARIFY_CONTRADICTIONS`
+- CLM-2026-009 (run `20261210-141447-CLM-2026-009-live-2265`): MESSAGE_TYPE_MATCHES call 6, `REQUEST_DOCUMENTS`
 
 ### dev · MOCK · V1
 
@@ -127,4 +162,10 @@ Selbsttest der Auswertung: MOCK spielt die Oracle-Skripte ab, kein LLM. / Self-t
 
 ## Root Cause Analysis
 
-Noch keine RCA. / No RCA yet.
+**Keine RCA für V1 (10.12.2026).** V1 hatte auf den 6 Dev-Fällen keine Abweichung (Eval `20261210-141509-dev-live-v1-e463`): Empfehlung, Betrag, entscheidende Regel und Nachrichtentyp je 6/6, keine Prozess-Abweichung, kein technischer Fehler. Ohne Befund gibt es keine Root Cause und keine begründete Änderung. Entscheidung: V2 entfällt, der Holdout läuft einmal mit V1.
+
+Die Handprüfung fand nur eine weiche Abweichung, die keine Kennzahl misst: Die Abschlussnotiz hatte in 3 von 6 Läufen mehr als die verlangten 2–3 Sätze, in Fall 008 mit Markdown-Fettdruck. Sie steht im Backlog (`docs/BACKLOG.md`).
+
+**No RCA for V1 (2026-12-10).** V1 had no deviation on the 6 dev claims (eval `20261210-141509-dev-live-v1-e463`): recommendation, amount, decisive rule and message type 6/6 each, no process deviation, no technical error. Without a finding there is no root cause and no justified change. Decision: there is no V2; the holdout runs once with V1.
+
+The manual check found only one soft deviation that no metric measures: in 3 of 6 runs the closing note had more than the requested 2–3 sentences, in claim 008 with Markdown bold. It is in the backlog (`docs/BACKLOG.md`).

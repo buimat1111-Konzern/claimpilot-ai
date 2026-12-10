@@ -14,9 +14,10 @@ As of 2026-12-10: branch `mvp`, agent version V1.
 |---|---|---|
 | Agent loop, 6 tools, guardrails, audit trail | built | `uv run pytest`: 257 passed, 1 skipped (the paid live test). No network, no cost |
 | Dashboard (Streamlit) | built | checked in the browser with MOCK, LIVE and REPLAY runs |
-| Evaluation runner, error analysis, report | built | MOCK self-test: dev 6/6, holdout 4/4 |
+| Evaluation runner, error analysis, report | built | MOCK self-test: dev 6/6, holdout 4/4; LIVE with V1 on dev: 6/6 |
 | Live runs with Claude | smoke test of claim 001 passed (2 runs) | both COMPLETED with 189.00 EUR as expected; about 0.13 USD and 25–29 s each |
-| V1 → V2 comparison, holdout with V2 | **not measured yet** | – |
+| V1 → V2 comparison | **dropped**: V1 had no deviation on dev | – |
+| Holdout (4 claims) with V1 | **not measured yet** | – |
 | 3-minute demo script (DE/EN) | written, clicks checked with MOCK | numbers follow after the live runs |
 | End-to-end demo | open | – |
 
@@ -181,7 +182,9 @@ Each evaluation is stored as a JSON record in `reports/evals/`. The report `repo
   4. Run the same 6 dev claims with the same model, effort and limits.
   5. Run the holdout once with V2.
 
-**Results so far:** no live evaluation yet. The MOCK self-test gives dev 6/6 and holdout 4/4 with 0 deviations. That tests the evaluation, not the agent. Details are in [reports/evaluation_report.md](reports/evaluation_report.md).
+  Measured on 2026-12-10: V1 had no deviation on dev. Without a finding there is no root cause and no justified change. So there is no V2, and the holdout runs once with V1 (see [reports/rca.md](reports/rca.md)).
+
+**Results so far:** V1 on the 6 dev claims (LIVE, 2026-12-10): recommendation, amount, decisive rule and message type 6/6 each, 0 deviations, 0/3 critical false approvals, 0.59 USD (calculated). There is no V2; the holdout with V1 is still open. The MOCK self-test gives dev 6/6 and holdout 4/4 with 0 deviations; that tests the evaluation, not the agent. Details are in [reports/evaluation_report.md](reports/evaluation_report.md).
 
 ## Quickstart
 
