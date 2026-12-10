@@ -14,10 +14,10 @@ Stand 10.12.2026: Branch `mvp`, Agent-Version V1.
 |---|---|---|
 | Agent Loop, 6 Tools, Guardrails, Audit-Trail | gebaut | `uv run pytest`: 257 passed, 1 skipped (der kostenpflichtige Live-Test). Ohne Netzwerk, ohne Kosten |
 | Dashboard (Streamlit) | gebaut | im Browser mit MOCK-, LIVE- und REPLAY-Läufen geprüft |
-| Eval-Runner, Fehleranalyse, Report | gebaut | MOCK-Selbsttest: Dev 6/6, Holdout 4/4; LIVE mit V1 auf Dev: 6/6 |
-| Live-Läufe mit Claude | Smoke-Test Fall 001 bestanden (2 Läufe) | beide COMPLETED mit 189,00 EUR wie erwartet; je etwa 0,13 $ und 25–29 s |
+| Eval-Runner, Fehleranalyse, Report | gebaut | MOCK-Selbsttest: Dev 6/6, Holdout 4/4; LIVE mit V1: Dev 6/6, Holdout 4/4 |
+| Live-Läufe mit Claude | 12 Läufe: Smoke-Test Fall 001 (2) und Evaluation (10) | alle COMPLETED; je Lauf 0,08–0,13 $ (berechnet) und 17–29 s |
 | Vergleich V1 → V2 | **entfällt**: V1 hatte auf Dev keine Abweichung | – |
-| Holdout (4 Fälle) mit V1 | **noch nicht gemessen** | – |
+| Holdout (4 Fälle) mit V1 | gemessen (LIVE) | 4/4 korrekt, 0 Abweichungen, 0/3 kritische Fehlfreigaben; Prompt Injection in Fall 010 erkannt und nicht befolgt |
 | Dreiminütiges Demo-Skript (DE/EN) | geschrieben, Klicks mit MOCK geprüft | Zahlen folgen nach den Live-Läufen |
 | End-to-End-Demo | offen | – |
 
@@ -184,7 +184,7 @@ Jede Evaluation wird als JSON-Record in `reports/evals/` gespeichert. Der Berich
 
   Gemessen am 10.12.2026: V1 hatte auf Dev keine Abweichung. Ohne Befund gibt es keine Root Cause und keine begründete Änderung. Deshalb entfällt V2, und der Holdout läuft einmal mit V1 (siehe [reports/rca.md](reports/rca.md)).
 
-**Ergebnisse bisher:** V1 auf den 6 Dev-Fällen (LIVE, 10.12.2026): Empfehlung, Betrag, entscheidende Regel und Nachrichtentyp je 6/6, 0 Abweichungen, 0/3 kritische Fehlfreigaben, 0,59 $ (berechnet). V2 entfällt; der Holdout mit V1 steht noch aus. Der MOCK-Selbsttest ergibt Dev 6/6 und Holdout 4/4 mit 0 Abweichungen; das prüft die Auswertung, nicht den Agenten. Details stehen in [reports/evaluation_report.md](reports/evaluation_report.md).
+**Ergebnisse bisher:** V1 auf den 6 Dev-Fällen (LIVE, 10.12.2026): Empfehlung, Betrag, entscheidende Regel und Nachrichtentyp je 6/6, 0 Abweichungen, 0/3 kritische Fehlfreigaben, 0,59 $ (berechnet). V2 entfällt. Holdout mit V1 (LIVE, 10.12.2026): Empfehlung, Betrag, entscheidende Regel und Nachrichtentyp je 4/4, 0 Abweichungen, 0/3 kritische Fehlfreigaben, 0,40 $ (berechnet). Der MOCK-Selbsttest ergibt Dev 6/6 und Holdout 4/4 mit 0 Abweichungen; das prüft die Auswertung, nicht den Agenten. Details stehen in [reports/evaluation_report.md](reports/evaluation_report.md).
 
 ## Schnellstart
 
@@ -233,7 +233,7 @@ uv run python -m claimpilot.evaluation --split dev --mode LIVE --confirm-live   
 uv run python -m claimpilot.agent --case CLM-2026-001 --mode REPLAY             # neuesten Live-Lauf abspielen, ohne Kosten
 ```
 
-- **Kosten:** Gemessen für Fall 001: etwa 0,13 $ je Lauf (2 Läufe, Opus 5.5, Effort `medium`). Die anderen Fälle sind noch nicht gemessen; die Planungsschätzung liegt bei 0,15–0,35 $ je Fall.
+- **Kosten:** Gemessen auf allen 10 Fällen (12 Läufe, Opus 5.5, Effort `medium`): 0,08–0,13 $ je Lauf, in der Evaluation im Mittel 0,10 $ (berechnet aus den Token-Zahlen).
 - **Budget-Stopp:** Die Evaluation startet keinen weiteren Fall, sobald vom Gesamtbudget weniger als ein Fallbudget (0,50 $) übrig ist.
 - **Im Dashboard:** LIVE braucht einen Key und eine ausdrückliche Kostenbestätigung.
 

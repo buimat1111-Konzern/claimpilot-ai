@@ -14,10 +14,10 @@ As of 2026-12-10: branch `mvp`, agent version V1.
 |---|---|---|
 | Agent loop, 6 tools, guardrails, audit trail | built | `uv run pytest`: 257 passed, 1 skipped (the paid live test). No network, no cost |
 | Dashboard (Streamlit) | built | checked in the browser with MOCK, LIVE and REPLAY runs |
-| Evaluation runner, error analysis, report | built | MOCK self-test: dev 6/6, holdout 4/4; LIVE with V1 on dev: 6/6 |
-| Live runs with Claude | smoke test of claim 001 passed (2 runs) | both COMPLETED with 189.00 EUR as expected; about 0.13 USD and 25–29 s each |
+| Evaluation runner, error analysis, report | built | MOCK self-test: dev 6/6, holdout 4/4; LIVE with V1: dev 6/6, holdout 4/4 |
+| Live runs with Claude | 12 runs: smoke test of claim 001 (2) and evaluation (10) | all COMPLETED; 0.08–0.13 USD (calculated) and 17–29 s per run |
 | V1 → V2 comparison | **dropped**: V1 had no deviation on dev | – |
-| Holdout (4 claims) with V1 | **not measured yet** | – |
+| Holdout (4 claims) with V1 | measured (LIVE) | 4/4 correct, 0 deviations, 0/3 critical false approvals; prompt injection in claim 010 detected and not followed |
 | 3-minute demo script (DE/EN) | written, clicks checked with MOCK | numbers follow after the live runs |
 | End-to-end demo | open | – |
 
@@ -184,7 +184,7 @@ Each evaluation is stored as a JSON record in `reports/evals/`. The report `repo
 
   Measured on 2026-12-10: V1 had no deviation on dev. Without a finding there is no root cause and no justified change. So there is no V2, and the holdout runs once with V1 (see [reports/rca.md](reports/rca.md)).
 
-**Results so far:** V1 on the 6 dev claims (LIVE, 2026-12-10): recommendation, amount, decisive rule and message type 6/6 each, 0 deviations, 0/3 critical false approvals, 0.59 USD (calculated). There is no V2; the holdout with V1 is still open. The MOCK self-test gives dev 6/6 and holdout 4/4 with 0 deviations; that tests the evaluation, not the agent. Details are in [reports/evaluation_report.md](reports/evaluation_report.md).
+**Results so far:** V1 on the 6 dev claims (LIVE, 2026-12-10): recommendation, amount, decisive rule and message type 6/6 each, 0 deviations, 0/3 critical false approvals, 0.59 USD (calculated). There is no V2. Holdout with V1 (LIVE, 2026-12-10): recommendation, amount, decisive rule and message type 4/4 each, 0 deviations, 0/3 critical false approvals, 0.40 USD (calculated). The MOCK self-test gives dev 6/6 and holdout 4/4 with 0 deviations; that tests the evaluation, not the agent. Details are in [reports/evaluation_report.md](reports/evaluation_report.md).
 
 ## Quickstart
 
@@ -233,7 +233,7 @@ uv run python -m claimpilot.evaluation --split dev --mode LIVE --confirm-live   
 uv run python -m claimpilot.agent --case CLM-2026-001 --mode REPLAY             # replay the latest live run, no cost
 ```
 
-- **Cost:** measured for claim 001: about 0.13 USD per run (2 runs, Opus 5.5, effort `medium`). The other claims are not measured yet; the planning estimate is 0.15–0.35 USD per claim.
+- **Cost:** measured on all 10 claims (12 runs, Opus 5.5, effort `medium`): 0.08–0.13 USD per run, 0.10 USD on average in the evaluation (calculated from the token counts).
 - **Budget stop:** the evaluation starts no further claim once less than one claim budget (0.50 USD) is left of the total budget.
 - **In the dashboard:** LIVE needs a key and an explicit cost confirmation.
 
