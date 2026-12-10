@@ -26,7 +26,7 @@ uv run streamlit run app.py                                            # (Phase 
 - **Money:** `Decimal` only. The LLM never computes or overrides amounts.
 - **Honesty:** report only measured results, negative ones included. Calculated costs are estimates, not billing.
 - **Scope:** no LangChain/LangGraph/CrewAI, RAG, Docker, cloud, database, OCR, multi-agent. Ideas go to `docs/BACKLOG.md`.
-- **Git:** local commits on branch `mvp` only. No remote, no push. Commit only with the user's approval.
+- **Git:** branch `main`; the remote `origin` is the public GitHub repo. Commit and push only with the user's approval. Files listed in `.git/info/exclude` are local only; never commit them.
 
 ## Architecture in one paragraph
 

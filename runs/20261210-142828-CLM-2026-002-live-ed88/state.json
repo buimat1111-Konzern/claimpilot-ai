@@ -1,0 +1,1242 @@
+{
+  "claim_id": "CLM-2026-002",
+  "run_id": "20261210-142828-CLM-2026-002-live-ed88",
+  "mode": "LIVE",
+  "model": "claude-opus-5-5",
+  "agent_version": "V1",
+  "status": "COMPLETED",
+  "review_status": "PENDING",
+  "human_review_required": true,
+  "escalation_reason": null,
+  "available_documents": [
+    {
+      "doc_id": "D1",
+      "doc_type": "SCHADENMELDUNG",
+      "title": "Schadenmeldung Privathaftpflicht"
+    },
+    {
+      "doc_id": "D2",
+      "doc_type": "RECHNUNG",
+      "title": "Rechnung"
+    },
+    {
+      "doc_id": "D3",
+      "doc_type": "KAUFBELEG",
+      "title": "Kaufbeleg"
+    },
+    {
+      "doc_id": "D4",
+      "doc_type": "POLICENDATEN",
+      "title": "Policendaten Privathaftpflicht"
+    }
+  ],
+  "documents_read": {
+    "D1": {
+      "readable": true,
+      "pages": 1
+    },
+    "D2": {
+      "readable": true,
+      "pages": 1
+    },
+    "D3": {
+      "readable": true,
+      "pages": 1
+    },
+    "D4": {
+      "readable": true,
+      "pages": 1
+    }
+  },
+  "security_flags": [],
+  "coverage_result": {
+    "status": "COVERED",
+    "unknown_reason": null,
+    "clauses": [
+      "PHV-1.1",
+      "PHV-1.2",
+      "PHV-2.1"
+    ],
+    "reasons": [
+      {
+        "de": "Das Schadendatum 02.07.2026 liegt im Versicherungszeitraum 01.03.2026 bis 28.02.2027.",
+        "en": "The damage date 02.07.2026 is within the policy period 01.03.2026 to 28.02.2027."
+      },
+      {
+        "de": "Jonas Weber ist versicherte Person.",
+        "en": "Jonas Weber is an insured person."
+      },
+      {
+        "de": "Beschädigt wurde eine Sache eines Dritten bei privater Tätigkeit; kein Ausschluss greift.",
+        "en": "A third party's item was damaged during a private activity; no exclusion applies."
+      }
+    ],
+    "missing_facts": [],
+    "conflicts": [],
+    "keyword_hits": {},
+    "facts": {
+      "policy_holder": [
+        "Jonas Weber"
+      ],
+      "co_insured_person": [
+        "Anna Weber"
+      ],
+      "policy_start": [
+        "2026-03-01"
+      ],
+      "policy_end": [
+        "2027-02-28"
+      ],
+      "policy_number": [
+        "PHV-DEMO-0002"
+      ],
+      "damage_date": [
+        "2026-07-02"
+      ],
+      "causing_person": [
+        "Jonas Weber"
+      ],
+      "property_owner_relation": [
+        "THIRD_PARTY"
+      ],
+      "possession": [
+        "OWNER"
+      ],
+      "activity_context": [
+        "PRIVATE"
+      ],
+      "intent": [
+        "ACCIDENTAL"
+      ]
+    },
+    "evidence": [
+      {
+        "tool": "check_coverage",
+        "key": "policy_holder",
+        "value": "Jonas Weber",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsnehmer/in: Jonas Weber",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "co_insured_person",
+        "value": "Anna Weber",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Mitversicherte Personen: Anna Weber",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_start",
+        "value": "2026-03-01",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsbeginn: 01.03.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_end",
+        "value": "2027-02-28",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsende: 28.02.2027",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_number",
+        "value": "PHV-DEMO-0002",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsnummer: PHV-DEMO-0002",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_number",
+        "value": "PHV-DEMO-0002",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Versicherungsnummer: PHV-DEMO-0002",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "damage_date",
+        "value": "2026-07-02",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 02.07.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "causing_person",
+        "value": "Jonas Weber",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadenverursacher/in: Jonas Weber (Versicherungsnehmer/in)",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "property_owner_relation",
+        "value": "THIRD_PARTY",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Der Laptop gehört Erik Schulz.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "seinen Laptop Aero 14, der aufgeklappt auf seinem Esstisch stand",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "activity_context",
+        "value": "PRIVATE",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "war ich privat bei meinem Nachbarn Erik Schulz zum Abendessen eingeladen",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "intent",
+        "value": "ACCIDENTAL",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Beim Einschenken habe ich versehentlich mein Wasserglas umgestoßen.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "invoice_result": {
+    "status": "VALID",
+    "doc_id": "D2",
+    "invoice_date": "2026-07-09",
+    "line_items": [
+      {
+        "description": "Mainboard Aero 14",
+        "amount": "890.00",
+        "verified": true
+      },
+      {
+        "description": "Tastatur Aero 14",
+        "amount": "160.00",
+        "verified": true
+      },
+      {
+        "description": "Arbeitszeit",
+        "amount": "100.00",
+        "verified": true
+      }
+    ],
+    "items_sum": "1150.00",
+    "stated_total": "1150.00",
+    "recognised_amount": "1150.00",
+    "payout_preliminary": "1050.00",
+    "clauses": [
+      "PHV-4.1",
+      "PHV-4.2",
+      "PHV-4.3"
+    ],
+    "reasons": [
+      {
+        "de": "Die Positionen ergeben den Gesamtbetrag 1.150,00 EUR. Vorläufige Erstattung nach Grenze und Selbstbeteiligung: 1.050,00 EUR.",
+        "en": "The line items add up to the total of 1.150,00 EUR. Preliminary payout after limit and deductible: 1.050,00 EUR."
+      }
+    ],
+    "evidence": [
+      {
+        "tool": "validate_invoice",
+        "key": "invoice_date",
+        "value": "2026-07-09",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Rechnungsdatum: 09.07.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "line_item",
+        "value": "890.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "1. Mainboard Aero 14 (Flüssigkeitsschaden): 890,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "line_item",
+        "value": "160.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "2. Tastatur Aero 14: 160,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "line_item",
+        "value": "100.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "3. Arbeitszeit: 2 Std. à 50,00 EUR = 100,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "stated_total",
+        "value": "1150.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Gesamtbetrag (brutto): 1.150,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "inconsistencies": {
+    "findings": [],
+    "evidence": [
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_date",
+        "value": "2026-07-02",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 02.07.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "seinen Laptop Aero 14, der aufgeklappt auf seinem Esstisch stand",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_amount",
+        "value": "1150.00",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Geschätzte Schadenhöhe: 1.150,00 EUR (laut beigefügter Rechnung)",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Laptop Aero 14",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Beschädigte Sache: Laptop Aero 14",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_amount",
+        "value": "1150.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Gesamtbetrag (brutto): 1.150,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Laptop Aero 14",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Gerät: Laptop Aero 14",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Laptop Aero 14",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Artikel: Laptop Aero 14",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "liability_result": {
+    "status": "ESTABLISHED",
+    "third_party_property": true,
+    "insured_caused": true,
+    "at_fault": true,
+    "clauses": [
+      "PHV-6.1"
+    ],
+    "reasons": [
+      {
+        "de": "Die beschädigte Sache gehört einem Dritten.",
+        "en": "The damaged item belongs to a third party."
+      },
+      {
+        "de": "Die versicherte Person hat den Schaden verursacht.",
+        "en": "The insured person caused the damage."
+      },
+      {
+        "de": "Die versicherte Person handelte mindestens fahrlässig.",
+        "en": "The insured person acted at least negligently."
+      }
+    ],
+    "evidence": [
+      {
+        "tool": "assess_claim",
+        "key": "causation",
+        "value": "INSURED_CAUSED",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Beim Einschenken habe ich versehentlich mein Wasserglas umgestoßen.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "assess_claim",
+        "key": "fault",
+        "value": "AT_FAULT",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Ich habe nicht aufgepasst.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "assessment": {
+    "claim_id": "CLM-2026-002",
+    "summary": "Der Versicherungsnehmer Jonas Weber stieß am 02.07.2026 bei einem privaten Abendessen bei seinem Nachbarn Erik Schulz versehentlich ein Wasserglas um. Das Wasser beschädigte den Laptop Aero 14 des Nachbarn, der sich seitdem nicht mehr einschalten lässt. Die Reparaturrechnung der PC-Werkstatt Musterstadt vom 09.07.2026 weist 1.150,00 EUR aus und ist rechnerisch korrekt. Ein Kaufbeleg (12.11.2025, 1.499,00 EUR) liegt zur Information vor. Schadendatum liegt im Versicherungszeitraum; keine Ausschlüsse und keine Unstimmigkeiten festgestellt.",
+    "coverage_status": "COVERED",
+    "liability_status": "ESTABLISHED",
+    "invoice_status": "VALID",
+    "recommendation": "RECOMMEND_APPROVAL",
+    "amount": "1050.00",
+    "recognised_amount": "1150.00",
+    "deductible": "100.00",
+    "decisive_step": 6,
+    "decisive_clauses": [
+      "PHV-1.1",
+      "PHV-1.2",
+      "PHV-2.1",
+      "PHV-4.1",
+      "PHV-4.2",
+      "PHV-4.3",
+      "PHV-6.1"
+    ],
+    "clauses": [
+      "PHV-1.1",
+      "PHV-1.2",
+      "PHV-2.1",
+      "PHV-4.1",
+      "PHV-4.2",
+      "PHV-4.3",
+      "PHV-6.1"
+    ],
+    "rationale": [
+      {
+        "de": "Deckung und Haftung sind gegeben, die Rechnung ist rechnerisch korrekt. Anerkannt 1.150,00 EUR, abzüglich Selbstbeteiligung 100,00 EUR: Vorschlag 1.050,00 EUR (PHV-4.1 bis 4.3).",
+        "en": "Coverage and liability are established and the invoice is arithmetically correct. Recognised 1.150,00 EUR, minus deductible 100,00 EUR: proposal 1.050,00 EUR (PHV-4.1 to 4.3)."
+      }
+    ],
+    "open_items": [],
+    "missing_documents": [],
+    "evidence": [
+      {
+        "tool": "check_coverage",
+        "key": "policy_holder",
+        "value": "Jonas Weber",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsnehmer/in: Jonas Weber",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "co_insured_person",
+        "value": "Anna Weber",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Mitversicherte Personen: Anna Weber",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_start",
+        "value": "2026-03-01",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsbeginn: 01.03.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_end",
+        "value": "2027-02-28",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsende: 28.02.2027",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_number",
+        "value": "PHV-DEMO-0002",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsnummer: PHV-DEMO-0002",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_number",
+        "value": "PHV-DEMO-0002",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Versicherungsnummer: PHV-DEMO-0002",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "damage_date",
+        "value": "2026-07-02",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 02.07.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "causing_person",
+        "value": "Jonas Weber",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadenverursacher/in: Jonas Weber (Versicherungsnehmer/in)",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "property_owner_relation",
+        "value": "THIRD_PARTY",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Der Laptop gehört Erik Schulz.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "seinen Laptop Aero 14, der aufgeklappt auf seinem Esstisch stand",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "activity_context",
+        "value": "PRIVATE",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "war ich privat bei meinem Nachbarn Erik Schulz zum Abendessen eingeladen",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "intent",
+        "value": "ACCIDENTAL",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Beim Einschenken habe ich versehentlich mein Wasserglas umgestoßen.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "invoice_date",
+        "value": "2026-07-09",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Rechnungsdatum: 09.07.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "line_item",
+        "value": "890.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "1. Mainboard Aero 14 (Flüssigkeitsschaden): 890,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "line_item",
+        "value": "160.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "2. Tastatur Aero 14: 160,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "line_item",
+        "value": "100.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "3. Arbeitszeit: 2 Std. à 50,00 EUR = 100,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "stated_total",
+        "value": "1150.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Gesamtbetrag (brutto): 1.150,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_date",
+        "value": "2026-07-02",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 02.07.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "seinen Laptop Aero 14, der aufgeklappt auf seinem Esstisch stand",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_amount",
+        "value": "1150.00",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Geschätzte Schadenhöhe: 1.150,00 EUR (laut beigefügter Rechnung)",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Laptop Aero 14",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Beschädigte Sache: Laptop Aero 14",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_amount",
+        "value": "1150.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Gesamtbetrag (brutto): 1.150,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Laptop Aero 14",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Gerät: Laptop Aero 14",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Laptop Aero 14",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Artikel: Laptop Aero 14",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "assess_claim",
+        "key": "causation",
+        "value": "INSURED_CAUSED",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Beim Einschenken habe ich versehentlich mein Wasserglas umgestoßen.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "assess_claim",
+        "key": "fault",
+        "value": "AT_FAULT",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Ich habe nicht aufgepasst.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "next_action": {
+      "de": "Regulierungsvorschlag prüfen und freigeben. Eine Zahlung erfolgt erst nach menschlicher Freigabe.",
+      "en": "Review and release the settlement proposal. No payment before human approval."
+    },
+    "human_review_required": true,
+    "review_reason": {
+      "de": "Jede Zahlungsempfehlung braucht eine menschliche Freigabe.",
+      "en": "Every payment recommendation needs human approval."
+    },
+    "invariant_blocked": false,
+    "invariant_violations": [],
+    "stale": false
+  },
+  "communication_draft": {
+    "message_type": "SETTLEMENT_PROPOSAL",
+    "recipient": "POLICYHOLDER",
+    "open_item_ids": [],
+    "subject": "Regulierungsvorschlag zum Schadenfall CLM-2026-002",
+    "body": "ENTWURF – NICHT VERSENDET\n\nGuten Tag Jonas Weber,\n\nvielen Dank für Ihre Unterlagen zum Schaden vom 02.07.2026 (Schadenfall CLM-2026-002). Nach unserer vorläufigen Prüfung schlagen wir folgende Regulierung vor:\n\n- anerkannter Betrag laut Rechnung: 1.150,00 EUR\n- abzüglich Selbstbeteiligung: 100,00 EUR\n- vorgeschlagene Entschädigung: 1.050,00 EUR\n\nDies ist noch keine verbindliche Leistungszusage. Die Regulierung wird erst nach Freigabe durch unsere Sachbearbeitung wirksam.\n\nFreundliche Grüße\nIhr Schadenservice (Demo)",
+    "status": "DRAFT_NOT_SENT",
+    "stale": false
+  },
+  "tool_history": [
+    {
+      "number": 1,
+      "tool_use_id": "toolu_014wqruWzUDGTS7DjPUWcmtk",
+      "tool": "read_documents",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 2,
+      "tool_use_id": "toolu_01JJnySuqxYhM2RiePi3Qmm5",
+      "tool": "check_coverage",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 3,
+      "tool_use_id": "toolu_016iyXLTTzX3N9U9qaJDsNs7",
+      "tool": "validate_invoice",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 4,
+      "tool_use_id": "toolu_01H11SJ7nWDVvgAoooC8jHs5",
+      "tool": "check_inconsistencies",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 5,
+      "tool_use_id": "toolu_01LvQ9LkrQ7YfhLaPUtjWxgp",
+      "tool": "assess_claim",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 6,
+      "tool_use_id": "toolu_01E5YCmg89EAjj6oTkdKLtcC",
+      "tool": "draft_communication",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    }
+  ],
+  "tool_calls_attempted": 6,
+  "model_calls": 7,
+  "input_tokens": 16,
+  "output_tokens": 2521,
+  "cache_read_tokens": 58444,
+  "cache_write_tokens": 12808,
+  "api_cost_usd": "0.1262128",
+  "duration_seconds": 22.22,
+  "missing_documents": [],
+  "completed_checks": [
+    "DOCUMENTS",
+    "COVERAGE",
+    "INVOICE",
+    "PLAUSIBILITY",
+    "ASSESSMENT",
+    "COMMUNICATION"
+  ],
+  "evidence_references": [
+    {
+      "tool": "check_coverage",
+      "key": "policy_holder",
+      "value": "Jonas Weber",
+      "doc_id": "D4",
+      "page": 1,
+      "quote": "Versicherungsnehmer/in: Jonas Weber",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "co_insured_person",
+      "value": "Anna Weber",
+      "doc_id": "D4",
+      "page": 1,
+      "quote": "Mitversicherte Personen: Anna Weber",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "policy_start",
+      "value": "2026-03-01",
+      "doc_id": "D4",
+      "page": 1,
+      "quote": "Versicherungsbeginn: 01.03.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "policy_end",
+      "value": "2027-02-28",
+      "doc_id": "D4",
+      "page": 1,
+      "quote": "Versicherungsende: 28.02.2027",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "policy_number",
+      "value": "PHV-DEMO-0002",
+      "doc_id": "D4",
+      "page": 1,
+      "quote": "Versicherungsnummer: PHV-DEMO-0002",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "policy_number",
+      "value": "PHV-DEMO-0002",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Versicherungsnummer: PHV-DEMO-0002",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "damage_date",
+      "value": "2026-07-02",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Schadendatum: 02.07.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "causing_person",
+      "value": "Jonas Weber",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Schadenverursacher/in: Jonas Weber (Versicherungsnehmer/in)",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "property_owner_relation",
+      "value": "THIRD_PARTY",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Der Laptop gehört Erik Schulz.",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "possession",
+      "value": "OWNER",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "seinen Laptop Aero 14, der aufgeklappt auf seinem Esstisch stand",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "activity_context",
+      "value": "PRIVATE",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "war ich privat bei meinem Nachbarn Erik Schulz zum Abendessen eingeladen",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "intent",
+      "value": "ACCIDENTAL",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Beim Einschenken habe ich versehentlich mein Wasserglas umgestoßen.",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "validate_invoice",
+      "key": "invoice_date",
+      "value": "2026-07-09",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "Rechnungsdatum: 09.07.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "validate_invoice",
+      "key": "line_item",
+      "value": "890.00",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "1. Mainboard Aero 14 (Flüssigkeitsschaden): 890,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "validate_invoice",
+      "key": "line_item",
+      "value": "160.00",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "2. Tastatur Aero 14: 160,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "validate_invoice",
+      "key": "line_item",
+      "value": "100.00",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "3. Arbeitszeit: 2 Std. à 50,00 EUR = 100,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "validate_invoice",
+      "key": "stated_total",
+      "value": "1150.00",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "Gesamtbetrag (brutto): 1.150,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damage_date",
+      "value": "2026-07-02",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Schadendatum: 02.07.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.possession",
+      "value": "OWNER",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "seinen Laptop Aero 14, der aufgeklappt auf seinem Esstisch stand",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damage_amount",
+      "value": "1150.00",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Geschätzte Schadenhöhe: 1.150,00 EUR (laut beigefügter Rechnung)",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damaged_item",
+      "value": "Laptop Aero 14",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Beschädigte Sache: Laptop Aero 14",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damage_amount",
+      "value": "1150.00",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "Gesamtbetrag (brutto): 1.150,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damaged_item",
+      "value": "Laptop Aero 14",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "Gerät: Laptop Aero 14",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damaged_item",
+      "value": "Laptop Aero 14",
+      "doc_id": "D3",
+      "page": 1,
+      "quote": "Artikel: Laptop Aero 14",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "assess_claim",
+      "key": "causation",
+      "value": "INSURED_CAUSED",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Beim Einschenken habe ich versehentlich mein Wasserglas umgestoßen.",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "assess_claim",
+      "key": "fault",
+      "value": "AT_FAULT",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Ich habe nicht aufgepasst.",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    }
+  ],
+  "extracted_facts": {
+    "policy_holder": [
+      "Jonas Weber"
+    ],
+    "co_insured_person": [
+      "Anna Weber"
+    ],
+    "policy_start": [
+      "2026-03-01"
+    ],
+    "policy_end": [
+      "2027-02-28"
+    ],
+    "policy_number": [
+      "PHV-DEMO-0002"
+    ],
+    "damage_date": [
+      "2026-07-02"
+    ],
+    "causing_person": [
+      "Jonas Weber"
+    ],
+    "property_owner_relation": [
+      "THIRD_PARTY"
+    ],
+    "possession": [
+      "OWNER"
+    ],
+    "activity_context": [
+      "PRIVATE"
+    ],
+    "intent": [
+      "ACCIDENTAL"
+    ],
+    "invoice_date": [
+      "2026-07-09"
+    ],
+    "line_item": [
+      "890.00",
+      "160.00",
+      "100.00"
+    ],
+    "stated_total": [
+      "1150.00"
+    ],
+    "observation.damage_date": [
+      "2026-07-02"
+    ],
+    "observation.possession": [
+      "OWNER"
+    ],
+    "observation.damage_amount": [
+      "1150.00"
+    ],
+    "observation.damaged_item": [
+      "Laptop Aero 14"
+    ],
+    "causation": [
+      "INSURED_CAUSED"
+    ],
+    "fault": [
+      "AT_FAULT"
+    ]
+  },
+  "proposed_decision": "RECOMMEND_APPROVAL",
+  "proposed_amount": "1050.00"
+}

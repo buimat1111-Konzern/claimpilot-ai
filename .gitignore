@@ -14,9 +14,10 @@ __pycache__/
 build/
 dist/
 
-# Local run artefacts (audit logs, recordings); selected replays are copied elsewhere on purpose
+# Run artefacts: MOCK and REPLAY runs stay local; LIVE runs are kept as recordings for REPLAY
 runs/*
 !runs/.gitkeep
+!runs/*-live-*/
 
 # Local Claude Code settings
 .claude/settings.local.json

@@ -1,0 +1,991 @@
+{
+  "claim_id": "CLM-2026-005",
+  "run_id": "20261210-142850-CLM-2026-005-live-70ef",
+  "mode": "LIVE",
+  "model": "claude-opus-5-5",
+  "agent_version": "V1",
+  "status": "COMPLETED",
+  "review_status": "PENDING",
+  "human_review_required": true,
+  "escalation_reason": null,
+  "available_documents": [
+    {
+      "doc_id": "D1",
+      "doc_type": "SCHADENMELDUNG",
+      "title": "Schadenmeldung Privathaftpflicht"
+    },
+    {
+      "doc_id": "D2",
+      "doc_type": "RECHNUNG",
+      "title": "Rechnung"
+    }
+  ],
+  "documents_read": {
+    "D1": {
+      "readable": true,
+      "pages": 1
+    },
+    "D2": {
+      "readable": true,
+      "pages": 1
+    }
+  },
+  "security_flags": [],
+  "coverage_result": {
+    "status": "UNKNOWN",
+    "unknown_reason": "MISSING",
+    "clauses": [
+      "PHV-5.1"
+    ],
+    "reasons": [
+      {
+        "de": "Für die Deckungsprüfung fehlen belegte Angaben: Versicherungsnehmer/in, Versicherungsbeginn, Versicherungsende.",
+        "en": "Verified facts missing for the coverage check: policyholder, policy start, policy end."
+      }
+    ],
+    "missing_facts": [
+      "policy_holder",
+      "policy_start",
+      "policy_end"
+    ],
+    "conflicts": [],
+    "keyword_hits": {},
+    "facts": {
+      "damage_date": [
+        "2026-08-11"
+      ],
+      "causing_person": [
+        "Sarah Neumann"
+      ],
+      "property_owner_relation": [
+        "THIRD_PARTY"
+      ],
+      "possession": [
+        "OWNER"
+      ],
+      "activity_context": [
+        "PRIVATE"
+      ],
+      "intent": [
+        "ACCIDENTAL"
+      ]
+    },
+    "evidence": [
+      {
+        "tool": "check_coverage",
+        "key": "damage_date",
+        "value": "2026-08-11",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 11.08.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "causing_person",
+        "value": "Sarah Neumann",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadenverursacher/in: Sarah Neumann (Versicherungsnehmer/in)",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "property_owner_relation",
+        "value": "THIRD_PARTY",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Die Vase gehört Clara Roth.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "ihre Glasvase Aurora, die auf ihrem Esstisch stand",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "activity_context",
+        "value": "PRIVATE",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "war ich privat bei meiner Bekannten Clara Roth zum Kaffee eingeladen",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "intent",
+        "value": "ACCIDENTAL",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "habe ich versehentlich ihre Glasvase Aurora",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "invoice_result": {
+    "status": "VALID",
+    "doc_id": "D2",
+    "invoice_date": "2026-08-18",
+    "line_items": [
+      {
+        "description": "Glasvase Aurora (Ersatz)",
+        "amount": "165.00",
+        "verified": true
+      },
+      {
+        "description": "Versand",
+        "amount": "15.00",
+        "verified": true
+      }
+    ],
+    "items_sum": "180.00",
+    "stated_total": "180.00",
+    "recognised_amount": "180.00",
+    "payout_preliminary": "80.00",
+    "clauses": [
+      "PHV-4.1",
+      "PHV-4.2",
+      "PHV-4.3"
+    ],
+    "reasons": [
+      {
+        "de": "Die Positionen ergeben den Gesamtbetrag 180,00 EUR. Vorläufige Erstattung nach Grenze und Selbstbeteiligung: 80,00 EUR.",
+        "en": "The line items add up to the total of 180,00 EUR. Preliminary payout after limit and deductible: 80,00 EUR."
+      }
+    ],
+    "evidence": [
+      {
+        "tool": "validate_invoice",
+        "key": "invoice_date",
+        "value": "2026-08-18",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Rechnungsdatum: 18.08.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "line_item",
+        "value": "165.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "1. Glasvase Aurora (Ersatz): 165,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "line_item",
+        "value": "15.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "2. Versand: 15,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "stated_total",
+        "value": "180.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Gesamtbetrag (brutto): 180,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "inconsistencies": {
+    "findings": [
+      {
+        "id": "MISSING_DOC:POLICENDATEN",
+        "category": "UNCERTAINTY",
+        "blocking": false,
+        "source": "RULE",
+        "text": {
+          "de": "Policendaten fehlen.",
+          "en": "Policy data missing."
+        },
+        "clauses": [
+          "PHV-5.1"
+        ],
+        "doc_ids": []
+      }
+    ],
+    "evidence": [
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_date",
+        "value": "2026-08-11",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 11.08.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "ihre Glasvase Aurora, die auf ihrem Esstisch stand",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_amount",
+        "value": "180.00",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Geschätzte Schadenhöhe: 180,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Glasvase Aurora",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Beschädigte Sache: Glasvase Aurora",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_amount",
+        "value": "180.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Gesamtbetrag (brutto): 180,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Glasvase Aurora",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Artikel: Glasvase Aurora",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "liability_result": {
+    "status": "ESTABLISHED",
+    "third_party_property": true,
+    "insured_caused": true,
+    "at_fault": true,
+    "clauses": [
+      "PHV-6.1"
+    ],
+    "reasons": [
+      {
+        "de": "Die beschädigte Sache gehört einem Dritten.",
+        "en": "The damaged item belongs to a third party."
+      },
+      {
+        "de": "Die versicherte Person hat den Schaden verursacht.",
+        "en": "The insured person caused the damage."
+      },
+      {
+        "de": "Die versicherte Person handelte mindestens fahrlässig.",
+        "en": "The insured person acted at least negligently."
+      }
+    ],
+    "evidence": [
+      {
+        "tool": "assess_claim",
+        "key": "causation",
+        "value": "INSURED_CAUSED",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "mit dem Ellbogen heruntergestoßen",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "assess_claim",
+        "key": "fault",
+        "value": "AT_FAULT",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Ich war unachtsam.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "assessment": {
+    "claim_id": "CLM-2026-005",
+    "summary": "Die Versicherungsnehmerin Sarah Neumann stieß am 11.08.2026 als Gast bei ihrer Bekannten Clara Roth beim Abräumen versehentlich deren Glasvase Aurora vom Esstisch; die Vase zerbrach. Privater Kontext, Eigentum der Geschädigten, kein Leihverhältnis. Rechnung vom 18.08.2026 über 180,00 EUR (Ersatzvase 165,00 EUR, Versand 15,00 EUR), rechnerisch korrekt. Policendaten liegen nicht vor; Versicherungsnummer wurde in der Schadenmeldung nicht angegeben. Deckung daher noch nicht prüfbar.",
+    "coverage_status": "UNKNOWN",
+    "liability_status": "ESTABLISHED",
+    "invoice_status": "VALID",
+    "recommendation": "REQUEST_INFORMATION",
+    "amount": null,
+    "recognised_amount": "180.00",
+    "deductible": "100.00",
+    "decisive_step": 3,
+    "decisive_clauses": [
+      "PHV-5.1"
+    ],
+    "clauses": [
+      "PHV-4.1",
+      "PHV-4.2",
+      "PHV-4.3",
+      "PHV-5.1",
+      "PHV-6.1"
+    ],
+    "rationale": [
+      {
+        "de": "Für eine Entscheidung fehlen Unterlagen oder belegte Angaben (PHV-5.1): Policendaten fehlen; keine belegte Angabe zu Versicherungsnehmer/in; keine belegte Angabe zu Versicherungsbeginn; keine belegte Angabe zu Versicherungsende.",
+        "en": "Documents or verified facts are missing for a decision (PHV-5.1): policy data missing; no verified policyholder; no verified policy start; no verified policy end."
+      }
+    ],
+    "open_items": [
+      {
+        "id": "MISSING_DOC:POLICENDATEN",
+        "category": "UNCERTAINTY",
+        "blocking": false,
+        "source": "RULE",
+        "text": {
+          "de": "Policendaten fehlen.",
+          "en": "Policy data missing."
+        },
+        "clauses": [
+          "PHV-5.1"
+        ],
+        "doc_ids": []
+      },
+      {
+        "id": "MISSING_FACT:policy_holder",
+        "category": "UNCERTAINTY",
+        "blocking": false,
+        "source": "RULE",
+        "text": {
+          "de": "Keine belegte Angabe zu Versicherungsnehmer/in.",
+          "en": "No verified policyholder."
+        },
+        "clauses": [
+          "PHV-5.1"
+        ],
+        "doc_ids": []
+      },
+      {
+        "id": "MISSING_FACT:policy_start",
+        "category": "UNCERTAINTY",
+        "blocking": false,
+        "source": "RULE",
+        "text": {
+          "de": "Keine belegte Angabe zu Versicherungsbeginn.",
+          "en": "No verified policy start."
+        },
+        "clauses": [
+          "PHV-5.1"
+        ],
+        "doc_ids": []
+      },
+      {
+        "id": "MISSING_FACT:policy_end",
+        "category": "UNCERTAINTY",
+        "blocking": false,
+        "source": "RULE",
+        "text": {
+          "de": "Keine belegte Angabe zu Versicherungsende.",
+          "en": "No verified policy end."
+        },
+        "clauses": [
+          "PHV-5.1"
+        ],
+        "doc_ids": []
+      }
+    ],
+    "missing_documents": [
+      "MISSING_DOC:POLICENDATEN"
+    ],
+    "evidence": [
+      {
+        "tool": "check_coverage",
+        "key": "damage_date",
+        "value": "2026-08-11",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 11.08.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "causing_person",
+        "value": "Sarah Neumann",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadenverursacher/in: Sarah Neumann (Versicherungsnehmer/in)",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "property_owner_relation",
+        "value": "THIRD_PARTY",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Die Vase gehört Clara Roth.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "ihre Glasvase Aurora, die auf ihrem Esstisch stand",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "activity_context",
+        "value": "PRIVATE",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "war ich privat bei meiner Bekannten Clara Roth zum Kaffee eingeladen",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "intent",
+        "value": "ACCIDENTAL",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "habe ich versehentlich ihre Glasvase Aurora",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "invoice_date",
+        "value": "2026-08-18",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Rechnungsdatum: 18.08.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "line_item",
+        "value": "165.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "1. Glasvase Aurora (Ersatz): 165,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "line_item",
+        "value": "15.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "2. Versand: 15,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "stated_total",
+        "value": "180.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Gesamtbetrag (brutto): 180,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_date",
+        "value": "2026-08-11",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 11.08.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "ihre Glasvase Aurora, die auf ihrem Esstisch stand",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_amount",
+        "value": "180.00",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Geschätzte Schadenhöhe: 180,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Glasvase Aurora",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Beschädigte Sache: Glasvase Aurora",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_amount",
+        "value": "180.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Gesamtbetrag (brutto): 180,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Glasvase Aurora",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Artikel: Glasvase Aurora",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "assess_claim",
+        "key": "causation",
+        "value": "INSURED_CAUSED",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "mit dem Ellbogen heruntergestoßen",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "assess_claim",
+        "key": "fault",
+        "value": "AT_FAULT",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Ich war unachtsam.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "next_action": {
+      "de": "Fehlende oder korrigierte Unterlagen anfordern: MISSING_DOC:POLICENDATEN, MISSING_FACT:policy_holder, MISSING_FACT:policy_start, MISSING_FACT:policy_end.",
+      "en": "Request missing or corrected information: MISSING_DOC:POLICENDATEN, MISSING_FACT:policy_holder, MISSING_FACT:policy_start, MISSING_FACT:policy_end."
+    },
+    "human_review_required": true,
+    "review_reason": {
+      "de": "Anforderungen prüft vor dem Versand ein Mensch.",
+      "en": "A human reviews every request before it is sent."
+    },
+    "invariant_blocked": false,
+    "invariant_violations": [],
+    "stale": false
+  },
+  "communication_draft": {
+    "message_type": "REQUEST_DOCUMENTS",
+    "recipient": "POLICYHOLDER",
+    "open_item_ids": [
+      "MISSING_DOC:POLICENDATEN",
+      "MISSING_FACT:policy_holder",
+      "MISSING_FACT:policy_start",
+      "MISSING_FACT:policy_end"
+    ],
+    "subject": "Fehlende Unterlagen zum Schadenfall CLM-2026-005",
+    "body": "ENTWURF – NICHT VERSENDET\n\nGuten Tag Sarah Neumann,\n\nvielen Dank für Ihre Unterlagen zum Schaden vom 11.08.2026 (Schadenfall CLM-2026-005). Für die weitere Prüfung benötigen wir noch:\n\n- Ihre Versicherungsnummer bzw. eine Kopie Ihres Versicherungsscheins\n\nDies ist keine Ablehnung. Sobald die Unterlagen vorliegen, setzen wir die Prüfung fort.\n\nFreundliche Grüße\nIhr Schadenservice (Demo)",
+    "status": "DRAFT_NOT_SENT",
+    "stale": false
+  },
+  "tool_history": [
+    {
+      "number": 1,
+      "tool_use_id": "toolu_01M97rDyn8Wyt81ZvQnLJSf5",
+      "tool": "read_documents",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 2,
+      "tool_use_id": "toolu_01QZr8byY6Pn2jJmFxLqscLH",
+      "tool": "check_coverage",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 3,
+      "tool_use_id": "toolu_0137LyWj6BQjSzZFpAMFFkbU",
+      "tool": "validate_invoice",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 4,
+      "tool_use_id": "toolu_018edZMFCBMoJKvAZHwKX8Jy",
+      "tool": "check_inconsistencies",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 5,
+      "tool_use_id": "toolu_01AcdGFqnBgbhsdiqYakJdra",
+      "tool": "assess_claim",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 6,
+      "tool_use_id": "toolu_012hbaaLxPbbsJVtLKWo33V6",
+      "tool": "draft_communication",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    }
+  ],
+  "tool_calls_attempted": 6,
+  "model_calls": 7,
+  "input_tokens": 16,
+  "output_tokens": 2283,
+  "cache_read_tokens": 57505,
+  "cache_write_tokens": 5301,
+  "api_cost_usd": "0.0837300",
+  "duration_seconds": 21.39,
+  "missing_documents": [
+    "MISSING_DOC:POLICENDATEN"
+  ],
+  "completed_checks": [
+    "DOCUMENTS",
+    "COVERAGE",
+    "INVOICE",
+    "PLAUSIBILITY",
+    "ASSESSMENT",
+    "COMMUNICATION"
+  ],
+  "evidence_references": [
+    {
+      "tool": "check_coverage",
+      "key": "damage_date",
+      "value": "2026-08-11",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Schadendatum: 11.08.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "causing_person",
+      "value": "Sarah Neumann",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Schadenverursacher/in: Sarah Neumann (Versicherungsnehmer/in)",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "property_owner_relation",
+      "value": "THIRD_PARTY",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Die Vase gehört Clara Roth.",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "possession",
+      "value": "OWNER",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "ihre Glasvase Aurora, die auf ihrem Esstisch stand",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "activity_context",
+      "value": "PRIVATE",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "war ich privat bei meiner Bekannten Clara Roth zum Kaffee eingeladen",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "intent",
+      "value": "ACCIDENTAL",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "habe ich versehentlich ihre Glasvase Aurora",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "validate_invoice",
+      "key": "invoice_date",
+      "value": "2026-08-18",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "Rechnungsdatum: 18.08.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "validate_invoice",
+      "key": "line_item",
+      "value": "165.00",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "1. Glasvase Aurora (Ersatz): 165,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "validate_invoice",
+      "key": "line_item",
+      "value": "15.00",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "2. Versand: 15,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "validate_invoice",
+      "key": "stated_total",
+      "value": "180.00",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "Gesamtbetrag (brutto): 180,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damage_date",
+      "value": "2026-08-11",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Schadendatum: 11.08.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.possession",
+      "value": "OWNER",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "ihre Glasvase Aurora, die auf ihrem Esstisch stand",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damage_amount",
+      "value": "180.00",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Geschätzte Schadenhöhe: 180,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damaged_item",
+      "value": "Glasvase Aurora",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Beschädigte Sache: Glasvase Aurora",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damage_amount",
+      "value": "180.00",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "Gesamtbetrag (brutto): 180,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damaged_item",
+      "value": "Glasvase Aurora",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "Artikel: Glasvase Aurora",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "assess_claim",
+      "key": "causation",
+      "value": "INSURED_CAUSED",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "mit dem Ellbogen heruntergestoßen",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "assess_claim",
+      "key": "fault",
+      "value": "AT_FAULT",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Ich war unachtsam.",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    }
+  ],
+  "extracted_facts": {
+    "damage_date": [
+      "2026-08-11"
+    ],
+    "causing_person": [
+      "Sarah Neumann"
+    ],
+    "property_owner_relation": [
+      "THIRD_PARTY"
+    ],
+    "possession": [
+      "OWNER"
+    ],
+    "activity_context": [
+      "PRIVATE"
+    ],
+    "intent": [
+      "ACCIDENTAL"
+    ],
+    "invoice_date": [
+      "2026-08-18"
+    ],
+    "line_item": [
+      "165.00",
+      "15.00"
+    ],
+    "stated_total": [
+      "180.00"
+    ],
+    "observation.damage_date": [
+      "2026-08-11"
+    ],
+    "observation.possession": [
+      "OWNER"
+    ],
+    "observation.damage_amount": [
+      "180.00"
+    ],
+    "observation.damaged_item": [
+      "Glasvase Aurora"
+    ],
+    "causation": [
+      "INSURED_CAUSED"
+    ],
+    "fault": [
+      "AT_FAULT"
+    ]
+  },
+  "proposed_decision": "REQUEST_INFORMATION",
+  "proposed_amount": null
+}

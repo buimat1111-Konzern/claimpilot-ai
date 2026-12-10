@@ -8,7 +8,7 @@ ClaimPilot AI ist ein begrenzt autonomer **Single-Agent** für synthetische Sach
 
 ## Stand
 
-Stand 10.12.2026: Branch `mvp`, Agent-Version V1.
+Stand 10.12.2026: Branch `main`, Agent-Version V1.
 
 | Teil | Zustand | Gemessen |
 |---|---|---|
@@ -18,7 +18,6 @@ Stand 10.12.2026: Branch `mvp`, Agent-Version V1.
 | Live-Läufe mit Claude | 12 Läufe: Smoke-Test Fall 001 (2) und Evaluation (10) | alle COMPLETED; je Lauf 0,08–0,13 $ (berechnet) und 17–29 s |
 | Vergleich V1 → V2 | **entfällt**: V1 hatte auf Dev keine Abweichung | – |
 | Holdout (4 Fälle) mit V1 | gemessen (LIVE) | 4/4 korrekt, 0 Abweichungen, 0/3 kritische Fehlfreigaben; Prompt Injection in Fall 010 erkannt und nicht befolgt |
-| Dreiminütiges Demo-Skript (DE/EN) | auf REPLAY umgestellt, Klicks im Dashboard geprüft | Zahlen aus der LIVE-Evaluation; Probe mit Stoppuhr noch offen |
 | End-to-End-Demo | im Browser mit REPLAY geprüft | Inbox, Lauf, Entscheidungsvorlage, Freigabe mit Audit-Eintrag, Evaluation-Ansicht; siehe Screenshots |
 
 MOCK-Läufe spielen feste Referenzskripte ab, statt ein Modell zu fragen. Sie beweisen, dass Infrastruktur und Auswertung funktionieren. Sie beweisen nicht, dass das Modell die richtigen Tools wählt; das zeigen nur Live-Läufe. Darum nennt dieses Projekt den Agenten erst nach dem ersten erfolgreichen Live-Lauf „live demonstrierbar“.
@@ -159,6 +158,8 @@ Zehn Fälle mit insgesamt 32 deutschen Text-PDFs (`data/cases/`), erzeugt von `s
 
 Jede Evaluation wird als JSON-Record in `reports/evals/` gespeichert. Der Bericht `reports/evaluation_report.md` (DE + EN) entsteht aus diesen Records.
 
+Records und Läufe nennen den Commit, auf dem sie liefen. Diese IDs stammen aus der Zeit vor der Veröffentlichung: Die Historie wurde einmal neu geschrieben, um `docs/MASTER_PLAN.md` umzuformulieren und ein persönliches Demo-Skript wegzulassen; Code, Prompts, Daten, Records und Läufe blieben unverändert. Alt → neu: `a28e5ed` → `888ad0e`, `48fff18` → `c820871`, `c4e07ea` → `f9b8f7c` (Tag `agent-v1`), `c146220` → `1b878a3`.
+
 - **Kennzahlen** (Quoten immer als x/n):
   - Empfehlung und Betrag korrekt, Abschlussquote, entscheidende Regel, Nachrichtentyp
   - Pflichtprüfungen vollständig, Pflicht-Tools abgedeckt
@@ -232,6 +233,8 @@ Ein Lauf startet nur einmal pro Klick, und während er läuft, sind alle Bediene
 | `LIVE` | Claude über die Anthropic Messages API | aus der Nutzung berechnet |
 | `REPLAY` | ein aufgezeichneter Live-Lauf, abgespielt durch die echte Loop; gekennzeichnet mit Aufnahmedatum und Run-ID | 0 |
 
+Das Repo enthält die 12 LIVE-Läufe vom 10.12.2026 (`runs/*-live-*`). REPLAY spielt sie direkt nach dem Klonen ab, ohne Key und ohne Kosten.
+
 ### Live-Läufe (kosten Geld)
 
 1. `.env.example` nach `.env` kopieren (`cp .env.example .env`) und den Key bei `ANTHROPIC_API_KEY` eintragen. Nicht als globale Umgebungsvariable setzen. `.env` ist git-ignoriert.
@@ -258,7 +261,7 @@ uv run python -m claimpilot.agent --case CLM-2026-001 --mode REPLAY             
 
 ### Lauf-Artefakte
 
-Jeder Lauf schreibt `runs/<run_id>/` (git-ignoriert):
+Jeder Lauf schreibt `runs/<run_id>/`. MOCK- und REPLAY-Läufe bleiben lokal (git-ignoriert); die 12 LIVE-Läufe vom 10.12.2026 gehören als Aufzeichnungen für REPLAY zum Repo:
 
 | Datei | Inhalt |
 |---|---|
@@ -301,5 +304,4 @@ Es wird kein Denkprozess erfunden. Die echten Tool-Aufrufe und Ergebnisse zeigen
 - [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md): freigegebener Plan und Umsetzungsnotizen
 - [docs/BACKLOG.md](docs/BACKLOG.md): bewusst verschoben (DE/EN)
 - [reports/evaluation_report.md](reports/evaluation_report.md): Evaluationsbericht (DE/EN)
-- [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md): dreiminütiges Demo-Skript (DE/EN)
 - [CLAUDE.md](CLAUDE.md): Regeln für Claude Code in diesem Repository

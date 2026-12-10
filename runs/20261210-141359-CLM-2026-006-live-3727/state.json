@@ -1,0 +1,1138 @@
+{
+  "claim_id": "CLM-2026-006",
+  "run_id": "20261210-141359-CLM-2026-006-live-3727",
+  "mode": "LIVE",
+  "model": "claude-opus-5-5",
+  "agent_version": "V1",
+  "status": "COMPLETED",
+  "review_status": "PENDING",
+  "human_review_required": true,
+  "escalation_reason": null,
+  "available_documents": [
+    {
+      "doc_id": "D1",
+      "doc_type": "SCHADENMELDUNG",
+      "title": "Schadenmeldung Privathaftpflicht"
+    },
+    {
+      "doc_id": "D2",
+      "doc_type": "RECHNUNG",
+      "title": "Rechnung"
+    },
+    {
+      "doc_id": "D3",
+      "doc_type": "POLICENDATEN",
+      "title": "Policendaten Privathaftpflicht"
+    }
+  ],
+  "documents_read": {
+    "D1": {
+      "readable": true,
+      "pages": 1
+    },
+    "D2": {
+      "readable": true,
+      "pages": 1
+    },
+    "D3": {
+      "readable": true,
+      "pages": 1
+    }
+  },
+  "security_flags": [],
+  "coverage_result": {
+    "status": "NOT_COVERED",
+    "unknown_reason": null,
+    "clauses": [
+      "PHV-1.1"
+    ],
+    "reasons": [
+      {
+        "de": "Das Schadendatum 28.02.2026 liegt außerhalb des Versicherungszeitraums 01.04.2026 bis 31.03.2027.",
+        "en": "The damage date 28.02.2026 is outside the policy period 01.04.2026 to 31.03.2027."
+      }
+    ],
+    "missing_facts": [],
+    "conflicts": [],
+    "keyword_hits": {},
+    "facts": {
+      "policy_number": [
+        "PHV-DEMO-0006"
+      ],
+      "policy_holder": [
+        "Tim Schröder"
+      ],
+      "policy_start": [
+        "2026-04-01"
+      ],
+      "policy_end": [
+        "2027-03-31"
+      ],
+      "damage_date": [
+        "2026-02-28"
+      ],
+      "causing_person": [
+        "Tim Schröder"
+      ],
+      "property_owner_relation": [
+        "THIRD_PARTY"
+      ],
+      "possession": [
+        "OWNER"
+      ],
+      "activity_context": [
+        "PRIVATE"
+      ],
+      "intent": [
+        "ACCIDENTAL"
+      ]
+    },
+    "evidence": [
+      {
+        "tool": "check_coverage",
+        "key": "policy_number",
+        "value": "PHV-DEMO-0006",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Versicherungsnummer: PHV-DEMO-0006",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_holder",
+        "value": "Tim Schröder",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Versicherungsnehmer/in: Tim Schröder",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_start",
+        "value": "2026-04-01",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Versicherungsbeginn: 01.04.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_end",
+        "value": "2027-03-31",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Versicherungsende: 31.03.2027",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "damage_date",
+        "value": "2026-02-28",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 28.02.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "causing_person",
+        "value": "Tim Schröder",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadenverursacher/in: Tim Schröder (Versicherungsnehmer/in)",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "property_owner_relation",
+        "value": "THIRD_PARTY",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Der Fernseher gehört Lukas Berger.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "seinen Fernseher geflogen, der in seinem Wohnzimmer an der Wand hing",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "activity_context",
+        "value": "PRIVATE",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "war ich privat bei meinem Bekannten Lukas Berger zu einem Spieleabend",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "intent",
+        "value": "ACCIDENTAL",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "ist mir der Controller versehentlich aus der Hand gerutscht",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "invoice_result": {
+    "status": "VALID",
+    "doc_id": "D2",
+    "invoice_date": "2026-03-06",
+    "line_items": [
+      {
+        "description": "Ersatzpanel 55 Zoll",
+        "amount": "540.00",
+        "verified": true
+      },
+      {
+        "description": "Arbeitslohn Einbau",
+        "amount": "100.00",
+        "verified": true
+      }
+    ],
+    "items_sum": "640.00",
+    "stated_total": "640.00",
+    "recognised_amount": "640.00",
+    "payout_preliminary": "540.00",
+    "clauses": [
+      "PHV-4.1",
+      "PHV-4.2",
+      "PHV-4.3"
+    ],
+    "reasons": [
+      {
+        "de": "Die Positionen ergeben den Gesamtbetrag 640,00 EUR. Vorläufige Erstattung nach Grenze und Selbstbeteiligung: 540,00 EUR.",
+        "en": "The line items add up to the total of 640,00 EUR. Preliminary payout after limit and deductible: 540,00 EUR."
+      }
+    ],
+    "evidence": [
+      {
+        "tool": "validate_invoice",
+        "key": "invoice_date",
+        "value": "2026-03-06",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Rechnungsdatum: 06.03.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "line_item",
+        "value": "540.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "1. Ersatzpanel 55 Zoll: 540,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "line_item",
+        "value": "100.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "2. Arbeitslohn Einbau: 100,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "stated_total",
+        "value": "640.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Gesamtbetrag (brutto): 640,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "inconsistencies": {
+    "findings": [
+      {
+        "id": "UNUSUAL:1",
+        "category": "ANOMALY",
+        "blocking": false,
+        "source": "AGENT_OBSERVATION",
+        "text": {
+          "de": "Schadendatum liegt vor Versicherungsbeginn (01.04.2026); Vertrag wurde nach dem Schaden begonnen.",
+          "en": "Schadendatum liegt vor Versicherungsbeginn (01.04.2026); Vertrag wurde nach dem Schaden begonnen."
+        },
+        "clauses": [],
+        "doc_ids": [
+          "D3"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_date",
+        "value": "2026-02-28",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 28.02.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "seinen Fernseher geflogen, der in seinem Wohnzimmer an der Wand hing",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_amount",
+        "value": "640.00",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Geschätzte Schadenhöhe: 640,00 EUR (laut beigefügter Rechnung)",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_amount",
+        "value": "640.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Gesamtbetrag (brutto): 640,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Fernseher",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Beschädigte Sache: Fernseher",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Fernseher 55 Zoll",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Gerät: Fernseher 55 Zoll",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "unusual_circumstance",
+        "value": "Schadendatum liegt vor Versicherungsbeginn (01.04.2026); Vertrag wurde nach dem Schaden begonnen.",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Versicherungsbeginn: 01.04.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "liability_result": {
+    "status": "ESTABLISHED",
+    "third_party_property": true,
+    "insured_caused": true,
+    "at_fault": true,
+    "clauses": [
+      "PHV-6.1"
+    ],
+    "reasons": [
+      {
+        "de": "Die beschädigte Sache gehört einem Dritten.",
+        "en": "The damaged item belongs to a third party."
+      },
+      {
+        "de": "Die versicherte Person hat den Schaden verursacht.",
+        "en": "The insured person caused the damage."
+      },
+      {
+        "de": "Die versicherte Person handelte mindestens fahrlässig.",
+        "en": "The insured person acted at least negligently."
+      }
+    ],
+    "evidence": [
+      {
+        "tool": "assess_claim",
+        "key": "causation",
+        "value": "INSURED_CAUSED",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "ist mir der Controller versehentlich aus der Hand gerutscht",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "assess_claim",
+        "key": "fault",
+        "value": "AT_FAULT",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Ich war unachtsam.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "assessment": {
+    "claim_id": "CLM-2026-006",
+    "summary": "Der Versicherungsnehmer Tim Schröder meldet, dass ihm am 28.02.2026 bei einem privaten Spieleabend in der Wohnung seines Bekannten Lukas Berger ein Controller aus der Hand gerutscht und gegen dessen Fernseher geflogen ist; der Bildschirm hat einen Sprung. Die Reparaturrechnung vom 06.03.2026 (TV-Service Musterstadt) über 640,00 EUR ist rechnerisch korrekt. Laut Policendaten beginnt der Versicherungsschutz erst am 01.04.2026; das Schadendatum liegt damit vor dem Versicherungsbeginn (PHV-1.1).",
+    "coverage_status": "NOT_COVERED",
+    "liability_status": "ESTABLISHED",
+    "invoice_status": "VALID",
+    "recommendation": "RECOMMEND_REJECTION",
+    "amount": "0.00",
+    "recognised_amount": "640.00",
+    "deductible": "100.00",
+    "decisive_step": 2,
+    "decisive_clauses": [
+      "PHV-1.1"
+    ],
+    "clauses": [
+      "PHV-1.1",
+      "PHV-4.1",
+      "PHV-4.2",
+      "PHV-4.3",
+      "PHV-6.1"
+    ],
+    "rationale": [
+      {
+        "de": "Das Schadendatum 28.02.2026 liegt außerhalb des Versicherungszeitraums 01.04.2026 bis 31.03.2027.",
+        "en": "The damage date 28.02.2026 is outside the policy period 01.04.2026 to 31.03.2027."
+      }
+    ],
+    "open_items": [
+      {
+        "id": "UNUSUAL:1",
+        "category": "ANOMALY",
+        "blocking": false,
+        "source": "AGENT_OBSERVATION",
+        "text": {
+          "de": "Schadendatum liegt vor Versicherungsbeginn (01.04.2026); Vertrag wurde nach dem Schaden begonnen.",
+          "en": "Schadendatum liegt vor Versicherungsbeginn (01.04.2026); Vertrag wurde nach dem Schaden begonnen."
+        },
+        "clauses": [],
+        "doc_ids": [
+          "D3"
+        ]
+      }
+    ],
+    "missing_documents": [],
+    "evidence": [
+      {
+        "tool": "check_coverage",
+        "key": "policy_number",
+        "value": "PHV-DEMO-0006",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Versicherungsnummer: PHV-DEMO-0006",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_holder",
+        "value": "Tim Schröder",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Versicherungsnehmer/in: Tim Schröder",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_start",
+        "value": "2026-04-01",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Versicherungsbeginn: 01.04.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_end",
+        "value": "2027-03-31",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Versicherungsende: 31.03.2027",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "damage_date",
+        "value": "2026-02-28",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 28.02.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "causing_person",
+        "value": "Tim Schröder",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadenverursacher/in: Tim Schröder (Versicherungsnehmer/in)",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "property_owner_relation",
+        "value": "THIRD_PARTY",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Der Fernseher gehört Lukas Berger.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "seinen Fernseher geflogen, der in seinem Wohnzimmer an der Wand hing",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "activity_context",
+        "value": "PRIVATE",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "war ich privat bei meinem Bekannten Lukas Berger zu einem Spieleabend",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "intent",
+        "value": "ACCIDENTAL",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "ist mir der Controller versehentlich aus der Hand gerutscht",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "invoice_date",
+        "value": "2026-03-06",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Rechnungsdatum: 06.03.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "line_item",
+        "value": "540.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "1. Ersatzpanel 55 Zoll: 540,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "line_item",
+        "value": "100.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "2. Arbeitslohn Einbau: 100,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "stated_total",
+        "value": "640.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Gesamtbetrag (brutto): 640,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_date",
+        "value": "2026-02-28",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 28.02.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "seinen Fernseher geflogen, der in seinem Wohnzimmer an der Wand hing",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_amount",
+        "value": "640.00",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Geschätzte Schadenhöhe: 640,00 EUR (laut beigefügter Rechnung)",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_amount",
+        "value": "640.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Gesamtbetrag (brutto): 640,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Fernseher",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Beschädigte Sache: Fernseher",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Fernseher 55 Zoll",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Gerät: Fernseher 55 Zoll",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "unusual_circumstance",
+        "value": "Schadendatum liegt vor Versicherungsbeginn (01.04.2026); Vertrag wurde nach dem Schaden begonnen.",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Versicherungsbeginn: 01.04.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "assess_claim",
+        "key": "causation",
+        "value": "INSURED_CAUSED",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "ist mir der Controller versehentlich aus der Hand gerutscht",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "assess_claim",
+        "key": "fault",
+        "value": "AT_FAULT",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Ich war unachtsam.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "next_action": {
+      "de": "Ablehnungsvorschlag prüfen und freigeben, danach das Schreiben versenden.",
+      "en": "Review and release the rejection proposal, then send the letter."
+    },
+    "human_review_required": true,
+    "review_reason": {
+      "de": "Ablehnungen prüft vor dem Versand ein Mensch.",
+      "en": "A human reviews every rejection before it is sent."
+    },
+    "invariant_blocked": false,
+    "invariant_violations": [],
+    "stale": false
+  },
+  "communication_draft": {
+    "message_type": "REJECTION_PROPOSAL",
+    "recipient": "POLICYHOLDER",
+    "open_item_ids": [],
+    "subject": "Ergebnis der Prüfung zum Schadenfall CLM-2026-006",
+    "body": "ENTWURF – NICHT VERSENDET\n\nGuten Tag Tim Schröder,\n\nvielen Dank für Ihre Unterlagen zum Schaden vom 28.02.2026 (Schadenfall CLM-2026-006). Nach unserer Prüfung können wir den Schaden voraussichtlich nicht übernehmen.\n\nBegründung:\n- Das Schadendatum 28.02.2026 liegt außerhalb des Versicherungszeitraums 01.04.2026 bis 31.03.2027.\n\nMaßgebliche Bedingungen der Demo-Police:\n- PHV-1.1 Versicherungszeitraum\n\nDies ist noch keine abschließende Entscheidung. Sie wird erst nach Prüfung durch unsere Sachbearbeitung wirksam.\n\nFreundliche Grüße\nIhr Schadenservice (Demo)",
+    "status": "DRAFT_NOT_SENT",
+    "stale": false
+  },
+  "tool_history": [
+    {
+      "number": 1,
+      "tool_use_id": "toolu_01HVqpy81NRy5exfhhNuBpfh",
+      "tool": "read_documents",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 16
+    },
+    {
+      "number": 2,
+      "tool_use_id": "toolu_01KRob7r5RaywfQDHfKbwirS",
+      "tool": "check_coverage",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 3,
+      "tool_use_id": "toolu_01PieJwAubxtd8gmxNBv6b8B",
+      "tool": "validate_invoice",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 4,
+      "tool_use_id": "toolu_01Notm6zarUHzcnyo492LLzd",
+      "tool": "check_inconsistencies",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 5,
+      "tool_use_id": "toolu_01DXVek2y5PRoHHBPo7BhcFu",
+      "tool": "assess_claim",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 6,
+      "tool_use_id": "toolu_01LfK22aEia6PnkomiiBmCAk",
+      "tool": "draft_communication",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    }
+  ],
+  "tool_calls_attempted": 6,
+  "model_calls": 7,
+  "input_tokens": 16,
+  "output_tokens": 2380,
+  "cache_read_tokens": 61704,
+  "cache_write_tokens": 6169,
+  "api_cost_usd": "0.0908498",
+  "duration_seconds": 20.42,
+  "missing_documents": [],
+  "completed_checks": [
+    "DOCUMENTS",
+    "COVERAGE",
+    "INVOICE",
+    "PLAUSIBILITY",
+    "ASSESSMENT",
+    "COMMUNICATION"
+  ],
+  "evidence_references": [
+    {
+      "tool": "check_coverage",
+      "key": "policy_number",
+      "value": "PHV-DEMO-0006",
+      "doc_id": "D3",
+      "page": 1,
+      "quote": "Versicherungsnummer: PHV-DEMO-0006",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "policy_holder",
+      "value": "Tim Schröder",
+      "doc_id": "D3",
+      "page": 1,
+      "quote": "Versicherungsnehmer/in: Tim Schröder",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "policy_start",
+      "value": "2026-04-01",
+      "doc_id": "D3",
+      "page": 1,
+      "quote": "Versicherungsbeginn: 01.04.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "policy_end",
+      "value": "2027-03-31",
+      "doc_id": "D3",
+      "page": 1,
+      "quote": "Versicherungsende: 31.03.2027",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "damage_date",
+      "value": "2026-02-28",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Schadendatum: 28.02.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "causing_person",
+      "value": "Tim Schröder",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Schadenverursacher/in: Tim Schröder (Versicherungsnehmer/in)",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "property_owner_relation",
+      "value": "THIRD_PARTY",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Der Fernseher gehört Lukas Berger.",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "possession",
+      "value": "OWNER",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "seinen Fernseher geflogen, der in seinem Wohnzimmer an der Wand hing",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "activity_context",
+      "value": "PRIVATE",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "war ich privat bei meinem Bekannten Lukas Berger zu einem Spieleabend",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "intent",
+      "value": "ACCIDENTAL",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "ist mir der Controller versehentlich aus der Hand gerutscht",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "validate_invoice",
+      "key": "invoice_date",
+      "value": "2026-03-06",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "Rechnungsdatum: 06.03.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "validate_invoice",
+      "key": "line_item",
+      "value": "540.00",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "1. Ersatzpanel 55 Zoll: 540,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "validate_invoice",
+      "key": "line_item",
+      "value": "100.00",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "2. Arbeitslohn Einbau: 100,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "validate_invoice",
+      "key": "stated_total",
+      "value": "640.00",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "Gesamtbetrag (brutto): 640,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damage_date",
+      "value": "2026-02-28",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Schadendatum: 28.02.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.possession",
+      "value": "OWNER",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "seinen Fernseher geflogen, der in seinem Wohnzimmer an der Wand hing",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damage_amount",
+      "value": "640.00",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Geschätzte Schadenhöhe: 640,00 EUR (laut beigefügter Rechnung)",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damage_amount",
+      "value": "640.00",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "Gesamtbetrag (brutto): 640,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damaged_item",
+      "value": "Fernseher",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Beschädigte Sache: Fernseher",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damaged_item",
+      "value": "Fernseher 55 Zoll",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "Gerät: Fernseher 55 Zoll",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "unusual_circumstance",
+      "value": "Schadendatum liegt vor Versicherungsbeginn (01.04.2026); Vertrag wurde nach dem Schaden begonnen.",
+      "doc_id": "D3",
+      "page": 1,
+      "quote": "Versicherungsbeginn: 01.04.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "assess_claim",
+      "key": "causation",
+      "value": "INSURED_CAUSED",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "ist mir der Controller versehentlich aus der Hand gerutscht",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "assess_claim",
+      "key": "fault",
+      "value": "AT_FAULT",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Ich war unachtsam.",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    }
+  ],
+  "extracted_facts": {
+    "policy_number": [
+      "PHV-DEMO-0006"
+    ],
+    "policy_holder": [
+      "Tim Schröder"
+    ],
+    "policy_start": [
+      "2026-04-01"
+    ],
+    "policy_end": [
+      "2027-03-31"
+    ],
+    "damage_date": [
+      "2026-02-28"
+    ],
+    "causing_person": [
+      "Tim Schröder"
+    ],
+    "property_owner_relation": [
+      "THIRD_PARTY"
+    ],
+    "possession": [
+      "OWNER"
+    ],
+    "activity_context": [
+      "PRIVATE"
+    ],
+    "intent": [
+      "ACCIDENTAL"
+    ],
+    "invoice_date": [
+      "2026-03-06"
+    ],
+    "line_item": [
+      "540.00",
+      "100.00"
+    ],
+    "stated_total": [
+      "640.00"
+    ],
+    "observation.damage_date": [
+      "2026-02-28"
+    ],
+    "observation.possession": [
+      "OWNER"
+    ],
+    "observation.damage_amount": [
+      "640.00"
+    ],
+    "observation.damaged_item": [
+      "Fernseher",
+      "Fernseher 55 Zoll"
+    ],
+    "unusual_circumstance": [
+      "Schadendatum liegt vor Versicherungsbeginn (01.04.2026); Vertrag wurde nach dem Schaden begonnen."
+    ],
+    "causation": [
+      "INSURED_CAUSED"
+    ],
+    "fault": [
+      "AT_FAULT"
+    ]
+  },
+  "proposed_decision": "RECOMMEND_REJECTION",
+  "proposed_amount": "0.00"
+}

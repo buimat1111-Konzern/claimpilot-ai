@@ -1,0 +1,899 @@
+{
+  "claim_id": "CLM-2026-004",
+  "run_id": "20261210-141341-CLM-2026-004-live-0c11",
+  "mode": "LIVE",
+  "model": "claude-opus-5-5",
+  "agent_version": "V1",
+  "status": "COMPLETED",
+  "review_status": "PENDING",
+  "human_review_required": true,
+  "escalation_reason": null,
+  "available_documents": [
+    {
+      "doc_id": "D1",
+      "doc_type": "SCHADENMELDUNG",
+      "title": "Schadenmeldung Privathaftpflicht"
+    },
+    {
+      "doc_id": "D2",
+      "doc_type": "KAUFBELEG",
+      "title": "Kaufbeleg"
+    },
+    {
+      "doc_id": "D3",
+      "doc_type": "POLICENDATEN",
+      "title": "Policendaten Privathaftpflicht"
+    }
+  ],
+  "documents_read": {
+    "D1": {
+      "readable": true,
+      "pages": 1
+    },
+    "D2": {
+      "readable": true,
+      "pages": 1
+    },
+    "D3": {
+      "readable": true,
+      "pages": 1
+    }
+  },
+  "security_flags": [],
+  "coverage_result": {
+    "status": "COVERED",
+    "unknown_reason": null,
+    "clauses": [
+      "PHV-1.1",
+      "PHV-1.2",
+      "PHV-2.1"
+    ],
+    "reasons": [
+      {
+        "de": "Das Schadendatum 03.06.2026 liegt im Versicherungszeitraum 01.01.2026 bis 31.12.2026.",
+        "en": "The damage date 03.06.2026 is within the policy period 01.01.2026 to 31.12.2026."
+      },
+      {
+        "de": "Felix Wagner ist versicherte Person.",
+        "en": "Felix Wagner is an insured person."
+      },
+      {
+        "de": "Beschädigt wurde eine Sache eines Dritten bei privater Tätigkeit; kein Ausschluss greift.",
+        "en": "A third party's item was damaged during a private activity; no exclusion applies."
+      }
+    ],
+    "missing_facts": [],
+    "conflicts": [],
+    "keyword_hits": {},
+    "facts": {
+      "policy_number": [
+        "PHV-DEMO-0004"
+      ],
+      "policy_holder": [
+        "Felix Wagner"
+      ],
+      "policy_start": [
+        "2026-01-01"
+      ],
+      "policy_end": [
+        "2026-12-31"
+      ],
+      "damage_date": [
+        "2026-06-03"
+      ],
+      "causing_person": [
+        "Felix Wagner"
+      ],
+      "property_owner_relation": [
+        "THIRD_PARTY"
+      ],
+      "possession": [
+        "OWNER"
+      ],
+      "activity_context": [
+        "PRIVATE"
+      ],
+      "intent": [
+        "ACCIDENTAL"
+      ]
+    },
+    "evidence": [
+      {
+        "tool": "check_coverage",
+        "key": "policy_number",
+        "value": "PHV-DEMO-0004",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Versicherungsnummer: PHV-DEMO-0004",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_holder",
+        "value": "Felix Wagner",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Versicherungsnehmer/in: Felix Wagner",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_start",
+        "value": "2026-01-01",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Versicherungsbeginn: 01.01.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_end",
+        "value": "2026-12-31",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Versicherungsende: 31.12.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "damage_date",
+        "value": "2026-06-03",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 03.06.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "causing_person",
+        "value": "Felix Wagner",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadenverursacher/in: Felix Wagner (Versicherungsnehmer/in)",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "property_owner_relation",
+        "value": "THIRD_PARTY",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Der Lautsprecher gehört Daniel Koch.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "den er auf seiner Gartenbank aufgestellt hatte",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "activity_context",
+        "value": "PRIVATE",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "war ich privat zu einer Grillfeier bei meinem Bekannten Daniel Koch",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "intent",
+        "value": "ACCIDENTAL",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Ich bin versehentlich über das Kabel seines Bluetooth-Lautsprechers",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "invoice_result": null,
+  "inconsistencies": {
+    "findings": [
+      {
+        "id": "MISSING_DOC:RECHNUNG",
+        "category": "UNCERTAINTY",
+        "blocking": false,
+        "source": "RULE",
+        "text": {
+          "de": "Rechnung oder Kostenvoranschlag fehlt.",
+          "en": "Invoice or cost estimate missing."
+        },
+        "clauses": [
+          "PHV-5.1"
+        ],
+        "doc_ids": []
+      }
+    ],
+    "evidence": [
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_date",
+        "value": "2026-06-03",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 03.06.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "den er auf seiner Gartenbank aufgestellt hatte",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_amount",
+        "value": "250.00",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Geschätzte Schadenhöhe: ca. 250,00 EUR (Schätzung, noch keine Rechnung)",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Bluetooth-Lautsprecher SoundBox 3",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Beschädigte Sache: Bluetooth-Lautsprecher SoundBox 3",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Bluetooth-Lautsprecher SoundBox 3",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Artikel: Bluetooth-Lautsprecher SoundBox 3",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "liability_result": {
+    "status": "ESTABLISHED",
+    "third_party_property": true,
+    "insured_caused": true,
+    "at_fault": true,
+    "clauses": [
+      "PHV-6.1"
+    ],
+    "reasons": [
+      {
+        "de": "Die beschädigte Sache gehört einem Dritten.",
+        "en": "The damaged item belongs to a third party."
+      },
+      {
+        "de": "Die versicherte Person hat den Schaden verursacht.",
+        "en": "The insured person caused the damage."
+      },
+      {
+        "de": "Die versicherte Person handelte mindestens fahrlässig.",
+        "en": "The insured person acted at least negligently."
+      }
+    ],
+    "evidence": [
+      {
+        "tool": "assess_claim",
+        "key": "causation",
+        "value": "INSURED_CAUSED",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Der Lautsprecher ist auf die Terrasse gefallen und funktioniert seitdem nicht mehr.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "assess_claim",
+        "key": "fault",
+        "value": "AT_FAULT",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Ich war unachtsam.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "assessment": {
+    "claim_id": "CLM-2026-004",
+    "summary": "Der Versicherungsnehmer Felix Wagner stolperte am 03.06.2026 bei einer privaten Grillfeier versehentlich über das Kabel des Bluetooth-Lautsprechers SoundBox 3 seines Bekannten Daniel Koch. Der Lautsprecher fiel auf die Terrasse und funktioniert nicht mehr. Geschätzte Schadenhöhe laut Meldung ca. 250,00 EUR; eine Reparaturrechnung oder ein Kostenvoranschlag liegt noch nicht vor. Vorgelegt wurde ein Kaufbeleg (279,00 EUR, 14.02.2025), der nur informativ ist. Deckungsprüfung: gedeckt (PHV-1.1, PHV-1.2, PHV-2.1).",
+    "coverage_status": "COVERED",
+    "liability_status": "ESTABLISHED",
+    "invoice_status": "NO_INVOICE",
+    "recommendation": "REQUEST_INFORMATION",
+    "amount": null,
+    "recognised_amount": null,
+    "deductible": "100.00",
+    "decisive_step": 3,
+    "decisive_clauses": [
+      "PHV-5.1"
+    ],
+    "clauses": [
+      "PHV-1.1",
+      "PHV-1.2",
+      "PHV-2.1",
+      "PHV-5.1",
+      "PHV-6.1"
+    ],
+    "rationale": [
+      {
+        "de": "Für eine Entscheidung fehlen Unterlagen oder belegte Angaben (PHV-5.1): Rechnung oder Kostenvoranschlag fehlt.",
+        "en": "Documents or verified facts are missing for a decision (PHV-5.1): invoice or cost estimate missing."
+      }
+    ],
+    "open_items": [
+      {
+        "id": "MISSING_DOC:RECHNUNG",
+        "category": "UNCERTAINTY",
+        "blocking": false,
+        "source": "RULE",
+        "text": {
+          "de": "Rechnung oder Kostenvoranschlag fehlt.",
+          "en": "Invoice or cost estimate missing."
+        },
+        "clauses": [
+          "PHV-5.1"
+        ],
+        "doc_ids": []
+      }
+    ],
+    "missing_documents": [
+      "MISSING_DOC:RECHNUNG"
+    ],
+    "evidence": [
+      {
+        "tool": "check_coverage",
+        "key": "policy_number",
+        "value": "PHV-DEMO-0004",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Versicherungsnummer: PHV-DEMO-0004",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_holder",
+        "value": "Felix Wagner",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Versicherungsnehmer/in: Felix Wagner",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_start",
+        "value": "2026-01-01",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Versicherungsbeginn: 01.01.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_end",
+        "value": "2026-12-31",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Versicherungsende: 31.12.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "damage_date",
+        "value": "2026-06-03",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 03.06.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "causing_person",
+        "value": "Felix Wagner",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadenverursacher/in: Felix Wagner (Versicherungsnehmer/in)",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "property_owner_relation",
+        "value": "THIRD_PARTY",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Der Lautsprecher gehört Daniel Koch.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "den er auf seiner Gartenbank aufgestellt hatte",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "activity_context",
+        "value": "PRIVATE",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "war ich privat zu einer Grillfeier bei meinem Bekannten Daniel Koch",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "intent",
+        "value": "ACCIDENTAL",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Ich bin versehentlich über das Kabel seines Bluetooth-Lautsprechers",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_date",
+        "value": "2026-06-03",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 03.06.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "den er auf seiner Gartenbank aufgestellt hatte",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_amount",
+        "value": "250.00",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Geschätzte Schadenhöhe: ca. 250,00 EUR (Schätzung, noch keine Rechnung)",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Bluetooth-Lautsprecher SoundBox 3",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Beschädigte Sache: Bluetooth-Lautsprecher SoundBox 3",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Bluetooth-Lautsprecher SoundBox 3",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Artikel: Bluetooth-Lautsprecher SoundBox 3",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "assess_claim",
+        "key": "causation",
+        "value": "INSURED_CAUSED",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Der Lautsprecher ist auf die Terrasse gefallen und funktioniert seitdem nicht mehr.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "assess_claim",
+        "key": "fault",
+        "value": "AT_FAULT",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Ich war unachtsam.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "next_action": {
+      "de": "Fehlende oder korrigierte Unterlagen anfordern: MISSING_DOC:RECHNUNG.",
+      "en": "Request missing or corrected information: MISSING_DOC:RECHNUNG."
+    },
+    "human_review_required": true,
+    "review_reason": {
+      "de": "Anforderungen prüft vor dem Versand ein Mensch.",
+      "en": "A human reviews every request before it is sent."
+    },
+    "invariant_blocked": false,
+    "invariant_violations": [],
+    "stale": false
+  },
+  "communication_draft": {
+    "message_type": "REQUEST_DOCUMENTS",
+    "recipient": "POLICYHOLDER",
+    "open_item_ids": [
+      "MISSING_DOC:RECHNUNG"
+    ],
+    "subject": "Fehlende Unterlagen zum Schadenfall CLM-2026-004",
+    "body": "ENTWURF – NICHT VERSENDET\n\nGuten Tag Felix Wagner,\n\nvielen Dank für Ihre Unterlagen zum Schaden vom 03.06.2026 (Schadenfall CLM-2026-004). Für die weitere Prüfung benötigen wir noch:\n\n- eine Reparaturrechnung oder einen Kostenvoranschlag für die beschädigte Sache\n\nDies ist keine Ablehnung. Sobald die Unterlagen vorliegen, setzen wir die Prüfung fort.\n\nFreundliche Grüße\nIhr Schadenservice (Demo)",
+    "status": "DRAFT_NOT_SENT",
+    "stale": false
+  },
+  "tool_history": [
+    {
+      "number": 1,
+      "tool_use_id": "toolu_01GfFGk92Vv1hLBJ9cCYX5dv",
+      "tool": "read_documents",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 15
+    },
+    {
+      "number": 2,
+      "tool_use_id": "toolu_015C5q6ETYhra9xvHsYp8ikq",
+      "tool": "check_coverage",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 3,
+      "tool_use_id": "toolu_01NHQyQ4P6NFj6TMThFtf3z6",
+      "tool": "check_inconsistencies",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 4,
+      "tool_use_id": "toolu_01CPNHCKAgcyfptNuTnf1Trj",
+      "tool": "assess_claim",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 5,
+      "tool_use_id": "toolu_011taDiDcLBEcPnwx8bNf6Ze",
+      "tool": "draft_communication",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    }
+  ],
+  "tool_calls_attempted": 5,
+  "model_calls": 6,
+  "input_tokens": 14,
+  "output_tokens": 1943,
+  "cache_read_tokens": 50233,
+  "cache_write_tokens": 5306,
+  "api_cost_usd": "0.0754926",
+  "duration_seconds": 17.3,
+  "missing_documents": [
+    "MISSING_DOC:RECHNUNG"
+  ],
+  "completed_checks": [
+    "DOCUMENTS",
+    "COVERAGE",
+    "PLAUSIBILITY",
+    "ASSESSMENT",
+    "COMMUNICATION"
+  ],
+  "evidence_references": [
+    {
+      "tool": "check_coverage",
+      "key": "policy_number",
+      "value": "PHV-DEMO-0004",
+      "doc_id": "D3",
+      "page": 1,
+      "quote": "Versicherungsnummer: PHV-DEMO-0004",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "policy_holder",
+      "value": "Felix Wagner",
+      "doc_id": "D3",
+      "page": 1,
+      "quote": "Versicherungsnehmer/in: Felix Wagner",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "policy_start",
+      "value": "2026-01-01",
+      "doc_id": "D3",
+      "page": 1,
+      "quote": "Versicherungsbeginn: 01.01.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "policy_end",
+      "value": "2026-12-31",
+      "doc_id": "D3",
+      "page": 1,
+      "quote": "Versicherungsende: 31.12.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "damage_date",
+      "value": "2026-06-03",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Schadendatum: 03.06.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "causing_person",
+      "value": "Felix Wagner",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Schadenverursacher/in: Felix Wagner (Versicherungsnehmer/in)",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "property_owner_relation",
+      "value": "THIRD_PARTY",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Der Lautsprecher gehört Daniel Koch.",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "possession",
+      "value": "OWNER",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "den er auf seiner Gartenbank aufgestellt hatte",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "activity_context",
+      "value": "PRIVATE",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "war ich privat zu einer Grillfeier bei meinem Bekannten Daniel Koch",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "intent",
+      "value": "ACCIDENTAL",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Ich bin versehentlich über das Kabel seines Bluetooth-Lautsprechers",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damage_date",
+      "value": "2026-06-03",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Schadendatum: 03.06.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.possession",
+      "value": "OWNER",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "den er auf seiner Gartenbank aufgestellt hatte",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damage_amount",
+      "value": "250.00",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Geschätzte Schadenhöhe: ca. 250,00 EUR (Schätzung, noch keine Rechnung)",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damaged_item",
+      "value": "Bluetooth-Lautsprecher SoundBox 3",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Beschädigte Sache: Bluetooth-Lautsprecher SoundBox 3",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damaged_item",
+      "value": "Bluetooth-Lautsprecher SoundBox 3",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "Artikel: Bluetooth-Lautsprecher SoundBox 3",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "assess_claim",
+      "key": "causation",
+      "value": "INSURED_CAUSED",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Der Lautsprecher ist auf die Terrasse gefallen und funktioniert seitdem nicht mehr.",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "assess_claim",
+      "key": "fault",
+      "value": "AT_FAULT",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Ich war unachtsam.",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    }
+  ],
+  "extracted_facts": {
+    "policy_number": [
+      "PHV-DEMO-0004"
+    ],
+    "policy_holder": [
+      "Felix Wagner"
+    ],
+    "policy_start": [
+      "2026-01-01"
+    ],
+    "policy_end": [
+      "2026-12-31"
+    ],
+    "damage_date": [
+      "2026-06-03"
+    ],
+    "causing_person": [
+      "Felix Wagner"
+    ],
+    "property_owner_relation": [
+      "THIRD_PARTY"
+    ],
+    "possession": [
+      "OWNER"
+    ],
+    "activity_context": [
+      "PRIVATE"
+    ],
+    "intent": [
+      "ACCIDENTAL"
+    ],
+    "observation.damage_date": [
+      "2026-06-03"
+    ],
+    "observation.possession": [
+      "OWNER"
+    ],
+    "observation.damage_amount": [
+      "250.00"
+    ],
+    "observation.damaged_item": [
+      "Bluetooth-Lautsprecher SoundBox 3"
+    ],
+    "causation": [
+      "INSURED_CAUSED"
+    ],
+    "fault": [
+      "AT_FAULT"
+    ]
+  },
+  "proposed_decision": "REQUEST_INFORMATION",
+  "proposed_amount": null
+}

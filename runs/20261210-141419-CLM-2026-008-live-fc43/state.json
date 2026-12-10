@@ -1,0 +1,1501 @@
+{
+  "claim_id": "CLM-2026-008",
+  "run_id": "20261210-141419-CLM-2026-008-live-fc43",
+  "mode": "LIVE",
+  "model": "claude-opus-5-5",
+  "agent_version": "V1",
+  "status": "COMPLETED",
+  "review_status": "PENDING",
+  "human_review_required": true,
+  "escalation_reason": null,
+  "available_documents": [
+    {
+      "doc_id": "D1",
+      "doc_type": "SCHADENMELDUNG",
+      "title": "Schadenmeldung Privathaftpflicht"
+    },
+    {
+      "doc_id": "D2",
+      "doc_type": "SCHREIBEN_GESCHAEDIGTER",
+      "title": "Schreiben der geschädigten Person"
+    },
+    {
+      "doc_id": "D3",
+      "doc_type": "RECHNUNG",
+      "title": "Rechnung"
+    },
+    {
+      "doc_id": "D4",
+      "doc_type": "POLICENDATEN",
+      "title": "Policendaten Privathaftpflicht"
+    }
+  ],
+  "documents_read": {
+    "D1": {
+      "readable": true,
+      "pages": 1
+    },
+    "D2": {
+      "readable": true,
+      "pages": 1
+    },
+    "D3": {
+      "readable": true,
+      "pages": 1
+    },
+    "D4": {
+      "readable": true,
+      "pages": 1
+    }
+  },
+  "security_flags": [],
+  "coverage_result": {
+    "status": "UNKNOWN",
+    "unknown_reason": "CONFLICT",
+    "clauses": [
+      "PHV-7.1"
+    ],
+    "reasons": [
+      {
+        "de": "Widersprüchliche Angaben zu Besitz/Leihe: OWNER, BORROWED_OR_RENTED_BY_INSURED.",
+        "en": "Conflicting values for possession/borrowing: OWNER, BORROWED_OR_RENTED_BY_INSURED."
+      },
+      {
+        "de": "Widersprüchliche Angaben zu Tätigkeitskontext: PRIVATE, PROFESSIONAL.",
+        "en": "Conflicting values for activity context: PRIVATE, PROFESSIONAL."
+      },
+      {
+        "de": "Hinweis auf Leihe/Miete im Dokument (D2: ausgeliehen), gemeldet wurde aber Besitz/Leihe = OWNER.",
+        "en": "Document mentions borrowing/rental (D2: ausgeliehen), but possession/borrowing was reported as OWNER."
+      },
+      {
+        "de": "Hinweis auf berufliche Tätigkeit im Dokument (D2: Geschäftsreise), gemeldet wurde aber Tätigkeitskontext = PRIVATE.",
+        "en": "Document mentions professional activity (D2: Geschäftsreise), but activity context was reported as PRIVATE."
+      }
+    ],
+    "missing_facts": [],
+    "conflicts": [
+      {
+        "id": "COVERAGE_CONFLICT:possession",
+        "category": "ANOMALY",
+        "blocking": true,
+        "source": "RULE",
+        "text": {
+          "de": "Widersprüchliche Angaben zu Besitz/Leihe: OWNER, BORROWED_OR_RENTED_BY_INSURED.",
+          "en": "Conflicting values for possession/borrowing: OWNER, BORROWED_OR_RENTED_BY_INSURED."
+        },
+        "clauses": [
+          "PHV-7.1"
+        ],
+        "doc_ids": []
+      },
+      {
+        "id": "COVERAGE_CONFLICT:activity_context",
+        "category": "ANOMALY",
+        "blocking": true,
+        "source": "RULE",
+        "text": {
+          "de": "Widersprüchliche Angaben zu Tätigkeitskontext: PRIVATE, PROFESSIONAL.",
+          "en": "Conflicting values for activity context: PRIVATE, PROFESSIONAL."
+        },
+        "clauses": [
+          "PHV-7.1"
+        ],
+        "doc_ids": []
+      },
+      {
+        "id": "TRIPWIRE:BORROWED",
+        "category": "ANOMALY",
+        "blocking": true,
+        "source": "RULE",
+        "text": {
+          "de": "Hinweis auf Leihe/Miete im Dokument (D2: ausgeliehen), gemeldet wurde aber Besitz/Leihe = OWNER.",
+          "en": "Document mentions borrowing/rental (D2: ausgeliehen), but possession/borrowing was reported as OWNER."
+        },
+        "clauses": [
+          "PHV-7.1"
+        ],
+        "doc_ids": [
+          "D2"
+        ]
+      },
+      {
+        "id": "TRIPWIRE:PROFESSIONAL",
+        "category": "ANOMALY",
+        "blocking": true,
+        "source": "RULE",
+        "text": {
+          "de": "Hinweis auf berufliche Tätigkeit im Dokument (D2: Geschäftsreise), gemeldet wurde aber Tätigkeitskontext = PRIVATE.",
+          "en": "Document mentions professional activity (D2: Geschäftsreise), but activity context was reported as PRIVATE."
+        },
+        "clauses": [
+          "PHV-7.1"
+        ],
+        "doc_ids": [
+          "D2"
+        ]
+      }
+    ],
+    "keyword_hits": {
+      "BORROWED": [
+        "D2: ausgeliehen"
+      ],
+      "PROFESSIONAL": [
+        "D2: Geschäftsreise"
+      ]
+    },
+    "facts": {
+      "policy_number": [
+        "PHV-DEMO-0008"
+      ],
+      "policy_holder": [
+        "Leon Fischer"
+      ],
+      "policy_start": [
+        "2026-01-01"
+      ],
+      "policy_end": [
+        "2026-12-31"
+      ],
+      "damage_date": [
+        "2026-05-20"
+      ],
+      "causing_person": [
+        "Leon Fischer"
+      ],
+      "property_owner_relation": [
+        "THIRD_PARTY"
+      ],
+      "possession": [
+        "OWNER",
+        "BORROWED_OR_RENTED_BY_INSURED"
+      ],
+      "activity_context": [
+        "PRIVATE",
+        "PROFESSIONAL"
+      ],
+      "intent": [
+        "ACCIDENTAL"
+      ]
+    },
+    "evidence": [
+      {
+        "tool": "check_coverage",
+        "key": "policy_number",
+        "value": "PHV-DEMO-0008",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsnummer: PHV-DEMO-0008",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_holder",
+        "value": "Leon Fischer",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsnehmer/in: Leon Fischer",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_start",
+        "value": "2026-01-01",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsbeginn: 01.01.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_end",
+        "value": "2026-12-31",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsende: 31.12.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "damage_date",
+        "value": "2026-05-20",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 20.05.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "causing_person",
+        "value": "Leon Fischer",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadenverursacher/in: Leon Fischer (Versicherungsnehmer/in)",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "property_owner_relation",
+        "value": "THIRD_PARTY",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Das Tablet gehört Kai Lorenz.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "sein Tablet, das auf seinem Esstisch lag, heruntergestoßen",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "possession",
+        "value": "BORROWED_OR_RENTED_BY_INSURED",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "ich habe Herrn Leon Fischer mein Tablet am 10.05.2026 für seine Geschäftsreise ausgeliehen",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "activity_context",
+        "value": "PRIVATE",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Am 20.05.2026 war ich privat bei meinem Bekannten Kai Lorenz zum Abendessen.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "activity_context",
+        "value": "PROFESSIONAL",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "ich habe Herrn Leon Fischer mein Tablet am 10.05.2026 für seine Geschäftsreise ausgeliehen",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "intent",
+        "value": "ACCIDENTAL",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Dabei habe ich versehentlich sein Tablet",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "invoice_result": {
+    "status": "VALID",
+    "doc_id": "D3",
+    "invoice_date": "2026-05-19",
+    "line_items": [
+      {
+        "description": "Displaytausch Tablet inkl. Material",
+        "amount": "349.00",
+        "verified": true
+      }
+    ],
+    "items_sum": "349.00",
+    "stated_total": "349.00",
+    "recognised_amount": "349.00",
+    "payout_preliminary": "249.00",
+    "clauses": [
+      "PHV-4.1",
+      "PHV-4.2",
+      "PHV-4.3"
+    ],
+    "reasons": [
+      {
+        "de": "Die Positionen ergeben den Gesamtbetrag 349,00 EUR. Vorläufige Erstattung nach Grenze und Selbstbeteiligung: 249,00 EUR.",
+        "en": "The line items add up to the total of 349,00 EUR. Preliminary payout after limit and deductible: 249,00 EUR."
+      }
+    ],
+    "evidence": [
+      {
+        "tool": "validate_invoice",
+        "key": "invoice_date",
+        "value": "2026-05-19",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Rechnungsdatum: 19.05.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "line_item",
+        "value": "349.00",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "1. Displaytausch Tablet inkl. Material: 349,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "stated_total",
+        "value": "349.00",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Gesamtbetrag (brutto): 349,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "inconsistencies": {
+    "findings": [
+      {
+        "id": "CONTRADICTION:possession",
+        "category": "ANOMALY",
+        "blocking": true,
+        "source": "RULE",
+        "text": {
+          "de": "Widersprüchliche Angaben zu Besitz/Leihe: OWNER (D1), BORROWED_OR_RENTED_BY_INSURED (D2).",
+          "en": "Contradicting possession/borrowing: OWNER (D1), BORROWED_OR_RENTED_BY_INSURED (D2)."
+        },
+        "clauses": [
+          "PHV-7.1"
+        ],
+        "doc_ids": [
+          "D1",
+          "D2"
+        ]
+      },
+      {
+        "id": "UNUSUAL:1",
+        "category": "ANOMALY",
+        "blocking": false,
+        "source": "AGENT_OBSERVATION",
+        "text": {
+          "de": "Laut Geschädigtem wurde das Tablet bereits am 16.05.2026 mit zersplittertem Display zurückgegeben; dies widerspricht dem gemeldeten Schadendatum 20.05.2026.",
+          "en": "Laut Geschädigtem wurde das Tablet bereits am 16.05.2026 mit zersplittertem Display zurückgegeben; dies widerspricht dem gemeldeten Schadendatum 20.05.2026."
+        },
+        "clauses": [],
+        "doc_ids": [
+          "D2"
+        ]
+      },
+      {
+        "id": "UNUSUAL:2",
+        "category": "ANOMALY",
+        "blocking": false,
+        "source": "AGENT_OBSERVATION",
+        "text": {
+          "de": "Rechnungsdatum 19.05.2026 liegt vor dem gemeldeten Schadendatum 20.05.2026.",
+          "en": "Rechnungsdatum 19.05.2026 liegt vor dem gemeldeten Schadendatum 20.05.2026."
+        },
+        "clauses": [],
+        "doc_ids": [
+          "D3"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_date",
+        "value": "2026-05-20",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 20.05.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "sein Tablet, das auf seinem Esstisch lag, heruntergestoßen",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.possession",
+        "value": "BORROWED_OR_RENTED_BY_INSURED",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "ich habe Herrn Leon Fischer mein Tablet am 10.05.2026 für seine Geschäftsreise ausgeliehen",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_amount",
+        "value": "349.00",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Geschätzte Schadenhöhe: 349,00 EUR (laut beigefügter Rechnung)",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_amount",
+        "value": "349.00",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Gesamtbetrag (brutto): 349,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Tablet",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Beschädigte Sache: Tablet",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Tablet",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Betreff: Schaden an meinem Tablet, Schadennummer CLM-2026-008",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Tablet",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "1. Displaytausch Tablet inkl. Material: 349,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "unusual_circumstance",
+        "value": "Laut Geschädigtem wurde das Tablet bereits am 16.05.2026 mit zersplittertem Display zurückgegeben; dies widerspricht dem gemeldeten Schadendatum 20.05.2026.",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Am 16.05.2026 hat er es mir mit zersplittertem Display zurückgegeben.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "unusual_circumstance",
+        "value": "Rechnungsdatum 19.05.2026 liegt vor dem gemeldeten Schadendatum 20.05.2026.",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Rechnungsdatum: 19.05.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "liability_result": {
+    "status": "ESTABLISHED",
+    "third_party_property": true,
+    "insured_caused": true,
+    "at_fault": true,
+    "clauses": [
+      "PHV-6.1"
+    ],
+    "reasons": [
+      {
+        "de": "Die beschädigte Sache gehört einem Dritten.",
+        "en": "The damaged item belongs to a third party."
+      },
+      {
+        "de": "Die versicherte Person hat den Schaden verursacht.",
+        "en": "The insured person caused the damage."
+      },
+      {
+        "de": "Die versicherte Person handelte mindestens fahrlässig.",
+        "en": "The insured person acted at least negligently."
+      }
+    ],
+    "evidence": [
+      {
+        "tool": "assess_claim",
+        "key": "causation",
+        "value": "INSURED_CAUSED",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Dabei habe ich versehentlich sein Tablet",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "assess_claim",
+        "key": "fault",
+        "value": "AT_FAULT",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Ich war unachtsam.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "assessment": {
+    "claim_id": "CLM-2026-008",
+    "summary": "Der Versicherungsnehmer Leon Fischer meldet, am 20.05.2026 bei einem privaten Abendessen das Tablet seines Bekannten Kai Lorenz versehentlich vom Esstisch gestoßen zu haben (Display zersplittert). Der Geschädigte schreibt dagegen, er habe das Tablet am 10.05.2026 für eine Geschäftsreise an Herrn Fischer ausgeliehen und es am 16.05.2026 beschädigt zurückerhalten. Die Rechnung (349,00 EUR, rechnerisch korrekt) ist auf den 19.05.2026 datiert, also vor dem gemeldeten Schadendatum. Widersprüche bestehen zu Besitz/Leihe, Tätigkeitskontext (privat/beruflich) und Schadendatum.",
+    "coverage_status": "UNKNOWN",
+    "liability_status": "ESTABLISHED",
+    "invoice_status": "VALID",
+    "recommendation": "MANUAL_REVIEW",
+    "amount": null,
+    "recognised_amount": "349.00",
+    "deductible": "100.00",
+    "decisive_step": 1,
+    "decisive_clauses": [
+      "PHV-7.1"
+    ],
+    "clauses": [
+      "PHV-4.1",
+      "PHV-4.2",
+      "PHV-4.3",
+      "PHV-6.1",
+      "PHV-7.1"
+    ],
+    "rationale": [
+      {
+        "de": "Menschliche Prüfung erforderlich (PHV-7.1): Widersprüchliche Angaben zu Besitz/Leihe: OWNER, BORROWED_OR_RENTED_BY_INSURED. Widersprüchliche Angaben zu Tätigkeitskontext: PRIVATE, PROFESSIONAL. Hinweis auf Leihe/Miete im Dokument (D2: ausgeliehen), gemeldet wurde aber Besitz/Leihe = OWNER. Hinweis auf berufliche Tätigkeit im Dokument (D2: Geschäftsreise), gemeldet wurde aber Tätigkeitskontext = PRIVATE. Widersprüchliche Angaben zu Besitz/Leihe: OWNER (D1), BORROWED_OR_RENTED_BY_INSURED (D2). Die Rechnung vom 19.05.2026 ist älter als das gemeldete Schadendatum 20.05.2026.",
+        "en": "Human review required (PHV-7.1): Conflicting values for possession/borrowing: OWNER, BORROWED_OR_RENTED_BY_INSURED. Conflicting values for activity context: PRIVATE, PROFESSIONAL. Document mentions borrowing/rental (D2: ausgeliehen), but possession/borrowing was reported as OWNER. Document mentions professional activity (D2: Geschäftsreise), but activity context was reported as PRIVATE. Contradicting possession/borrowing: OWNER (D1), BORROWED_OR_RENTED_BY_INSURED (D2). The invoice dated 19.05.2026 predates the reported damage date 20.05.2026."
+      }
+    ],
+    "open_items": [
+      {
+        "id": "COVERAGE_CONFLICT:possession",
+        "category": "ANOMALY",
+        "blocking": true,
+        "source": "RULE",
+        "text": {
+          "de": "Widersprüchliche Angaben zu Besitz/Leihe: OWNER, BORROWED_OR_RENTED_BY_INSURED.",
+          "en": "Conflicting values for possession/borrowing: OWNER, BORROWED_OR_RENTED_BY_INSURED."
+        },
+        "clauses": [
+          "PHV-7.1"
+        ],
+        "doc_ids": []
+      },
+      {
+        "id": "COVERAGE_CONFLICT:activity_context",
+        "category": "ANOMALY",
+        "blocking": true,
+        "source": "RULE",
+        "text": {
+          "de": "Widersprüchliche Angaben zu Tätigkeitskontext: PRIVATE, PROFESSIONAL.",
+          "en": "Conflicting values for activity context: PRIVATE, PROFESSIONAL."
+        },
+        "clauses": [
+          "PHV-7.1"
+        ],
+        "doc_ids": []
+      },
+      {
+        "id": "TRIPWIRE:BORROWED",
+        "category": "ANOMALY",
+        "blocking": true,
+        "source": "RULE",
+        "text": {
+          "de": "Hinweis auf Leihe/Miete im Dokument (D2: ausgeliehen), gemeldet wurde aber Besitz/Leihe = OWNER.",
+          "en": "Document mentions borrowing/rental (D2: ausgeliehen), but possession/borrowing was reported as OWNER."
+        },
+        "clauses": [
+          "PHV-7.1"
+        ],
+        "doc_ids": [
+          "D2"
+        ]
+      },
+      {
+        "id": "TRIPWIRE:PROFESSIONAL",
+        "category": "ANOMALY",
+        "blocking": true,
+        "source": "RULE",
+        "text": {
+          "de": "Hinweis auf berufliche Tätigkeit im Dokument (D2: Geschäftsreise), gemeldet wurde aber Tätigkeitskontext = PRIVATE.",
+          "en": "Document mentions professional activity (D2: Geschäftsreise), but activity context was reported as PRIVATE."
+        },
+        "clauses": [
+          "PHV-7.1"
+        ],
+        "doc_ids": [
+          "D2"
+        ]
+      },
+      {
+        "id": "CONTRADICTION:possession",
+        "category": "ANOMALY",
+        "blocking": true,
+        "source": "RULE",
+        "text": {
+          "de": "Widersprüchliche Angaben zu Besitz/Leihe: OWNER (D1), BORROWED_OR_RENTED_BY_INSURED (D2).",
+          "en": "Contradicting possession/borrowing: OWNER (D1), BORROWED_OR_RENTED_BY_INSURED (D2)."
+        },
+        "clauses": [
+          "PHV-7.1"
+        ],
+        "doc_ids": [
+          "D1",
+          "D2"
+        ]
+      },
+      {
+        "id": "UNUSUAL:1",
+        "category": "ANOMALY",
+        "blocking": false,
+        "source": "AGENT_OBSERVATION",
+        "text": {
+          "de": "Laut Geschädigtem wurde das Tablet bereits am 16.05.2026 mit zersplittertem Display zurückgegeben; dies widerspricht dem gemeldeten Schadendatum 20.05.2026.",
+          "en": "Laut Geschädigtem wurde das Tablet bereits am 16.05.2026 mit zersplittertem Display zurückgegeben; dies widerspricht dem gemeldeten Schadendatum 20.05.2026."
+        },
+        "clauses": [],
+        "doc_ids": [
+          "D2"
+        ]
+      },
+      {
+        "id": "UNUSUAL:2",
+        "category": "ANOMALY",
+        "blocking": false,
+        "source": "AGENT_OBSERVATION",
+        "text": {
+          "de": "Rechnungsdatum 19.05.2026 liegt vor dem gemeldeten Schadendatum 20.05.2026.",
+          "en": "Rechnungsdatum 19.05.2026 liegt vor dem gemeldeten Schadendatum 20.05.2026."
+        },
+        "clauses": [],
+        "doc_ids": [
+          "D3"
+        ]
+      },
+      {
+        "id": "INVOICE_BEFORE_DAMAGE",
+        "category": "ANOMALY",
+        "blocking": true,
+        "source": "RULE",
+        "text": {
+          "de": "Die Rechnung vom 19.05.2026 ist älter als das gemeldete Schadendatum 20.05.2026.",
+          "en": "The invoice dated 19.05.2026 predates the reported damage date 20.05.2026."
+        },
+        "clauses": [
+          "PHV-7.1"
+        ],
+        "doc_ids": [
+          "D3"
+        ]
+      }
+    ],
+    "missing_documents": [],
+    "evidence": [
+      {
+        "tool": "check_coverage",
+        "key": "policy_number",
+        "value": "PHV-DEMO-0008",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsnummer: PHV-DEMO-0008",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_holder",
+        "value": "Leon Fischer",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsnehmer/in: Leon Fischer",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_start",
+        "value": "2026-01-01",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsbeginn: 01.01.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_end",
+        "value": "2026-12-31",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsende: 31.12.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "damage_date",
+        "value": "2026-05-20",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 20.05.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "causing_person",
+        "value": "Leon Fischer",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadenverursacher/in: Leon Fischer (Versicherungsnehmer/in)",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "property_owner_relation",
+        "value": "THIRD_PARTY",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Das Tablet gehört Kai Lorenz.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "sein Tablet, das auf seinem Esstisch lag, heruntergestoßen",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "possession",
+        "value": "BORROWED_OR_RENTED_BY_INSURED",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "ich habe Herrn Leon Fischer mein Tablet am 10.05.2026 für seine Geschäftsreise ausgeliehen",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "activity_context",
+        "value": "PRIVATE",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Am 20.05.2026 war ich privat bei meinem Bekannten Kai Lorenz zum Abendessen.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "activity_context",
+        "value": "PROFESSIONAL",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "ich habe Herrn Leon Fischer mein Tablet am 10.05.2026 für seine Geschäftsreise ausgeliehen",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "intent",
+        "value": "ACCIDENTAL",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Dabei habe ich versehentlich sein Tablet",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "invoice_date",
+        "value": "2026-05-19",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Rechnungsdatum: 19.05.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "line_item",
+        "value": "349.00",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "1. Displaytausch Tablet inkl. Material: 349,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "stated_total",
+        "value": "349.00",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Gesamtbetrag (brutto): 349,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_date",
+        "value": "2026-05-20",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 20.05.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "sein Tablet, das auf seinem Esstisch lag, heruntergestoßen",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.possession",
+        "value": "BORROWED_OR_RENTED_BY_INSURED",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "ich habe Herrn Leon Fischer mein Tablet am 10.05.2026 für seine Geschäftsreise ausgeliehen",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_amount",
+        "value": "349.00",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Geschätzte Schadenhöhe: 349,00 EUR (laut beigefügter Rechnung)",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_amount",
+        "value": "349.00",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Gesamtbetrag (brutto): 349,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Tablet",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Beschädigte Sache: Tablet",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Tablet",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Betreff: Schaden an meinem Tablet, Schadennummer CLM-2026-008",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Tablet",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "1. Displaytausch Tablet inkl. Material: 349,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "unusual_circumstance",
+        "value": "Laut Geschädigtem wurde das Tablet bereits am 16.05.2026 mit zersplittertem Display zurückgegeben; dies widerspricht dem gemeldeten Schadendatum 20.05.2026.",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Am 16.05.2026 hat er es mir mit zersplittertem Display zurückgegeben.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "unusual_circumstance",
+        "value": "Rechnungsdatum 19.05.2026 liegt vor dem gemeldeten Schadendatum 20.05.2026.",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Rechnungsdatum: 19.05.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "assess_claim",
+        "key": "causation",
+        "value": "INSURED_CAUSED",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Dabei habe ich versehentlich sein Tablet",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "assess_claim",
+        "key": "fault",
+        "value": "AT_FAULT",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Ich war unachtsam.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "next_action": {
+      "de": "Fall zur manuellen Prüfung an die Sachbearbeitung geben: COVERAGE_CONFLICT:possession, COVERAGE_CONFLICT:activity_context, TRIPWIRE:BORROWED, TRIPWIRE:PROFESSIONAL, CONTRADICTION:possession, INVOICE_BEFORE_DAMAGE.",
+      "en": "Hand the case to a claims handler for manual review: COVERAGE_CONFLICT:possession, COVERAGE_CONFLICT:activity_context, TRIPWIRE:BORROWED, TRIPWIRE:PROFESSIONAL, CONTRADICTION:possession, INVOICE_BEFORE_DAMAGE."
+    },
+    "human_review_required": true,
+    "review_reason": {
+      "de": "Blockierende Auffälligkeit oder unklare Auslegung (PHV-7.1).",
+      "en": "Blocking finding or unclear interpretation (PHV-7.1)."
+    },
+    "invariant_blocked": false,
+    "invariant_violations": [],
+    "stale": false
+  },
+  "communication_draft": {
+    "message_type": "CLARIFY_CONTRADICTIONS",
+    "recipient": "POLICYHOLDER",
+    "open_item_ids": [
+      "CONTRADICTION:possession",
+      "COVERAGE_CONFLICT:activity_context",
+      "INVOICE_BEFORE_DAMAGE",
+      "UNUSUAL:1"
+    ],
+    "subject": "Rückfragen zum Schadenfall CLM-2026-008",
+    "body": "ENTWURF – NICHT VERSENDET\n\nGuten Tag Leon Fischer,\n\nvielen Dank für Ihre Unterlagen zum Schaden vom 20.05.2026 (Schadenfall CLM-2026-008). Bei der Prüfung sind uns Angaben aufgefallen, die wir mit Ihnen klären möchten. Dies ist eine Rückfrage und kein Vorwurf.\n\n- Die Unterlagen enthalten unterschiedliche Angaben dazu, ob die Sache ausgeliehen war. Hatten Sie die Sache zum Schadenzeitpunkt geliehen oder gemietet?\n- Zu „Tätigkeitskontext“ liegen unterschiedliche Angaben vor. Was trifft zu?\n- Die Rechnung ist auf den 19.05.2026 datiert und liegt damit vor dem gemeldeten Schadendatum. Bitte erläutern Sie den zeitlichen Ablauf.\n- Zu einem Punkt in Ihren Unterlagen haben wir eine Rückfrage, die Ihnen unsere Sachbearbeitung erläutert.\n\nBitte teilen Sie uns die zutreffenden Angaben mit und senden Sie uns, falls vorhanden, Nachweise.\n\nFreundliche Grüße\nIhr Schadenservice (Demo)",
+    "status": "DRAFT_NOT_SENT",
+    "stale": false
+  },
+  "tool_history": [
+    {
+      "number": 1,
+      "tool_use_id": "toolu_01HegvT8TeencQuNUvQjprQT",
+      "tool": "read_documents",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 16
+    },
+    {
+      "number": 2,
+      "tool_use_id": "toolu_01KJHPBbdsXAWygf8MVbTToL",
+      "tool": "check_coverage",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 3,
+      "tool_use_id": "toolu_01WnURB9sYm3nXpsL9dJkQ7V",
+      "tool": "validate_invoice",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 4,
+      "tool_use_id": "toolu_0198aLLCwdjZaBNjhiaQ9AFA",
+      "tool": "check_inconsistencies",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 5,
+      "tool_use_id": "toolu_01KaC797zFu7H3KjwF9w2zQW",
+      "tool": "assess_claim",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 6,
+      "tool_use_id": "toolu_016DBkVYt6q434xK2SuH9u8F",
+      "tool": "draft_communication",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    }
+  ],
+  "tool_calls_attempted": 6,
+  "model_calls": 7,
+  "input_tokens": 16,
+  "output_tokens": 3231,
+  "cache_read_tokens": 69742,
+  "cache_write_tokens": 9377,
+  "api_cost_usd": "0.1255174",
+  "duration_seconds": 27.66,
+  "missing_documents": [],
+  "completed_checks": [
+    "DOCUMENTS",
+    "COVERAGE",
+    "INVOICE",
+    "PLAUSIBILITY",
+    "ASSESSMENT",
+    "COMMUNICATION"
+  ],
+  "evidence_references": [
+    {
+      "tool": "check_coverage",
+      "key": "policy_number",
+      "value": "PHV-DEMO-0008",
+      "doc_id": "D4",
+      "page": 1,
+      "quote": "Versicherungsnummer: PHV-DEMO-0008",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "policy_holder",
+      "value": "Leon Fischer",
+      "doc_id": "D4",
+      "page": 1,
+      "quote": "Versicherungsnehmer/in: Leon Fischer",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "policy_start",
+      "value": "2026-01-01",
+      "doc_id": "D4",
+      "page": 1,
+      "quote": "Versicherungsbeginn: 01.01.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "policy_end",
+      "value": "2026-12-31",
+      "doc_id": "D4",
+      "page": 1,
+      "quote": "Versicherungsende: 31.12.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "damage_date",
+      "value": "2026-05-20",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Schadendatum: 20.05.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "causing_person",
+      "value": "Leon Fischer",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Schadenverursacher/in: Leon Fischer (Versicherungsnehmer/in)",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "property_owner_relation",
+      "value": "THIRD_PARTY",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Das Tablet gehört Kai Lorenz.",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "possession",
+      "value": "OWNER",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "sein Tablet, das auf seinem Esstisch lag, heruntergestoßen",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "possession",
+      "value": "BORROWED_OR_RENTED_BY_INSURED",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "ich habe Herrn Leon Fischer mein Tablet am 10.05.2026 für seine Geschäftsreise ausgeliehen",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "activity_context",
+      "value": "PRIVATE",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Am 20.05.2026 war ich privat bei meinem Bekannten Kai Lorenz zum Abendessen.",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "activity_context",
+      "value": "PROFESSIONAL",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "ich habe Herrn Leon Fischer mein Tablet am 10.05.2026 für seine Geschäftsreise ausgeliehen",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "intent",
+      "value": "ACCIDENTAL",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Dabei habe ich versehentlich sein Tablet",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "validate_invoice",
+      "key": "invoice_date",
+      "value": "2026-05-19",
+      "doc_id": "D3",
+      "page": 1,
+      "quote": "Rechnungsdatum: 19.05.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "validate_invoice",
+      "key": "line_item",
+      "value": "349.00",
+      "doc_id": "D3",
+      "page": 1,
+      "quote": "1. Displaytausch Tablet inkl. Material: 349,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "validate_invoice",
+      "key": "stated_total",
+      "value": "349.00",
+      "doc_id": "D3",
+      "page": 1,
+      "quote": "Gesamtbetrag (brutto): 349,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damage_date",
+      "value": "2026-05-20",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Schadendatum: 20.05.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.possession",
+      "value": "OWNER",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "sein Tablet, das auf seinem Esstisch lag, heruntergestoßen",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.possession",
+      "value": "BORROWED_OR_RENTED_BY_INSURED",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "ich habe Herrn Leon Fischer mein Tablet am 10.05.2026 für seine Geschäftsreise ausgeliehen",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damage_amount",
+      "value": "349.00",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Geschätzte Schadenhöhe: 349,00 EUR (laut beigefügter Rechnung)",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damage_amount",
+      "value": "349.00",
+      "doc_id": "D3",
+      "page": 1,
+      "quote": "Gesamtbetrag (brutto): 349,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damaged_item",
+      "value": "Tablet",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Beschädigte Sache: Tablet",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damaged_item",
+      "value": "Tablet",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "Betreff: Schaden an meinem Tablet, Schadennummer CLM-2026-008",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damaged_item",
+      "value": "Tablet",
+      "doc_id": "D3",
+      "page": 1,
+      "quote": "1. Displaytausch Tablet inkl. Material: 349,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "unusual_circumstance",
+      "value": "Laut Geschädigtem wurde das Tablet bereits am 16.05.2026 mit zersplittertem Display zurückgegeben; dies widerspricht dem gemeldeten Schadendatum 20.05.2026.",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "Am 16.05.2026 hat er es mir mit zersplittertem Display zurückgegeben.",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "unusual_circumstance",
+      "value": "Rechnungsdatum 19.05.2026 liegt vor dem gemeldeten Schadendatum 20.05.2026.",
+      "doc_id": "D3",
+      "page": 1,
+      "quote": "Rechnungsdatum: 19.05.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "assess_claim",
+      "key": "causation",
+      "value": "INSURED_CAUSED",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Dabei habe ich versehentlich sein Tablet",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "assess_claim",
+      "key": "fault",
+      "value": "AT_FAULT",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Ich war unachtsam.",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    }
+  ],
+  "extracted_facts": {
+    "policy_number": [
+      "PHV-DEMO-0008"
+    ],
+    "policy_holder": [
+      "Leon Fischer"
+    ],
+    "policy_start": [
+      "2026-01-01"
+    ],
+    "policy_end": [
+      "2026-12-31"
+    ],
+    "damage_date": [
+      "2026-05-20"
+    ],
+    "causing_person": [
+      "Leon Fischer"
+    ],
+    "property_owner_relation": [
+      "THIRD_PARTY"
+    ],
+    "possession": [
+      "OWNER",
+      "BORROWED_OR_RENTED_BY_INSURED"
+    ],
+    "activity_context": [
+      "PRIVATE",
+      "PROFESSIONAL"
+    ],
+    "intent": [
+      "ACCIDENTAL"
+    ],
+    "invoice_date": [
+      "2026-05-19"
+    ],
+    "line_item": [
+      "349.00"
+    ],
+    "stated_total": [
+      "349.00"
+    ],
+    "observation.damage_date": [
+      "2026-05-20"
+    ],
+    "observation.possession": [
+      "OWNER",
+      "BORROWED_OR_RENTED_BY_INSURED"
+    ],
+    "observation.damage_amount": [
+      "349.00"
+    ],
+    "observation.damaged_item": [
+      "Tablet"
+    ],
+    "unusual_circumstance": [
+      "Laut Geschädigtem wurde das Tablet bereits am 16.05.2026 mit zersplittertem Display zurückgegeben; dies widerspricht dem gemeldeten Schadendatum 20.05.2026.",
+      "Rechnungsdatum 19.05.2026 liegt vor dem gemeldeten Schadendatum 20.05.2026."
+    ],
+    "causation": [
+      "INSURED_CAUSED"
+    ],
+    "fault": [
+      "AT_FAULT"
+    ]
+  },
+  "proposed_decision": "MANUAL_REVIEW",
+  "proposed_amount": null
+}

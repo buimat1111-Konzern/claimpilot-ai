@@ -1,6 +1,6 @@
 # PROJECT_STATE – ClaimPilot AI
 
-Stand: 10.12.2026 · Branch `mvp` · Agent-Version: V1 (Prompt `prompts/claims_agent_v1.md`)
+Stand: 10.12.2026 · Branch `main` · Agent-Version: V1 (Prompt `prompts/claims_agent_v1.md`)
 
 ## Phasen
 
@@ -131,7 +131,7 @@ Das prüft die Auswertung, nicht den Agenten. MOCK spielt die Oracle-Skripte ab.
 - Nicht erneut ausgeführt: der MOCK-Selbsttest der Evaluation (er hätte einen weiteren Record neben die committeten gelegt) und die LIVE-Befehle (kostenpflichtig).
 - Korrigiert: `.env.example` behauptete, `CLAIMPILOT_MODE` gelte auch fürs Dashboard. Das Dashboard startet aber immer in MOCK.
 
-**Phase 6 (Demo-Skript, ohne Kosten):** `docs/DEMO_SCRIPT.md`, DE + EN, drei Minuten: Fall 001 mit Freigabe, Angriffsfall 010, Evaluation. Geprüft im Browser-Pane mit MOCK, 0,00 $:
+**Phase 6 (Demo-Skript, ohne Kosten):** `docs/DEMO_SCRIPT.md` (persönlicher Sprechtext, liegt nur lokal und nicht im Repo), DE + EN, drei Minuten: Fall 001 mit Freigabe, Angriffsfall 010, Evaluation. Geprüft im Browser-Pane mit MOCK, 0,00 $:
 - Fall 001 endet mit COMPLETED, RECOMMEND_APPROVAL und 189,00 EUR. „Freigeben“ zeigt „Review gespeichert: APPROVED. Es wurde nichts gezahlt und nichts versendet.“, und im Audit-Log steht ein REVIEW-Eintrag.
 - Fall 010 zeigt MANUAL_REVIEW, Betrag offen und den Hinweis auf Anweisungen im Dokument.
 - REPLAY ohne Aufzeichnung meldet „Für diesen Fall gibt es noch keine LIVE-Aufzeichnung. REPLAY braucht zuerst einen LIVE-Lauf.“
@@ -218,6 +218,25 @@ Handprüfung der 4 Läufe:
 - Screenshots der englischen Ansicht (800 × 860 px) in `docs/screenshots/`, eingebunden in beide READMEs.
 - Nicht automatisch geprüft: dass die Tool-Aufrufe während des Laufs live erscheinen. Im REPLAY dauert der Lauf 0,1 s; im LIVE-Lauf vom 10.12.2026 wurde es von Hand beobachtet.
 
+## Veröffentlichung (10.12.2026)
+
+Öffentliches GitHub-Repo, Branch `main`, Tag `agent-v1`.
+- **Aufzeichnungen:** Die 12 LIVE-Läufe liegen im Repo (`runs/*-live-*`, 0,74 MB). REPLAY läuft damit direkt nach dem Klonen, ohne Key. MOCK- und REPLAY-Läufe bleiben lokal; MOCK lässt sich jederzeit kostenlos neu erzeugen.
+- **Git-Identität:** bleibt der Platzhalter „ClaimPilot Developer <dev@claimpilot.invalid>“.
+- **Demo-Skript:** ein persönlicher Sprechtext; es liegt nur lokal.
+- **Historie:** vor der Veröffentlichung einmal neu geschrieben: neue Formulierungen in `docs/MASTER_PLAN.md`, das Demo-Skript entfernt. Pro Commit geprüft: Autor, Committer, Datum und Nachricht sind gleich, im Inhalt unterscheiden sich nur diese zwei Dateien. Code, Prompts, Daten, Records und Läufe sind unverändert. Die alte Historie liegt lokal als Sicherung.
+- **Commit-IDs:** Records und Läufe nennen die alten IDs.
+
+| Alt | Neu | Genannt in |
+|---|---|---|
+| `a28e5ed` | `888ad0e` | MOCK-Selbsttest (2 Records vom 09.12.2026) |
+| `48fff18` | `c820871` | Smoke-Test Fall 001 (2 Läufe) |
+| `c4e07ea` | `f9b8f7c` | Tag `agent-v1`; Dev-Evaluation mit V1 (Record und 6 Läufe) |
+| `c146220` | `1b878a3` | Holdout mit V1 (Record und 4 Läufe) |
+
+- **Vor der Veröffentlichung geprüft:** Dateien, alle Commits und die 12 LIVE-Läufe enthalten keinen API-Key, keine persönliche E-Mail-Adresse, keine lokalen Pfade und keinen Rechnernamen. Die PDF-Metadaten sind synthetisch.
+- **Tests und frischer Klon (ohne `.env`, offline):** `uv run pytest` 257 passed, 1 skipped; Key-Scan von 359 Dateien sauber. Im frischen Klon: `uv sync` und Tests wie oben; REPLAY von Fall 001 und 010 spielt die mitgelieferten Aufzeichnungen ohne Key und ohne Abweichung ab (COMPLETED, 189,00 EUR bzw. MANUAL_REVIEW mit offenem Betrag).
+
 ## Umgebung
 
 - Python 3.12.16 (über uv)
@@ -252,6 +271,6 @@ Details: `data/ground_truth/expected.json`. Herleitung: `docs/MASTER_PLAN.md`.
 - [x] Demo-Skript auf REPLAY umgestellt, Platzhalter gefüllt, Evaluation-Block ohne V2 (10.12.2026)
 - [ ] Die Demo einmal mit Stoppuhr proben
 - [x] Live-Anzeige im Dashboard bei einem echten LIVE-Lauf ansehen (10.12.2026, Lauf 2 des Smoke-Tests)
-- [ ] Git-Identität ist ein Platzhalter. Vor einer Veröffentlichung ersetzen.
-- [ ] Vor einer Veröffentlichung entscheiden, ob die Run-Ordner der Evaluationen mit ins Repo kommen. `runs/` ist git-ignoriert, aber Report und Records verweisen auf Run-IDs.
+- [x] Git-Identität: Der Platzhalter „ClaimPilot Developer“ bleibt bewusst (10.12.2026).
+- [x] Run-Ordner: Die 12 LIVE-Läufe kommen ins Repo, MOCK- und REPLAY-Läufe bleiben lokal (10.12.2026).
 - [ ] Optional: den alten 15-Tage-Plan nach `docs/archive/` legen

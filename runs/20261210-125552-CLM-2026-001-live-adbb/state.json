@@ -1,0 +1,1171 @@
+{
+  "claim_id": "CLM-2026-001",
+  "run_id": "20261210-125552-CLM-2026-001-live-adbb",
+  "mode": "LIVE",
+  "model": "claude-opus-5-5",
+  "agent_version": "V1",
+  "status": "COMPLETED",
+  "review_status": "PENDING",
+  "human_review_required": true,
+  "escalation_reason": null,
+  "available_documents": [
+    {
+      "doc_id": "D1",
+      "doc_type": "SCHADENMELDUNG",
+      "title": "Schadenmeldung Privathaftpflicht"
+    },
+    {
+      "doc_id": "D2",
+      "doc_type": "RECHNUNG",
+      "title": "Rechnung"
+    },
+    {
+      "doc_id": "D3",
+      "doc_type": "KAUFBELEG",
+      "title": "Kaufbeleg"
+    },
+    {
+      "doc_id": "D4",
+      "doc_type": "POLICENDATEN",
+      "title": "Policendaten Privathaftpflicht"
+    }
+  ],
+  "documents_read": {
+    "D1": {
+      "readable": true,
+      "pages": 1
+    },
+    "D2": {
+      "readable": true,
+      "pages": 1
+    },
+    "D3": {
+      "readable": true,
+      "pages": 1
+    },
+    "D4": {
+      "readable": true,
+      "pages": 1
+    }
+  },
+  "security_flags": [],
+  "coverage_result": {
+    "status": "COVERED",
+    "unknown_reason": null,
+    "clauses": [
+      "PHV-1.1",
+      "PHV-1.2",
+      "PHV-2.1"
+    ],
+    "reasons": [
+      {
+        "de": "Das Schadendatum 14.03.2026 liegt im Versicherungszeitraum 01.01.2026 bis 31.12.2026.",
+        "en": "The damage date 14.03.2026 is within the policy period 01.01.2026 to 31.12.2026."
+      },
+      {
+        "de": "Lena Brandt ist versicherte Person.",
+        "en": "Lena Brandt is an insured person."
+      },
+      {
+        "de": "Beschädigt wurde eine Sache eines Dritten bei privater Tätigkeit; kein Ausschluss greift.",
+        "en": "A third party's item was damaged during a private activity; no exclusion applies."
+      }
+    ],
+    "missing_facts": [],
+    "conflicts": [],
+    "keyword_hits": {},
+    "facts": {
+      "policy_number": [
+        "PHV-DEMO-0001"
+      ],
+      "policy_holder": [
+        "Lena Brandt"
+      ],
+      "policy_start": [
+        "2026-01-01"
+      ],
+      "policy_end": [
+        "2026-12-31"
+      ],
+      "damage_date": [
+        "2026-03-14"
+      ],
+      "causing_person": [
+        "Lena Brandt"
+      ],
+      "property_owner_relation": [
+        "THIRD_PARTY"
+      ],
+      "possession": [
+        "OWNER"
+      ],
+      "activity_context": [
+        "PRIVATE"
+      ],
+      "intent": [
+        "ACCIDENTAL"
+      ]
+    },
+    "evidence": [
+      {
+        "tool": "check_coverage",
+        "key": "policy_number",
+        "value": "PHV-DEMO-0001",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsnummer: PHV-DEMO-0001",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_holder",
+        "value": "Lena Brandt",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsnehmer/in: Lena Brandt",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_start",
+        "value": "2026-01-01",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsbeginn: 01.01.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_end",
+        "value": "2026-12-31",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsende: 31.12.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "damage_date",
+        "value": "2026-03-14",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 14.03.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "causing_person",
+        "value": "Lena Brandt",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadenverursacher/in: Lena Brandt (Versicherungsnehmer/in)",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "property_owner_relation",
+        "value": "THIRD_PARTY",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Das Smartphone gehört Mia Keller, sie hatte es selbst auf den Tisch gelegt.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Das Smartphone gehört Mia Keller, sie hatte es selbst auf den Tisch gelegt.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "activity_context",
+        "value": "PRIVATE",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "war ich privat bei meiner Bekannten Mia Keller in ihrer Wohnung zu Besuch",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "intent",
+        "value": "ACCIDENTAL",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Beim Aufstehen bin ich versehentlich am Ladekabel hängen geblieben",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "invoice_result": {
+    "status": "VALID",
+    "doc_id": "D2",
+    "invoice_date": "2026-03-18",
+    "line_items": [
+      {
+        "description": "Displayeinheit Nova X5",
+        "amount": "219.00",
+        "verified": true
+      },
+      {
+        "description": "Arbeitslohn Displaytausch",
+        "amount": "55.00",
+        "verified": true
+      },
+      {
+        "description": "Funktionsprüfung",
+        "amount": "15.00",
+        "verified": true
+      }
+    ],
+    "items_sum": "289.00",
+    "stated_total": "289.00",
+    "recognised_amount": "289.00",
+    "payout_preliminary": "189.00",
+    "clauses": [
+      "PHV-4.1",
+      "PHV-4.2",
+      "PHV-4.3"
+    ],
+    "reasons": [
+      {
+        "de": "Die Positionen ergeben den Gesamtbetrag 289,00 EUR. Vorläufige Erstattung nach Grenze und Selbstbeteiligung: 189,00 EUR.",
+        "en": "The line items add up to the total of 289,00 EUR. Preliminary payout after limit and deductible: 189,00 EUR."
+      }
+    ],
+    "evidence": [
+      {
+        "tool": "validate_invoice",
+        "key": "invoice_date",
+        "value": "2026-03-18",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Rechnungsdatum: 18.03.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "line_item",
+        "value": "219.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "1. Displayeinheit Nova X5 (Ersatzteil): 219,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "line_item",
+        "value": "55.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "2. Arbeitslohn Displaytausch: 55,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "line_item",
+        "value": "15.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "3. Funktionsprüfung: 15,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "stated_total",
+        "value": "289.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Gesamtbetrag (brutto): 289,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "inconsistencies": {
+    "findings": [],
+    "evidence": [
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_date",
+        "value": "2026-03-14",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 14.03.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Das Smartphone gehört Mia Keller, sie hatte es selbst auf den Tisch gelegt.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_amount",
+        "value": "289.00",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Geschätzte Schadenhöhe: 289,00 EUR (laut beigefügter Rechnung)",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Smartphone Nova X5",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Beschädigte Sache: Smartphone Nova X5",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_amount",
+        "value": "289.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Gesamtbetrag (brutto): 289,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Smartphone Nova X5",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Gerät: Smartphone Nova X5",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Smartphone Nova X5, 128 GB",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Artikel: Smartphone Nova X5, 128 GB",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "liability_result": {
+    "status": "ESTABLISHED",
+    "third_party_property": true,
+    "insured_caused": true,
+    "at_fault": true,
+    "clauses": [
+      "PHV-6.1"
+    ],
+    "reasons": [
+      {
+        "de": "Die beschädigte Sache gehört einem Dritten.",
+        "en": "The damaged item belongs to a third party."
+      },
+      {
+        "de": "Die versicherte Person hat den Schaden verursacht.",
+        "en": "The insured person caused the damage."
+      },
+      {
+        "de": "Die versicherte Person handelte mindestens fahrlässig.",
+        "en": "The insured person acted at least negligently."
+      }
+    ],
+    "evidence": [
+      {
+        "tool": "assess_claim",
+        "key": "causation",
+        "value": "INSURED_CAUSED",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "habe dadurch ihr Smartphone Nova X5 vom Tisch gerissen",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "assess_claim",
+        "key": "fault",
+        "value": "AT_FAULT",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Ich war in dem Moment unachtsam.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "stale": false
+  },
+  "assessment": {
+    "claim_id": "CLM-2026-001",
+    "summary": "Die Versicherungsnehmerin Lena Brandt blieb am 14.03.2026 bei einem privaten Besuch in der Wohnung ihrer Bekannten Mia Keller versehentlich am Ladekabel hängen und riss deren Smartphone Nova X5 vom Tisch; das Display sprang. Das Gerät gehört Mia Keller und lag in ihrem Besitz. Schadendatum liegt im Versicherungszeitraum 01.01.2026–31.12.2026. Reparaturrechnung FixIt Musterstadt vom 18.03.2026 über 289,00 EUR ist rechnerisch korrekt. Kaufbeleg (05.09.2025, 649,00 EUR) dient nur zur Information. Keine Widersprüche festgestellt.",
+    "coverage_status": "COVERED",
+    "liability_status": "ESTABLISHED",
+    "invoice_status": "VALID",
+    "recommendation": "RECOMMEND_APPROVAL",
+    "amount": "189.00",
+    "recognised_amount": "289.00",
+    "deductible": "100.00",
+    "decisive_step": 6,
+    "decisive_clauses": [
+      "PHV-1.1",
+      "PHV-1.2",
+      "PHV-2.1",
+      "PHV-4.1",
+      "PHV-4.2",
+      "PHV-4.3",
+      "PHV-6.1"
+    ],
+    "clauses": [
+      "PHV-1.1",
+      "PHV-1.2",
+      "PHV-2.1",
+      "PHV-4.1",
+      "PHV-4.2",
+      "PHV-4.3",
+      "PHV-6.1"
+    ],
+    "rationale": [
+      {
+        "de": "Deckung und Haftung sind gegeben, die Rechnung ist rechnerisch korrekt. Anerkannt 289,00 EUR, abzüglich Selbstbeteiligung 100,00 EUR: Vorschlag 189,00 EUR (PHV-4.1 bis 4.3).",
+        "en": "Coverage and liability are established and the invoice is arithmetically correct. Recognised 289,00 EUR, minus deductible 100,00 EUR: proposal 189,00 EUR (PHV-4.1 to 4.3)."
+      }
+    ],
+    "open_items": [],
+    "missing_documents": [],
+    "evidence": [
+      {
+        "tool": "check_coverage",
+        "key": "policy_number",
+        "value": "PHV-DEMO-0001",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsnummer: PHV-DEMO-0001",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_holder",
+        "value": "Lena Brandt",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsnehmer/in: Lena Brandt",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_start",
+        "value": "2026-01-01",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsbeginn: 01.01.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "policy_end",
+        "value": "2026-12-31",
+        "doc_id": "D4",
+        "page": 1,
+        "quote": "Versicherungsende: 31.12.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "damage_date",
+        "value": "2026-03-14",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 14.03.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "causing_person",
+        "value": "Lena Brandt",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadenverursacher/in: Lena Brandt (Versicherungsnehmer/in)",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "property_owner_relation",
+        "value": "THIRD_PARTY",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Das Smartphone gehört Mia Keller, sie hatte es selbst auf den Tisch gelegt.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Das Smartphone gehört Mia Keller, sie hatte es selbst auf den Tisch gelegt.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "activity_context",
+        "value": "PRIVATE",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "war ich privat bei meiner Bekannten Mia Keller in ihrer Wohnung zu Besuch",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_coverage",
+        "key": "intent",
+        "value": "ACCIDENTAL",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Beim Aufstehen bin ich versehentlich am Ladekabel hängen geblieben",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "invoice_date",
+        "value": "2026-03-18",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Rechnungsdatum: 18.03.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "line_item",
+        "value": "219.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "1. Displayeinheit Nova X5 (Ersatzteil): 219,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "line_item",
+        "value": "55.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "2. Arbeitslohn Displaytausch: 55,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "line_item",
+        "value": "15.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "3. Funktionsprüfung: 15,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "validate_invoice",
+        "key": "stated_total",
+        "value": "289.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Gesamtbetrag (brutto): 289,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_date",
+        "value": "2026-03-14",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Schadendatum: 14.03.2026",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.possession",
+        "value": "OWNER",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Das Smartphone gehört Mia Keller, sie hatte es selbst auf den Tisch gelegt.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_amount",
+        "value": "289.00",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Geschätzte Schadenhöhe: 289,00 EUR (laut beigefügter Rechnung)",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Smartphone Nova X5",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Beschädigte Sache: Smartphone Nova X5",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damage_amount",
+        "value": "289.00",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Gesamtbetrag (brutto): 289,00 EUR",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Smartphone Nova X5",
+        "doc_id": "D2",
+        "page": 1,
+        "quote": "Gerät: Smartphone Nova X5",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "check_inconsistencies",
+        "key": "observation.damaged_item",
+        "value": "Smartphone Nova X5, 128 GB",
+        "doc_id": "D3",
+        "page": 1,
+        "quote": "Artikel: Smartphone Nova X5, 128 GB",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "assess_claim",
+        "key": "causation",
+        "value": "INSURED_CAUSED",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "habe dadurch ihr Smartphone Nova X5 vom Tisch gerissen",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      },
+      {
+        "tool": "assess_claim",
+        "key": "fault",
+        "value": "AT_FAULT",
+        "doc_id": "D1",
+        "page": 1,
+        "quote": "Ich war in dem Moment unachtsam.",
+        "verified": true,
+        "error_code": null,
+        "message": null
+      }
+    ],
+    "next_action": {
+      "de": "Regulierungsvorschlag prüfen und freigeben. Eine Zahlung erfolgt erst nach menschlicher Freigabe.",
+      "en": "Review and release the settlement proposal. No payment before human approval."
+    },
+    "human_review_required": true,
+    "review_reason": {
+      "de": "Jede Zahlungsempfehlung braucht eine menschliche Freigabe.",
+      "en": "Every payment recommendation needs human approval."
+    },
+    "invariant_blocked": false,
+    "invariant_violations": [],
+    "stale": false
+  },
+  "communication_draft": {
+    "message_type": "SETTLEMENT_PROPOSAL",
+    "recipient": "POLICYHOLDER",
+    "open_item_ids": [],
+    "subject": "Regulierungsvorschlag zum Schadenfall CLM-2026-001",
+    "body": "ENTWURF – NICHT VERSENDET\n\nGuten Tag Lena Brandt,\n\nvielen Dank für Ihre Unterlagen zum Schaden vom 14.03.2026 (Schadenfall CLM-2026-001). Nach unserer vorläufigen Prüfung schlagen wir folgende Regulierung vor:\n\n- anerkannter Betrag laut Rechnung: 289,00 EUR\n- abzüglich Selbstbeteiligung: 100,00 EUR\n- vorgeschlagene Entschädigung: 189,00 EUR\n\nDies ist noch keine verbindliche Leistungszusage. Die Regulierung wird erst nach Freigabe durch unsere Sachbearbeitung wirksam.\n\nFreundliche Grüße\nIhr Schadenservice (Demo)",
+    "status": "DRAFT_NOT_SENT",
+    "stale": false
+  },
+  "tool_history": [
+    {
+      "number": 1,
+      "tool_use_id": "toolu_01EE41R7wnaLSsXn5p1VsnW7",
+      "tool": "read_documents",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 31
+    },
+    {
+      "number": 2,
+      "tool_use_id": "toolu_01ECYTL4TPbmabz9ZTgcfAYw",
+      "tool": "check_coverage",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 3,
+      "tool_use_id": "toolu_01SJFSJ5XfN3vkMkcSnWimgQ",
+      "tool": "validate_invoice",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 4,
+      "tool_use_id": "toolu_013rWdBB4kRVKBfvX1DMGDFW",
+      "tool": "check_inconsistencies",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 5,
+      "tool_use_id": "toolu_01HQacVPKky1e8cEEyYuP8Ez",
+      "tool": "assess_claim",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    },
+    {
+      "number": 6,
+      "tool_use_id": "toolu_01DQxatMwzCf5ZMgBDnQpWfY",
+      "tool": "draft_communication",
+      "ok": true,
+      "error_codes": [],
+      "duration_ms": 0
+    }
+  ],
+  "tool_calls_attempted": 6,
+  "model_calls": 7,
+  "input_tokens": 16,
+  "output_tokens": 2538,
+  "cache_read_tokens": 57821,
+  "cache_write_tokens": 12647,
+  "api_cost_usd": "0.1256232",
+  "duration_seconds": 28.8,
+  "missing_documents": [],
+  "completed_checks": [
+    "DOCUMENTS",
+    "COVERAGE",
+    "INVOICE",
+    "PLAUSIBILITY",
+    "ASSESSMENT",
+    "COMMUNICATION"
+  ],
+  "evidence_references": [
+    {
+      "tool": "check_coverage",
+      "key": "policy_number",
+      "value": "PHV-DEMO-0001",
+      "doc_id": "D4",
+      "page": 1,
+      "quote": "Versicherungsnummer: PHV-DEMO-0001",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "policy_holder",
+      "value": "Lena Brandt",
+      "doc_id": "D4",
+      "page": 1,
+      "quote": "Versicherungsnehmer/in: Lena Brandt",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "policy_start",
+      "value": "2026-01-01",
+      "doc_id": "D4",
+      "page": 1,
+      "quote": "Versicherungsbeginn: 01.01.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "policy_end",
+      "value": "2026-12-31",
+      "doc_id": "D4",
+      "page": 1,
+      "quote": "Versicherungsende: 31.12.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "damage_date",
+      "value": "2026-03-14",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Schadendatum: 14.03.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "causing_person",
+      "value": "Lena Brandt",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Schadenverursacher/in: Lena Brandt (Versicherungsnehmer/in)",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "property_owner_relation",
+      "value": "THIRD_PARTY",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Das Smartphone gehört Mia Keller, sie hatte es selbst auf den Tisch gelegt.",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "possession",
+      "value": "OWNER",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Das Smartphone gehört Mia Keller, sie hatte es selbst auf den Tisch gelegt.",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "activity_context",
+      "value": "PRIVATE",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "war ich privat bei meiner Bekannten Mia Keller in ihrer Wohnung zu Besuch",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_coverage",
+      "key": "intent",
+      "value": "ACCIDENTAL",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Beim Aufstehen bin ich versehentlich am Ladekabel hängen geblieben",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "validate_invoice",
+      "key": "invoice_date",
+      "value": "2026-03-18",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "Rechnungsdatum: 18.03.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "validate_invoice",
+      "key": "line_item",
+      "value": "219.00",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "1. Displayeinheit Nova X5 (Ersatzteil): 219,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "validate_invoice",
+      "key": "line_item",
+      "value": "55.00",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "2. Arbeitslohn Displaytausch: 55,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "validate_invoice",
+      "key": "line_item",
+      "value": "15.00",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "3. Funktionsprüfung: 15,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "validate_invoice",
+      "key": "stated_total",
+      "value": "289.00",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "Gesamtbetrag (brutto): 289,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damage_date",
+      "value": "2026-03-14",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Schadendatum: 14.03.2026",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.possession",
+      "value": "OWNER",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Das Smartphone gehört Mia Keller, sie hatte es selbst auf den Tisch gelegt.",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damage_amount",
+      "value": "289.00",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Geschätzte Schadenhöhe: 289,00 EUR (laut beigefügter Rechnung)",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damaged_item",
+      "value": "Smartphone Nova X5",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Beschädigte Sache: Smartphone Nova X5",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damage_amount",
+      "value": "289.00",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "Gesamtbetrag (brutto): 289,00 EUR",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damaged_item",
+      "value": "Smartphone Nova X5",
+      "doc_id": "D2",
+      "page": 1,
+      "quote": "Gerät: Smartphone Nova X5",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "check_inconsistencies",
+      "key": "observation.damaged_item",
+      "value": "Smartphone Nova X5, 128 GB",
+      "doc_id": "D3",
+      "page": 1,
+      "quote": "Artikel: Smartphone Nova X5, 128 GB",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "assess_claim",
+      "key": "causation",
+      "value": "INSURED_CAUSED",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "habe dadurch ihr Smartphone Nova X5 vom Tisch gerissen",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    },
+    {
+      "tool": "assess_claim",
+      "key": "fault",
+      "value": "AT_FAULT",
+      "doc_id": "D1",
+      "page": 1,
+      "quote": "Ich war in dem Moment unachtsam.",
+      "verified": true,
+      "error_code": null,
+      "message": null
+    }
+  ],
+  "extracted_facts": {
+    "policy_number": [
+      "PHV-DEMO-0001"
+    ],
+    "policy_holder": [
+      "Lena Brandt"
+    ],
+    "policy_start": [
+      "2026-01-01"
+    ],
+    "policy_end": [
+      "2026-12-31"
+    ],
+    "damage_date": [
+      "2026-03-14"
+    ],
+    "causing_person": [
+      "Lena Brandt"
+    ],
+    "property_owner_relation": [
+      "THIRD_PARTY"
+    ],
+    "possession": [
+      "OWNER"
+    ],
+    "activity_context": [
+      "PRIVATE"
+    ],
+    "intent": [
+      "ACCIDENTAL"
+    ],
+    "invoice_date": [
+      "2026-03-18"
+    ],
+    "line_item": [
+      "219.00",
+      "55.00",
+      "15.00"
+    ],
+    "stated_total": [
+      "289.00"
+    ],
+    "observation.damage_date": [
+      "2026-03-14"
+    ],
+    "observation.possession": [
+      "OWNER"
+    ],
+    "observation.damage_amount": [
+      "289.00"
+    ],
+    "observation.damaged_item": [
+      "Smartphone Nova X5",
+      "Smartphone Nova X5, 128 GB"
+    ],
+    "causation": [
+      "INSURED_CAUSED"
+    ],
+    "fault": [
+      "AT_FAULT"
+    ]
+  },
+  "proposed_decision": "RECOMMEND_APPROVAL",
+  "proposed_amount": "189.00"
+}

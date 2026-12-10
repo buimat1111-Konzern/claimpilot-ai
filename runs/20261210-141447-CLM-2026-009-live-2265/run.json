@@ -1,0 +1,27 @@
+{
+  "run_id": "20261210-141447-CLM-2026-009-live-2265",
+  "claim_id": "CLM-2026-009",
+  "mode": "LIVE",
+  "mode_label": "LIVE – claude-opus-5-5, effort medium",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "agent_version": "V1",
+  "git_commit": "c4e07ea",
+  "prompt_file": "claims_agent_v1.md",
+  "prompt_hash": "0b644d9c41a6",
+  "tools_hash": "d973375df621",
+  "limits": {
+    "max_tool_calls": 12,
+    "max_model_calls": 16,
+    "max_runtime_seconds": 300.0,
+    "max_tokens_per_call": 8000,
+    "max_output_tokens": 40000,
+    "max_context_tokens": 60000,
+    "case_budget_usd": "0.50",
+    "total_budget_usd": "4.00"
+  },
+  "source_run_id": null,
+  "started_at": "2026-12-10T14:14:47+01:00",
+  "status": "COMPLETED",
+  "finished_at": "2026-12-10T14:15:09+01:00"
+}
