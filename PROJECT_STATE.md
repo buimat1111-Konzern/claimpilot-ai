@@ -11,7 +11,7 @@ Stand: 10.12.2026 · Branch `mvp` · Agent-Version: V1 (Prompt `prompts/claims_a
 | 3 | Agent Loop, MOCK/LIVE/REPLAY, Guardrails, Audit, Live-Smoke-Test (kostenpflichtig) | erledigt (Live-Smoke-Test am 10.12.2026 bestanden) |
 | 4 | Streamlit-Dashboard | erledigt (geprüft mit MOCK, LIVE und REPLAY) |
 | 5 | Evaluation V1 → V2 auf 6 Dev-Fällen, Holdout mit 4 Fällen (kostenpflichtig) | erledigt (10.12.2026: V1 LIVE auf Dev 6/6 und Holdout 4/4, keine Abweichung; V2 entfällt mangels Befund) |
-| 6 | End-to-End-Demo, README DE/EN, Demo-Skript (kostenpflichtig, falls LIVE) | README DE/EN und Demo-Skript fertig (ohne Kosten); End-to-End-Demo offen |
+| 6 | End-to-End-Demo, README DE/EN, Demo-Skript (kostenpflichtig, falls LIVE) | erledigt bis auf die Probe mit Stoppuhr (10.12.2026: End-to-End-Demo mit REPLAY im Browser geprüft, ohne Kosten) |
 
 ## Gemessene Ergebnisse
 
@@ -208,6 +208,16 @@ Handprüfung der 4 Läufe:
 
 **Live-Kosten bisher:** 1,2410 $ (lokale Schätzung aus den Run-Protokollen).
 
+**End-to-End-Demo im Browser (10.12.2026, 0,00 $):** REPLAY im Dashboard, geklickt wie im Demo-Skript.
+- Fall 001: REPLAY der LIVE-Aufzeichnung aus der Dev-Evaluation (`20261210-141256-CLM-2026-001-live-b842`), COMPLETED in 0,1 s, RECOMMEND_APPROVAL 189,00 EUR, blauer Hinweis „kein gerade ausgeführter Live-Lauf“. Die Freigabe zeigt „Review gespeichert: APPROVED …“, schreibt den Audit-Eintrag `REVIEW APPROVED` und lässt den Entwurf auf `DRAFT_NOT_SENT`.
+- Fall 010: REPLAY der Holdout-Aufzeichnung (`20261210-142935-CLM-2026-010-live-bf6c`): MANUAL_REVIEW, Betrag offen, Hinweis auf Anweisungen im Dokument.
+- Beide Aufzeichnungen laufen auch per CLI ohne Abweichung durch. Die LIVE-Kosten bleiben bei 1,2410 $.
+- Gefunden und behoben: Die englische Ansicht zeigte die gespeicherte deutsche Beschriftung von MOCK- und REPLAY-Läufen. Das Dashboard übersetzt sie jetzt; `llm.py` und die Aufzeichnungen bleiben unverändert. Ein Dashboard-Test prüft beide Sprachen.
+- Geändert: „V1 → V2“ zeigt jetzt „Kein Vergleich … Eine V2 gibt es nur, wenn die Root Cause Analysis einen Befund hat“, im Dashboard und im Report.
+- Demo-Skript: auf REPLAY umgestellt, Evaluation-Block ohne V2 neu geschrieben, Platzhalter gefüllt, MOCK nur noch als Notfallplan. Der Sprechtext ist mit 332 Wörtern (DE) und 364 (EN) so lang wie vorher.
+- Screenshots der englischen Ansicht (800 × 860 px) in `docs/screenshots/`, eingebunden in beide READMEs.
+- Nicht automatisch geprüft: dass die Tool-Aufrufe während des Laufs live erscheinen. Im REPLAY dauert der Lauf 0,1 s; im LIVE-Lauf vom 10.12.2026 wurde es von Hand beobachtet.
+
 ## Umgebung
 
 - Python 3.12.16 (über uv)
@@ -239,7 +249,8 @@ Details: `data/ground_truth/expected.json`. Herleitung: `docs/MASTER_PLAN.md`.
 - [x] Phase 5: Tag `agent-v1` und V1 auf 6 Dev-Fällen (10.12.2026, 6/6, keine Abweichung)
 - [x] Entscheidung (10.12.2026): V2 entfällt, weil V1 auf Dev keine Abweichung hatte. Begründung in `reports/rca.md`, die weiche Abweichung (Abschlussnotiz) steht im Backlog.
 - [x] Holdout (4 Fälle) mit V1 (10.12.2026: 4/4, keine Abweichung)
-- [ ] Platzhalter ‹…› im Demo-Skript nach den Live-Läufen füllen und den Evaluation-Block anpassen, weil V1 → V2 entfällt; die Demo einmal mit Stoppuhr proben
+- [x] Demo-Skript auf REPLAY umgestellt, Platzhalter gefüllt, Evaluation-Block ohne V2 (10.12.2026)
+- [ ] Die Demo einmal mit Stoppuhr proben
 - [x] Live-Anzeige im Dashboard bei einem echten LIVE-Lauf ansehen (10.12.2026, Lauf 2 des Smoke-Tests)
 - [ ] Git-Identität ist ein Platzhalter. Vor einer Veröffentlichung ersetzen.
 - [ ] Vor einer Veröffentlichung entscheiden, ob die Run-Ordner der Evaluationen mit ins Repo kommen. `runs/` ist git-ignoriert, aber Report und Records verweisen auf Run-IDs.

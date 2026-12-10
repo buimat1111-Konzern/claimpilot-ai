@@ -572,8 +572,10 @@ def _metrics_table(latest: list[dict[str, Any]]) -> list[str]:
 def _comparison(latest: list[dict[str, Any]]) -> list[str]:
     pair = {r["agent_version"]: r for r in latest if r["split"] == "dev" and r["mode"] == "LIVE"}
     if not {"V1", "V2"} <= pair.keys():
-        return ["Noch nicht gemessen: Dafür braucht es je eine LIVE-Evaluation von V1 und V2 auf den Dev-Fällen.", "",
-                "Not measured yet: this needs one LIVE evaluation each of V1 and V2 on the dev claims."]
+        return ["Kein Vergleich: Dafür braucht es je eine LIVE-Evaluation von V1 und V2 auf den Dev-Fällen. "
+                "Eine V2 gibt es nur, wenn die Root Cause Analysis einen Befund hat (siehe unten).", "",
+                "No comparison: this needs one LIVE evaluation each of V1 and V2 on the dev claims. "
+                "A V2 exists only when the root cause analysis finds something (see below)."]
     v1, v2 = pair["V1"], pair["V2"]
     same = all(v1[key] == v2[key] for key in ("model", "effort", "limits"))
     lines = [f"Gleiches Modell, Effort und Limits / same model, effort and limits: {'ja / yes' if same else 'NEIN / NO'}.",

@@ -128,6 +128,9 @@ def test_a_replay_runs_the_recording_and_says_so(app, tmp_path):
     [replay] = [meta for meta in audit.find_runs(tmp_path) if meta["mode"] == "REPLAY"]
     assert (replay["status"], replay["source_run_id"]) == ("COMPLETED", recording.run_id)
     assert any("kein gerade ausgeführter Live-Lauf" in info.value for info in app.info)
+    assert f"REPLAY – Aufzeichnung von Run {recording.run_id}" in [text.value for text in app.text]
+    app.segmented_control(key="lang").set_value("en").run()  # the stored label is German
+    assert f"REPLAY – recording of run {recording.run_id}" in [text.value for text in app.text]
 
 
 def test_document_text_is_shown_only_as_plain_text(app):

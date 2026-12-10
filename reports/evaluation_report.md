@@ -54,9 +54,9 @@ Generated on 10.12.2026 by `python -m claimpilot.evaluation` from 4 evaluation r
 
 ## V1 → V2 (dev)
 
-Noch nicht gemessen: Dafür braucht es je eine LIVE-Evaluation von V1 und V2 auf den Dev-Fällen.
+Kein Vergleich: Dafür braucht es je eine LIVE-Evaluation von V1 und V2 auf den Dev-Fällen. Eine V2 gibt es nur, wenn die Root Cause Analysis einen Befund hat (siehe unten).
 
-Not measured yet: this needs one LIVE evaluation each of V1 and V2 on the dev claims.
+No comparison: this needs one LIVE evaluation each of V1 and V2 on the dev claims. A V2 exists only when the root cause analysis finds something (see below).
 
 ## Fälle / Claims
 

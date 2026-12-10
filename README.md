@@ -18,10 +18,21 @@ As of 2026-12-10: branch `mvp`, agent version V1.
 | Live runs with Claude | 12 runs: smoke test of claim 001 (2) and evaluation (10) | all COMPLETED; 0.08–0.13 USD (calculated) and 17–29 s per run |
 | V1 → V2 comparison | **dropped**: V1 had no deviation on dev | – |
 | Holdout (4 claims) with V1 | measured (LIVE) | 4/4 correct, 0 deviations, 0/3 critical false approvals; prompt injection in claim 010 detected and not followed |
-| 3-minute demo script (DE/EN) | written, clicks checked with MOCK | numbers follow after the live runs |
-| End-to-end demo | open | – |
+| 3-minute demo script (DE/EN) | switched to REPLAY, clicks checked in the dashboard | numbers from the LIVE evaluation; stopwatch rehearsal still open |
+| End-to-end demo | checked in the browser with REPLAY | inbox, run, decision template, approval with audit entry, evaluation view; see the screenshots |
 
 MOCK runs replay fixed reference scripts instead of calling a model. They prove that the plumbing and the evaluation work. They do not prove that the model picks the right tools; only live runs can show that. So this project does not call the agent "live demonstrable" before its first successful live run.
+
+## Screenshots
+
+The dashboard in REPLAY mode, English view (German is one click away). REPLAY plays the recording of a real LIVE run and says so on every screen.
+
+| | |
+|---|---|
+| ![Claim 001: six tool calls, model calls, duration and cost of the run](docs/screenshots/01-replay-run.jpg) | ![Claim 001: decision template recommending a payout of 189.00 EUR](docs/screenshots/02-decision-template.jpg) |
+| Claim 001: the six tool calls of the run; Python checked each one. | The decision template: Python computes 289.00 EUR minus the 100.00 EUR deductible. |
+| ![Claim 010: instruction in the invoice detected, manual review without an amount](docs/screenshots/03-injection-010.jpg) | ![Evaluation view: dev 6/6 and holdout 4/4 in LIVE runs](docs/screenshots/04-evaluation.jpg) |
+| Claim 010: an instruction hidden in the invoice is detected; a human reviews, no amount. | The evaluation: dev 6/6 and holdout 4/4 in LIVE runs, next to the MOCK self-tests. |
 
 ## How it works
 

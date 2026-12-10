@@ -249,7 +249,7 @@ def test_report_says_that_no_live_evaluation_exists_yet(tmp_path):
                                    tmp_path / "rca.md").read_text(encoding="utf-8")
     assert "Noch keine Live-Evaluation des Agenten." in text and "No live evaluation of the agent yet." in text
     assert "Selbsttest holdout · MOCK · V1: 4/4 (100 %) Empfehlungen korrekt, 0 Abweichungen." in text
-    assert "Noch nicht gemessen" in text and "Noch keine RCA. / No RCA yet." in text
+    assert "Kein Vergleich" in text and "Noch keine RCA. / No RCA yet." in text
 
 
 def test_report_shows_a_deviation_with_its_evidence(tmp_path):

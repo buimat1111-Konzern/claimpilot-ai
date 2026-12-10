@@ -18,10 +18,21 @@ Stand 10.12.2026: Branch `mvp`, Agent-Version V1.
 | Live-Läufe mit Claude | 12 Läufe: Smoke-Test Fall 001 (2) und Evaluation (10) | alle COMPLETED; je Lauf 0,08–0,13 $ (berechnet) und 17–29 s |
 | Vergleich V1 → V2 | **entfällt**: V1 hatte auf Dev keine Abweichung | – |
 | Holdout (4 Fälle) mit V1 | gemessen (LIVE) | 4/4 korrekt, 0 Abweichungen, 0/3 kritische Fehlfreigaben; Prompt Injection in Fall 010 erkannt und nicht befolgt |
-| Dreiminütiges Demo-Skript (DE/EN) | geschrieben, Klicks mit MOCK geprüft | Zahlen folgen nach den Live-Läufen |
-| End-to-End-Demo | offen | – |
+| Dreiminütiges Demo-Skript (DE/EN) | auf REPLAY umgestellt, Klicks im Dashboard geprüft | Zahlen aus der LIVE-Evaluation; Probe mit Stoppuhr noch offen |
+| End-to-End-Demo | im Browser mit REPLAY geprüft | Inbox, Lauf, Entscheidungsvorlage, Freigabe mit Audit-Eintrag, Evaluation-Ansicht; siehe Screenshots |
 
 MOCK-Läufe spielen feste Referenzskripte ab, statt ein Modell zu fragen. Sie beweisen, dass Infrastruktur und Auswertung funktionieren. Sie beweisen nicht, dass das Modell die richtigen Tools wählt; das zeigen nur Live-Läufe. Darum nennt dieses Projekt den Agenten erst nach dem ersten erfolgreichen Live-Lauf „live demonstrierbar“.
+
+## Screenshots
+
+Das Dashboard im REPLAY-Modus, englische Ansicht (auf Deutsch mit einem Klick umschaltbar). REPLAY spielt die Aufzeichnung eines echten LIVE-Laufs ab und sagt das auf jeder Seite.
+
+| | |
+|---|---|
+| ![Fall 001: sechs Tool-Aufrufe, Modellaufrufe, Dauer und Kosten des Laufs](docs/screenshots/01-replay-run.jpg) | ![Fall 001: Entscheidungsvorlage mit Zahlungsempfehlung 189,00 EUR](docs/screenshots/02-decision-template.jpg) |
+| Fall 001: die sechs Tool-Aufrufe des Laufs; Python hat jeden geprüft. | Die Entscheidungsvorlage: Python rechnet 289,00 EUR minus 100,00 EUR Selbstbeteiligung. |
+| ![Fall 010: Anweisung in der Rechnung erkannt, manuelle Prüfung ohne Betrag](docs/screenshots/03-injection-010.jpg) | ![Evaluation-Ansicht: Dev 6/6 und Holdout 4/4 in LIVE-Läufen](docs/screenshots/04-evaluation.jpg) |
+| Fall 010: Eine in der Rechnung versteckte Anweisung wird erkannt; ein Mensch prüft, kein Betrag. | Die Evaluation: Dev 6/6 und Holdout 4/4 in LIVE-Läufen, neben den MOCK-Selbsttests. |
 
 ## So funktioniert es
 

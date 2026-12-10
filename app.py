@@ -60,6 +60,8 @@ TEXTS: dict[str, tuple[str, str]] = {  # (German, English); fixed strings, the o
     "badge_MOCK": ("MOCK – Skript, kein LLM, 0 USD", "MOCK – script, no LLM, 0 USD"),
     "badge_LIVE": ("LIVE – echtes Modell, kostet Geld", "LIVE – real model, costs money"),
     "badge_REPLAY": ("REPLAY – Aufzeichnung, kein Live-Lauf", "REPLAY – recording, not a live run"),
+    "mode_MOCK": ("MOCK – Skript, kein LLM", "MOCK – script, no LLM"),
+    "mode_REPLAY": ("REPLAY – Aufzeichnung von Run {run}", "REPLAY – recording of run {run}"),
     "case": ("Fall", "Claim"),
     "live_model": ("LIVE-Modell: {model}, Effort {effort}", "LIVE model: {model}, effort {effort}"),
     "agent_version": ("Agent-Version: {version}", "Agent version: {version}"),
@@ -252,8 +254,10 @@ TEXTS: dict[str, tuple[str, str]] = {  # (German, English); fixed strings, the o
                            "One row per run of python -m claimpilot.evaluation, newest first. MOCK is a self-test "
                            "of the evaluation, not a measurement of the agent. Costs are calculated estimates."),
     "eval_compare": ("V1 → V2 auf denselben Dev-Fällen (LIVE)", "V1 → V2 on the same dev claims (LIVE)"),
-    "eval_compare_missing": ("Noch nicht gemessen: Dafür braucht es je eine LIVE-Evaluation von V1 und V2.",
-                             "Not measured yet: this needs one LIVE evaluation each of V1 and V2."),
+    "eval_compare_missing": ("Kein Vergleich: Dafür braucht es je eine LIVE-Evaluation von V1 und V2. Eine V2 gibt "
+                             "es nur, wenn die Root Cause Analysis einen Befund hat (reports/rca.md).",
+                             "No comparison: this needs one LIVE evaluation each of V1 and V2. A V2 exists only "
+                             "when the root cause analysis finds something (reports/rca.md)."),
     "eval_detail": ("Details einer Evaluation", "Details of one evaluation"),
     "eval_choice": ("Evaluation", "Evaluation"),
     "eval_selftest": ("Selbsttest: Die MOCK-Läufe spielen feste Referenzskripte ab. Erwartet sind 0 Abweichungen. "
@@ -380,6 +384,13 @@ def run_status(meta: dict[str, Any]) -> str:
 def run_label(meta: dict[str, Any]) -> str:
     started = datetime.fromisoformat(meta["started_at"])
     return f"{started:%d.%m.%Y %H:%M:%S} · {meta['mode']} · {meta['agent_version']} · {run_status(meta)}"
+
+
+def mode_text(mode: str, label: str, source_run_id: str | None) -> str:
+    """Stored run labels are German for MOCK and REPLAY; show them in the dashboard language."""
+    if mode == "REPLAY" and source_run_id:
+        return t("mode_REPLAY", run=source_run_id)
+    return t("mode_MOCK") if mode == "MOCK" else label
 
 
 def select_run(label: str, metas: list[dict[str, Any]], key: str) -> str:
@@ -540,7 +551,7 @@ def render_run(meta: dict[str, Any]) -> None:
     with st.container(horizontal=True):
         st.badge(t(f"badge_{mode}"), color=MODE_COLORS[mode])
         st.badge(f"{t('m_status')}: {status}", color=STATUS_COLORS.get(status, "gray"))
-    st.text(meta["mode_label"])
+    st.text(mode_text(mode, meta["mode_label"], meta.get("source_run_id")))
     if mode == "REPLAY":
         st.info(t("replay_banner"))
     elif mode == "MOCK":
@@ -828,7 +839,7 @@ def execute_run(request: dict[str, Any], config: AgentConfig, key_present: bool)
         except (OSError, ValueError, LLMError) as exc:
             flash("error", "start_failed", detail=str(exc))
             st.rerun()
-        st.text(llm.label)
+        st.text(mode_text(mode, llm.label, getattr(llm, "source_run_id", None)))
         panel = LivePanel(claim_id, config.limits)
         state = run_agent(claim_id, llm, config=config, runs_dir=runs_dir(), on_event=panel.on_event)
     finally:
