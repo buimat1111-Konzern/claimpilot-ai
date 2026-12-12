@@ -1,6 +1,6 @@
 # PROJECT_STATE – ClaimPilot AI
 
-Stand: 10.12.2026 · Branch `main` · Agent-Version: V1 (Prompt `prompts/claims_agent_v1.md`)
+Stand: 12.12.2026 · Branch `main` · Agent-Version: V1 (Prompt `prompts/claims_agent_v1.md`)
 
 ## Phasen
 
@@ -12,6 +12,7 @@ Stand: 10.12.2026 · Branch `main` · Agent-Version: V1 (Prompt `prompts/claims_
 | 4 | Streamlit-Dashboard | erledigt (geprüft mit MOCK, LIVE und REPLAY) |
 | 5 | Evaluation V1 → V2 auf 6 Dev-Fällen, Holdout mit 4 Fällen (kostenpflichtig) | erledigt (10.12.2026: V1 LIVE auf Dev 6/6 und Holdout 4/4, keine Abweichung; V2 entfällt mangels Befund) |
 | 6 | End-to-End-Demo, README DE/EN, Demo-Skript (kostenpflichtig, falls LIVE) | erledigt bis auf die Probe mit Stoppuhr (10.12.2026: End-to-End-Demo mit REPLAY im Browser geprüft, ohne Kosten) |
+| Erweiterung A | Schadeneingang und Triage mit n8n: Intake-Prüfung in Python, lokaler HTTP-Adapter, zwei n8n-Workflows (nur MOCK, ohne Kosten) | erledigt (12.12.2026, Abschnitt „Erweiterung A“) |
 
 ## Gemessene Ergebnisse
 
@@ -237,9 +238,37 @@ Handprüfung der 4 Läufe:
 - **Vor der Veröffentlichung geprüft:** Dateien, alle Commits und die 12 LIVE-Läufe enthalten keinen API-Key, keine persönliche E-Mail-Adresse, keine lokalen Pfade und keinen Rechnernamen. Die PDF-Metadaten sind synthetisch.
 - **Tests und frischer Klon (ohne `.env`, offline):** `uv run pytest` 257 passed, 1 skipped; Key-Scan von 359 Dateien sauber. Im frischen Klon: `uv sync` und Tests wie oben; REPLAY von Fall 001 und 010 spielt die mitgelieferten Aufzeichnungen ohne Key und ohne Abweichung ab (COMPLETED, 189,00 EUR bzw. MANUAL_REVIEW mit offenem Betrag).
 
+## Erweiterung A: Schadeneingang und Triage mit n8n (11.–12.12.2026)
+
+Ein lokaler n8n-Workflow nimmt synthetische Meldungen an; Python prüft sie und legt sie mit Status ab. Ein zweiter Workflow startet den Agenten mit einem bestehenden Demo-Fall im MOCK-Modus. Agent, Tools, Regeln, Prompts, Fälle, Ground Truth und die bisherigen Ergebnisse sind unverändert. Details: `extensions/n8n_intake/README.de.md`.
+
+- **Neu:** `src/claimpilot/intake.py` (Vertrag, Prüfung, Rückfrageentwurf, Ablage in `intake/`, git-ignoriert), `src/claimpilot/intake_api.py` (Standardbibliothek, nur `127.0.0.1:8765`, `POST /intakes` und `POST /demo/run`, MOCK fest eingebaut, lädt nie `.env`), `extensions/n8n_intake/` (Startskript, zwei Workflows, Beispiel-Payloads, README DE/EN).
+- **Tests (ohne Netzwerk, ohne Kosten):** `uv run pytest` ergibt **350 passed, 1 skipped**. Neu sind 93 Tests: 48 für die Intake-Regeln, 31 HTTP-Tests gegen einen echten lokalen Server (alle Fehlercodes, MOCK-Lauf von Fall 001 und 010, LIVE/REPLAY abgelehnt), 14 statische Prüfungen der Workflow-Exporte und Beispiele. Die HTTP-Tests liefen viermal hintereinander grün.
+- **Echte Läufe in n8n 2.50.9 (12.12.2026), belegt aus dem Ausführungsprotokoll von n8n und den Dateien in `intake/` und `runs/`:**
+
+| Workflow | Eingabe | Ergebnis |
+|---|---|---|
+| Intake | vollständig | `READY_FOR_REVIEW` → Endseite „zur Prüfung bereit“ |
+| Intake | nur Schadenmeldung und Kaufbeleg | `INCOMPLETE`: es fehlen RECHNUNG und POLICENDATEN, Hinweis `PURCHASE_RECEIPT_IS_NOT_AN_INVOICE`, Rückfrageentwurf |
+| Intake | Betrag „abc“ | `INVALID`: `reported_amount_eur = AMOUNT_INVALID` |
+| Intake | Adapter gestoppt | Error-Ausgang → Endseite „Technischer Fehler“, keine Datei |
+| Demo | Fall 001 | `COMPLETED`, `RECOMMEND_APPROVAL`, 189,00 EUR, Review `PENDING`, Kosten 0; Audit-Trail von RUN_STARTED bis RUN_FINISHED |
+| Demo | Fall 010 | `COMPLETED`, `MANUAL_REVIEW`, kein Betrag |
+| Demo | Fall 999 (unbekannt) | 404 `UNKNOWN_DEMO_CASE` → Fehlerzweig |
+
+- **Gefunden und behoben:**
+  - Ein unverbundener Error-Ausgang ließ n8n „Your response has been recorded“ anzeigen, obwohl nichts gespeichert war. Ein Test verlangt jetzt für jeden HTTP-Node einen verbundenen Error-Ausgang.
+  - Eine Expression im Feld „Specify Body“ statt im JSON-Feld führte zu HTTP 415; der Adapter lehnte richtig ab.
+  - Tippfehler in Feldnamen und Dokumenttypen hätte der strenge Vertrag mit 422 bzw. `UNSUPPORTED_DOCUMENT_TYPE` abgewiesen.
+  - In der ersten Fassung des Adapters antworteten Fehlerpfade, bevor der Body gelesen war. Unter Windows droht dabei ein Verbindungsabbruch, sodass der Client einen Netzwerkfehler statt des 4xx sähe. Der Adapter liest den Body jetzt immer zuerst.
+- **Nicht ausgeführt:** IF-Zweig „eskaliert“ (Fall 001 und 010 enden regulär), Switch-Fallback, Formular ohne angehaktes Dokument, veröffentlichte Formulare.
+- **Bewusste Abweichung vom Plan:** Das Datum wird streng mit zwei Formaten geprüft statt mit `parse_date` der Agentenregeln, das auch Daten in Fließtext findet.
+- **Grenze:** `parse_amount` liest „289,555“ als 289.555,00; der Intake übernimmt das (Backlog).
+
 ## Umgebung
 
 - Python 3.12.16 (über uv)
+- Für die n8n-Erweiterung: Node.js 24.16.0, n8n 2.50.9 global über `npm.cmd` (npm hat nur noch die 2.x-Linie, sie bekommt nur Sicherheitsupdates). Daten von n8n liegen in `%USERPROFILE%\.n8n`, außerhalb des Repos.
 - Pakete: anthropic 2.18.0, pydantic 2.14.4, streamlit 1.68.0, pymupdf 2.2, python-dotenv 1.2.4, pytest 9.2.0
 - LIVE-Einstellungen für die Evaluation (in `.env`, festgelegt am 10.12.2026): Modell `claude-opus-5-5`, Effort `medium`, Gesamtbudget 4,00 $, Fallbudget 0,50 $. Grundlage: 16 Eval-Läufe, geschätzt 1,97 $, mit 50 % Puffer 2,96 $, hochgerechnet aus 0,0179 $ je Modellaufruf im Smoke-Test.
 
@@ -274,3 +303,5 @@ Details: `data/ground_truth/expected.json`. Herleitung: `docs/MASTER_PLAN.md`.
 - [x] Git-Identität: Der Platzhalter „ClaimPilot Developer“ bleibt bewusst (10.12.2026).
 - [x] Run-Ordner: Die 12 LIVE-Läufe kommen ins Repo, MOCK- und REPLAY-Läufe bleiben lokal (10.12.2026).
 - [ ] Optional: den alten 15-Tage-Plan nach `docs/archive/` legen
+- [x] Erweiterung A: n8n-Schadeneingang mit echten Läufen geprüft (12.12.2026)
+- [ ] Optional: KI-Nodes in n8n als markierter Hinweis (Phase 6 der Erweiterung); erst Kosten und Aufwand vorlegen, dann entscheiden

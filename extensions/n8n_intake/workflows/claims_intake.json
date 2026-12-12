@@ -1,0 +1,383 @@
+{
+  "name": "ClaimPilot - Claims Intake",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "ClaimPilot – Schadeneingang (synthetisch)",
+        "formDescription": "Interne Erfassungsmaske. Nur synthetische Testdaten, keine echten Personendaten.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Schadensdatum",
+              "fieldType": "date",
+              "fieldName": "damage_date"
+            },
+            {
+              "fieldLabel": "Schadensbeschreibung",
+              "fieldType": "textarea",
+              "fieldName": "description"
+            },
+            {
+              "fieldLabel": "Versicherungsnummer",
+              "fieldName": "policy_number",
+              "placeholder": "PHV-DEMO-0001"
+            },
+            {
+              "fieldLabel": "Geschätzter Betrag",
+              "fieldName": "reported_amount_eur",
+              "placeholder": "149,90"
+            },
+            {
+              "fieldLabel": "Vorliegende Dokumente",
+              "fieldType": "checkbox",
+              "fieldName": "document_types",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "SCHADENMELDUNG"
+                  },
+                  {
+                    "option": "RECHNUNG"
+                  },
+                  {
+                    "option": "KOSTENVORANSCHLAG"
+                  },
+                  {
+                    "option": "KAUFBELEG"
+                  },
+                  {
+                    "option": "POLICENDATEN"
+                  },
+                  {
+                    "option": "SCHREIBEN_GESCHAEDIGTER"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        -448,
+        -48
+      ],
+      "id": "5cb2614c-109b-41db-b324-be7fa660d2a7",
+      "name": "On form submission",
+      "webhookId": "90a47324-1e1c-4b34-9831-9be8cfb8a578"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/intakes",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        16,
+        -48
+      ],
+      "id": "37c8eb7b-7952-4440-9353-50e1d837c5d8",
+      "name": "An ClaimPilot prüfen",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6992746b-6cc3-486e-8ea1-8b922225950c",
+              "name": "damage_date",
+              "value": "={{ $json.damage_date }}",
+              "type": "string"
+            },
+            {
+              "id": "e57556bb-824f-436d-9e1b-ad196d7366a2",
+              "name": "description",
+              "value": "={{ $json.description }}",
+              "type": "string"
+            },
+            {
+              "id": "b9a659ca-2295-46cb-ad58-993115dbbecd",
+              "name": "policy_number",
+              "value": "={{ $json.policy_number }}",
+              "type": "string"
+            },
+            {
+              "id": "152fb542-4ac6-4d2e-9e1b-c429f7d84a84",
+              "name": "reported_amount_eur",
+              "value": "={{ $json.reported_amount_eur }}",
+              "type": "string"
+            },
+            {
+              "id": "869dfccd-d79d-4129-b59d-7c1d56153235",
+              "name": "document_types",
+              "value": "={{ $json.document_types ?? [] }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -208,
+        -48
+      ],
+      "id": "82ee28dd-0690-457d-a861-7447d0bdb311",
+      "name": "Nur Vertragsfelder"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.intake_status }}",
+                    "rightValue": "READY_FOR_REVIEW",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "2226718e-55a6-4ffc-877b-76e6b2872a73"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "READY"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "4615e476-f634-4767-9393-87515581d129",
+                    "leftValue": "={{ $json.intake_status }}",
+                    "rightValue": "INCOMPLETE",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "INCOMPLETE"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "6e05306b-4022-4252-ae60-cee6c9db990d",
+                    "leftValue": "={{ $json.intake_status }}",
+                    "rightValue": "INVALID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "INVALID"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        240,
+        -144
+      ],
+      "id": "b8e8be18-eb32-4861-963c-d7a63d86e4e9",
+      "name": "Nach Status"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Eingang erfasst: zur Prüfung bereit",
+        "completionMessage": "=Eingang {{ $json.intake_id }} ist formal vollständig (READY_FOR_REVIEW). Die Dokumente sind nur angegeben, nicht geprüft. Nichts wurde an ClaimPilot übergeben; ein Mensch prüft.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.6,
+      "position": [
+        464,
+        -304
+      ],
+      "id": "91593064-7d9d-459d-a0ac-0fda167ac667",
+      "name": "Ende: Bereit",
+      "webhookId": "7e3ee1a8-0a52-44a2-b126-84a30f2506be"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Eingang erfasst: unvollständig",
+        "completionMessage": "=Eingang {{ $json.intake_id }} ist unvollständig. Fehlende Angaben: {{ $json.missing_fields.join(', ') || 'keine' }}. Fehlende Dokumente: {{ $json.missing_document_categories.join(', ') || 'keine' }}. Ein Rückfrageentwurf liegt in der Datei (ENTWURF – NICHT VERSENDET).",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.6,
+      "position": [
+        512,
+        -160
+      ],
+      "id": "2bc1ee60-8fa1-4f4d-ac46-69c140966930",
+      "name": "Ende: Unvollständig",
+      "webhookId": "0c2e1a57-df63-4e5f-a195-c9003871a9c4"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Eingang erfasst: ungültig",
+        "completionMessage": "=Eingang {{ $json.intake_id }} ist formal ungültig: {{ $json.validation_errors.map(e => e.field + ' = ' + e.code).join(', ') }}. Bitte korrigieren und neu erfassen.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.6,
+      "position": [
+        464,
+        -16
+      ],
+      "id": "d7772b96-3a1e-414f-a0e3-f2a7da319fc7",
+      "name": "Ende: Ungültig",
+      "webhookId": "b113759d-d206-422a-aa58-c22901e070cc"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Technischer Fehler",
+        "completionMessage": "Die Meldung konnte nicht geprüft werden; es wurde kein Eingang bestätigt. Bitte prüfen, ob der ClaimPilot-Adapter läuft.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.6,
+      "position": [
+        368,
+        112
+      ],
+      "id": "bf54c5f8-c623-461a-9a6e-554d01b6ec9e",
+      "name": "Ende: Technischer Fehler",
+      "webhookId": "28e86a65-f5da-4b3f-bc3b-978f472abbc7"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Nur Vertragsfelder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nur Vertragsfelder": {
+      "main": [
+        [
+          {
+            "node": "An ClaimPilot prüfen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "An ClaimPilot prüfen": {
+      "main": [
+        [
+          {
+            "node": "Nach Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ende: Technischer Fehler",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nach Status": {
+      "main": [
+        [
+          {
+            "node": "Ende: Bereit",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ende: Unvollständig",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ende: Ungültig",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ende: Technischer Fehler",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}

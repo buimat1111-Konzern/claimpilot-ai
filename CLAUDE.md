@@ -14,6 +14,8 @@ uv run python -m claimpilot.evaluation --split dev --mode MOCK         # free se
 uv run python -m claimpilot.evaluation --split dev --mode LIVE --confirm-live   # paid: only after approval
 uv run python -m claimpilot.evaluation --report                        # rebuild reports/evaluation_report.md
 uv run streamlit run app.py                                            # (Phase 4)
+uv run python -m claimpilot.intake_api                                 # n8n extension: adapter on 127.0.0.1:8765, MOCK only
+.\extensions\n8n_intake\start_n8n.cmd                                  # n8n extension: n8n 2.x on 127.0.0.1:5678
 ```
 
 ## Hard rules
@@ -26,6 +28,7 @@ uv run streamlit run app.py                                            # (Phase 
 - **Money:** `Decimal` only. The LLM never computes or overrides amounts.
 - **Honesty:** report only measured results, negative ones included. Calculated costs are estimates, not billing.
 - **Scope:** no LangChain/LangGraph/CrewAI, RAG, Docker, cloud, database, OCR, multi-agent. Ideas go to `docs/BACKLOG.md`.
+- **n8n extension (the one exception):** `extensions/n8n_intake/` uses a local n8n 2.x from npm with its internal SQLite, bound to `127.0.0.1`. Its adapter runs the agent in MOCK only; LIVE through n8n needs a new approval with a cost estimate. The n8n owner account and its data (`%USERPROFILE%\.n8n`) belong to the user: never enter its password, never commit its data. Exported workflows contain no credentials and no instance IDs.
 - **Git:** branch `main`; the remote `origin` is the public GitHub repo. Commit and push only with the user's approval. Files listed in `.git/info/exclude` are local only; never commit them.
 
 ## Architecture in one paragraph

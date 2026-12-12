@@ -8,17 +8,18 @@ ClaimPilot AI is a bounded-autonomous **single agent** for synthetic German pers
 
 ## Status
 
-As of 2026-12-10: branch `main`, agent version V1.
+As of 2026-12-12: branch `main`, agent version V1.
 
 | Part | State | Measured |
 |---|---|---|
-| Agent loop, 6 tools, guardrails, audit trail | built | `uv run pytest`: 257 passed, 1 skipped (the paid live test). No network, no cost |
+| Agent loop, 6 tools, guardrails, audit trail | built | `uv run pytest`: 350 passed, 1 skipped (the paid live test), the n8n extension included. No network, no cost |
 | Dashboard (Streamlit) | built | checked in the browser with MOCK, LIVE and REPLAY runs |
 | Evaluation runner, error analysis, report | built | MOCK self-test: dev 6/6, holdout 4/4; LIVE with V1: dev 6/6, holdout 4/4 |
 | Live runs with Claude | 12 runs: smoke test of claim 001 (2) and evaluation (10) | all COMPLETED; 0.08–0.13 USD (calculated) and 17–29 s per run |
 | V1 → V2 comparison | **dropped**: V1 had no deviation on dev | – |
 | Holdout (4 claims) with V1 | measured (LIVE) | 4/4 correct, 0 deviations, 0/3 critical false approvals; prompt injection in claim 010 detected and not followed |
 | End-to-end demo | checked in the browser with REPLAY | inbox, run, decision template, approval with audit entry, evaluation view; see the screenshots |
+| Intake and triage with n8n (extension) | built, local only | 4 intake runs and 3 demo runs in n8n 2.50.9, MOCK only, cost 0; see [the extension](extensions/n8n_intake/README.md) |
 
 MOCK runs replay fixed reference scripts instead of calling a model. They prove that the plumbing and the evaluation work. They do not prove that the model picks the right tools; only live runs can show that. So this project does not call the agent "live demonstrable" before its first successful live run.
 
@@ -273,6 +274,10 @@ Every run writes `runs/<run_id>/`. MOCK and REPLAY runs stay local (git-ignored)
 
 No chain of thought is invented. The real tool calls and results show what the agent did.
 
+## Extension: intake and triage with n8n
+
+A local n8n workflow takes in synthetic claim reports through a form. A small Python HTTP adapter (`src/claimpilot/intake_api.py`, `127.0.0.1:8765`) checks each report deterministically and stores it with a status: `READY_FOR_REVIEW`, `INCOMPLETE` (with a follow-up draft that is never sent) or `INVALID`. A second workflow starts the agent on an existing demo claim, always in MOCK mode. New reports are never analysed by the agent, and no paid API is called. Setup, rules, measured runs and limits: [extensions/n8n_intake/README.md](extensions/n8n_intake/README.md).
+
 ## Use of the Claude API
 
 - Messages API with a hand-written loop, streamed. No agent framework.
@@ -303,5 +308,6 @@ No chain of thought is invented. The real tool calls and results show what the a
 - [PROJECT_STATE.md](PROJECT_STATE.md): current state and measured results (German)
 - [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md): approved plan and implementation notes (German)
 - [docs/BACKLOG.md](docs/BACKLOG.md): postponed on purpose (DE/EN)
+- [extensions/n8n_intake/README.md](extensions/n8n_intake/README.md): the n8n intake extension
 - [reports/evaluation_report.md](reports/evaluation_report.md): evaluation report (DE/EN)
 - [CLAUDE.md](CLAUDE.md): rules for Claude Code in this repository

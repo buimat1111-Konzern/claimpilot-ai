@@ -1,0 +1,236 @@
+{
+  "name": "ClaimPilot - MOCK Demo",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        0
+      ],
+      "id": "0ff81abf-06d0-40bf-9511-78eca5bc3820",
+      "name": "Start (manuell)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "18cec4e2-4101-4c11-8bb5-47c1963d663a",
+              "name": "claim_id",
+              "value": "CLM-2026-001",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -224,
+        0
+      ],
+      "id": "eb34887d-dbec-496b-8fad-6b9fbc6706fb",
+      "name": "Demo-Fall wählen"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/demo/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7e116385-3831-4797-962d-94d9d667c0c7",
+      "name": "ClaimPilot MOCK-Lauf",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "d69829ec-238a-4a4c-a215-8fe6da177f5d",
+              "leftValue": "={{ $json.run_status }}",
+              "rightValue": "COMPLETED",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        224,
+        -96
+      ],
+      "id": "4d9bb5b2-62a3-4b3b-885e-ce8cd71451ed",
+      "name": "Lauf regulär beendet?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "911e6206-ed94-42ed-b160-e79f63a711e8",
+              "name": "hinweis",
+              "value": "Bestehender synthetischer Demo-Fall im MOCK-Modus, keine neue Meldung. Empfehlung, keine Entscheidung: Ein Mensch prüft sie im Dashboard. Nichts gezahlt, nichts versendet.",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        -192
+      ],
+      "id": "3baa5530-dedf-43fc-99b6-71332dce9aad",
+      "name": "Ergebnis: Vorlage zur Prüfung"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4b1c0d8e-6950-4cd9-b5ec-1f8a01356b17",
+              "name": "hinweis",
+              "value": "Lauf nicht regulär beendet (siehe run_status und escalation_reason). Fall manuell bearbeiten, Audit-Trail prüfen.",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "de5a3046-6412-43df-ba73-177254953591",
+      "name": "Ergebnis: eskaliert"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "57714b0e-31cf-4277-ac92-f1b592ec5dc3",
+              "name": "fehler",
+              "type": "string",
+              "value": "Kein Ergebnis von ClaimPilot: Adapter nicht erreichbar oder Anfrage abgelehnt."
+            },
+            {
+              "id": "66a6df04-1b45-49da-a21a-bad3482ad5fe",
+              "name": "detail",
+              "type": "string",
+              "value": "={{ $json.error?.message ?? '' }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        144
+      ],
+      "id": "88cdbbea-af1c-45bf-a922-c943b55e8df5",
+      "name": "Technischer Fehler"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Start (manuell)": {
+      "main": [
+        [
+          {
+            "node": "Demo-Fall wählen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Demo-Fall wählen": {
+      "main": [
+        [
+          {
+            "node": "ClaimPilot MOCK-Lauf",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ClaimPilot MOCK-Lauf": {
+      "main": [
+        [
+          {
+            "node": "Lauf regulär beendet?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Technischer Fehler",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lauf regulär beendet?": {
+      "main": [
+        [
+          {
+            "node": "Ergebnis: Vorlage zur Prüfung",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ergebnis: eskaliert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}

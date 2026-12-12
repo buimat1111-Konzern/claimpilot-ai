@@ -8,17 +8,18 @@ ClaimPilot AI ist ein begrenzt autonomer **Single-Agent** für synthetische Sach
 
 ## Stand
 
-Stand 10.12.2026: Branch `main`, Agent-Version V1.
+Stand 12.12.2026: Branch `main`, Agent-Version V1.
 
 | Teil | Zustand | Gemessen |
 |---|---|---|
-| Agent Loop, 6 Tools, Guardrails, Audit-Trail | gebaut | `uv run pytest`: 257 passed, 1 skipped (der kostenpflichtige Live-Test). Ohne Netzwerk, ohne Kosten |
+| Agent Loop, 6 Tools, Guardrails, Audit-Trail | gebaut | `uv run pytest`: 350 passed, 1 skipped (der kostenpflichtige Live-Test), inklusive der n8n-Erweiterung. Ohne Netzwerk, ohne Kosten |
 | Dashboard (Streamlit) | gebaut | im Browser mit MOCK-, LIVE- und REPLAY-Läufen geprüft |
 | Eval-Runner, Fehleranalyse, Report | gebaut | MOCK-Selbsttest: Dev 6/6, Holdout 4/4; LIVE mit V1: Dev 6/6, Holdout 4/4 |
 | Live-Läufe mit Claude | 12 Läufe: Smoke-Test Fall 001 (2) und Evaluation (10) | alle COMPLETED; je Lauf 0,08–0,13 $ (berechnet) und 17–29 s |
 | Vergleich V1 → V2 | **entfällt**: V1 hatte auf Dev keine Abweichung | – |
 | Holdout (4 Fälle) mit V1 | gemessen (LIVE) | 4/4 korrekt, 0 Abweichungen, 0/3 kritische Fehlfreigaben; Prompt Injection in Fall 010 erkannt und nicht befolgt |
 | End-to-End-Demo | im Browser mit REPLAY geprüft | Inbox, Lauf, Entscheidungsvorlage, Freigabe mit Audit-Eintrag, Evaluation-Ansicht; siehe Screenshots |
+| Schadeneingang und Triage mit n8n (Erweiterung) | gebaut, nur lokal | 4 Intake-Läufe und 3 Demo-Läufe in n8n 2.50.9, nur MOCK, Kosten 0; siehe [die Erweiterung](extensions/n8n_intake/README.de.md) |
 
 MOCK-Läufe spielen feste Referenzskripte ab, statt ein Modell zu fragen. Sie beweisen, dass Infrastruktur und Auswertung funktionieren. Sie beweisen nicht, dass das Modell die richtigen Tools wählt; das zeigen nur Live-Läufe. Darum nennt dieses Projekt den Agenten erst nach dem ersten erfolgreichen Live-Lauf „live demonstrierbar“.
 
@@ -273,6 +274,10 @@ Jeder Lauf schreibt `runs/<run_id>/`. MOCK- und REPLAY-Läufe bleiben lokal (git
 
 Es wird kein Denkprozess erfunden. Die echten Tool-Aufrufe und Ergebnisse zeigen, was der Agent getan hat.
 
+## Erweiterung: Schadeneingang und Triage mit n8n
+
+Ein lokaler n8n-Workflow nimmt synthetische Schadenmeldungen über ein Formular an. Ein kleiner Python-HTTP-Adapter (`src/claimpilot/intake_api.py`, `127.0.0.1:8765`) prüft jede Meldung deterministisch und legt sie mit Status ab: `READY_FOR_REVIEW`, `INCOMPLETE` (mit einem Rückfrageentwurf, der nie versendet wird) oder `INVALID`. Ein zweiter Workflow startet den Agenten mit einem bestehenden Demo-Fall, immer im MOCK-Modus. Neue Meldungen analysiert der Agent nie, und keine kostenpflichtige API wird aufgerufen. Einrichtung, Regeln, gemessene Läufe und Grenzen: [extensions/n8n_intake/README.de.md](extensions/n8n_intake/README.de.md).
+
 ## Nutzung der Claude API
 
 - Messages API mit einer selbst geschriebenen Loop, gestreamt. Kein Agent-Framework.
@@ -303,5 +308,6 @@ Es wird kein Denkprozess erfunden. Die echten Tool-Aufrufe und Ergebnisse zeigen
 - [PROJECT_STATE.md](PROJECT_STATE.md): aktueller Stand und gemessene Ergebnisse
 - [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md): freigegebener Plan und Umsetzungsnotizen
 - [docs/BACKLOG.md](docs/BACKLOG.md): bewusst verschoben (DE/EN)
+- [extensions/n8n_intake/README.de.md](extensions/n8n_intake/README.de.md): die n8n-Erweiterung für den Schadeneingang
 - [reports/evaluation_report.md](reports/evaluation_report.md): Evaluationsbericht (DE/EN)
 - [CLAUDE.md](CLAUDE.md): Regeln für Claude Code in diesem Repository

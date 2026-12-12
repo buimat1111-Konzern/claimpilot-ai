@@ -18,6 +18,8 @@ dist/
 runs/*
 !runs/.gitkeep
 !runs/*-live-*/
+# Intake records from the n8n extension: synthetic, local only
+intake/
 
 # Local Claude Code settings
 .claude/settings.local.json
