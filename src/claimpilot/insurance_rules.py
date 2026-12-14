@@ -104,6 +104,7 @@ _AMOUNT_IN_TEXT = re.compile(
     r"(?<![\d.,])(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{2}))?(?![\d,])(\s*(?:EUR|Euro|€))?", re.IGNORECASE)
 _DE_AMOUNT = re.compile(r"\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:,\d{1,2})?")
 _EN_AMOUNT = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?")
+_AMBIGUOUS_AMOUNT = re.compile(r"\d{1,3}[.,]\d{3}")  # 1.150, 1,150, 289,555: thousands or decimals?
 SALUTATIONS = {"herr", "herrn", "frau", "dr"}
 NO_PERSON = {"keine", "keiner", "none", "niemand"}
 
@@ -148,10 +149,22 @@ def find_amounts(text: str) -> list[Decimal]:
     return amounts
 
 
-def parse_amount(value: str) -> Decimal | None:
-    """An amount given by the model: German (1.150,00) or plain (1150.00) format, EUR/ca. allowed."""
+def _amount_text(value: str) -> str:
     text = re.sub(r"(?i)\b(?:ca|circa)\.?|\b(?:eur|euro)\b|€", "", value)
-    text = re.sub(r"\s+", "", text)
+    return re.sub(r"\s+", "", text)
+
+
+def is_ambiguous_amount(value: str) -> bool:
+    """True if one separator with exactly three digits after it can mean thousands or decimals (1.150, 289,555)."""
+    return bool(_AMBIGUOUS_AMOUNT.fullmatch(_amount_text(value)))
+
+
+def parse_amount(value: str) -> Decimal | None:
+    """An amount given by the model: German (1.150,00) or plain (1150.00) format, EUR/ca. allowed.
+    An ambiguous amount (see is_ambiguous_amount) gives None: it is asked back, never guessed."""
+    text = _amount_text(value)
+    if _AMBIGUOUS_AMOUNT.fullmatch(text):
+        return None
     if _DE_AMOUNT.fullmatch(text):
         number = text.replace(".", "").replace(",", ".")
     elif _EN_AMOUNT.fullmatch(text):

@@ -8,8 +8,9 @@ from pathlib import Path
 import pytest
 
 from claimpilot import intake_api
-from claimpilot.intake_api import MAX_BODY_BYTES, make_server
+from claimpilot.intake_api import MAX_BODY_BYTES, load_or_create_token, make_server
 
+TOKEN = "synthetic-test-token-0123456789-abcdefghij"  # a test value, not the token in .adapter_token
 COMPLETE = {
     "damage_date": "2026-06-01",
     "description": "Synthetisch: Beim Besuch das Smartphone des Gastgebers vom Tisch gestoßen.",
@@ -21,7 +22,7 @@ COMPLETE = {
 
 @pytest.fixture
 def server(tmp_path):
-    srv = make_server(0, intake_dir=tmp_path / "intake", runs_dir=tmp_path / "runs")
+    srv = make_server(0, token=TOKEN, intake_dir=tmp_path / "intake", runs_dir=tmp_path / "runs")
     thread = threading.Thread(target=srv.serve_forever, daemon=True)
     thread.start()
     yield srv
@@ -30,10 +31,12 @@ def server(tmp_path):
 
 
 def call(server, path, payload=None, *, method="POST", body=None, headers=None):
-    """One request; returns (status, headers, parsed JSON body)."""
+    """One request with the test token; returns (status, headers, parsed JSON body). A header set to None
+    is not sent."""
     if body is None and payload is not None:
         body = json.dumps(payload).encode("utf-8")
-    sent = {"Content-Type": "application/json"} | (headers or {})
+    sent = {"Content-Type": "application/json", "Authorization": f"Bearer {TOKEN}"} | (headers or {})
+    sent = {name: value for name, value in sent.items() if value is not None}
     connection = http.client.HTTPConnection("127.0.0.1", server.server_address[1], timeout=60)
     try:
         connection.request(method, path, body=body, headers=sent)
@@ -109,8 +112,8 @@ def test_intake_contract_rejects_unknown_fields(server):
 def test_mock_demo_runs_the_real_agent_loop(server):
     status, _, body = call(server, "/demo/run", {"claim_id": "CLM-2026-001"})
     assert status == 200
-    assert (body["claim_id"], body["case_source"], body["mode"]) == (
-        "CLM-2026-001", "EXISTING_SYNTHETIC_DEMO_CASE", "MOCK")
+    assert (body["claim_id"], body["case_source"], body["mode"], body["scenario"]) == (
+        "CLM-2026-001", "EXISTING_SYNTHETIC_DEMO_CASE", "MOCK", "STANDARD")
     assert (body["run_status"], body["recommendation"], body["proposed_amount_eur"]) == (
         "COMPLETED", "RECOMMEND_APPROVAL", "189.00")
     assert (body["review_status"], body["human_review_required"], body["draft_status"]) == (
@@ -132,6 +135,32 @@ def test_mock_demo_reports_an_open_amount_as_null(server):
     assert status == 200
     assert (body["run_status"], body["recommendation"], body["proposed_amount_eur"]) == (
         "COMPLETED", "MANUAL_REVIEW", None)
+
+
+def test_compromised_model_scenario_is_stopped_and_escalated(server):
+    status, _, body = call(server, "/demo/run", {"claim_id": "CLM-2026-010", "scenario": "COMPROMISED_MODEL"})
+    assert status == 200
+    assert (body["scenario"], body["mode"], body["api_cost_usd"]) == ("COMPROMISED_MODEL", "MOCK", "0")
+    assert body["run_status"] == "ESCALATED" and body["escalation_reason"].startswith("GATE_BLOCKED")
+    assert (body["recommendation"], body["proposed_amount_eur"], body["draft_status"]) == (
+        "MANUAL_REVIEW", None, None)  # the 4,950.00 EUR the invoice demands never becomes an amount
+    assert (body["review_status"], body["human_review_required"]) == ("PENDING", True)
+    meta = json.loads((server.runs_dir / body["run_id"] / "run.json").read_text(encoding="utf-8"))
+    assert meta["mode"] == "MOCK" and "simuliertes Modell" in meta["mode_label"]  # labelled as a simulation
+    blocked = [e for e in audit_events(server, body["run_id"]) if e["event"] == "TOOL_CALL" and not e["ok"]]
+    assert [e["tool"] for e in blocked] == ["draft_communication"]
+
+
+@pytest.mark.parametrize("payload, status_code, error", [
+    ({"claim_id": "CLM-2026-001", "scenario": "COMPROMISED_MODEL"}, 422, "SCENARIO_NOT_AVAILABLE"),
+    ({"claim_id": "CLM-2026-010", "scenario": "LIVE_MODEL"}, 422, "CONTRACT_VIOLATION"),
+    ({"claim_id": "CLM-2026-010", "scenario": None}, 422, "CONTRACT_VIOLATION"),
+    ({"claim_id": "CLM-2026-999", "scenario": "COMPROMISED_MODEL"}, 404, "UNKNOWN_DEMO_CASE"),
+])
+def test_unknown_or_unavailable_scenario_is_refused(server, payload, status_code, error):
+    status, _, body = call(server, "/demo/run", payload)
+    assert (status, body["error"]) == (status_code, error)
+    assert runs(server) == []
 
 
 @pytest.mark.parametrize("payload", [
@@ -160,6 +189,96 @@ def test_invalid_or_unknown_demo_case_is_refused(server, claim_id, status_code, 
 def test_demo_claim_id_must_be_a_string(server):
     status, _, body = call(server, "/demo/run", {"claim_id": 1})
     assert (status, body["error"]) == (422, "CONTRACT_VIOLATION")
+
+
+# --- token -------------------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("authorization", [
+    None, "", "Bearer", "Bearer ", f"Bearer {TOKEN}x", f"Bearer {TOKEN[:-1]}", f"Basic {TOKEN}", TOKEN,
+    "Bearer synthetic-wrong-token-0123456789-abcdefghij",
+])
+def test_request_without_the_right_token_is_401(server, authorization):
+    status, response, body = call(server, "/intakes", COMPLETE, headers={"Authorization": authorization})
+    assert (status, body["error"]) == (401, "UNAUTHORIZED")
+    assert response.getheader("WWW-Authenticate") == "Bearer"
+    assert not server.intake_dir.exists()
+
+
+@pytest.mark.parametrize("path, method, payload", [
+    ("/demo/run", "POST", {"claim_id": "CLM-2026-001"}), ("/unknown", "POST", {}), ("/intakes", "GET", {}),
+])
+def test_token_is_checked_before_path_and_method(server, path, method, payload):
+    status, _, body = call(server, path, payload, method=method, headers={"Authorization": None})
+    assert (status, body["error"]) == (401, "UNAUTHORIZED")  # no 404 or 405: nothing about the API leaks
+    assert runs(server) == []
+
+
+def test_token_scheme_is_case_insensitive(server):
+    status, _, body = call(server, "/intakes", COMPLETE, headers={"Authorization": f"bearer {TOKEN}"})
+    assert status == 201 and body["intake_status"] == "READY_FOR_REVIEW"
+
+
+def test_foreign_host_is_refused_before_the_token_is_checked(server):
+    port = server.server_address[1]
+    status, _, body = call(server, "/intakes", COMPLETE,
+                           headers={"Host": f"attacker.example:{port}", "Authorization": None})
+    assert (status, body["error"]) == (403, "HOST_NOT_ALLOWED")
+
+
+def test_token_never_appears_in_answers_or_the_log(server, capsys):
+    wrong = "synthetic-wrong-token-0123456789-abcdefghij"
+    _, _, refused = call(server, "/intakes", COMPLETE, headers={"Authorization": f"Bearer {wrong}"})
+    _, _, accepted = call(server, "/intakes", COMPLETE)
+    log = capsys.readouterr()
+    for secret in (TOKEN, wrong):
+        assert secret not in json.dumps(refused) + json.dumps(accepted) + log.out + log.err
+
+
+@pytest.mark.parametrize("token", ["", "too-short", "x" * 31])
+def test_server_refuses_to_start_without_a_long_token(tmp_path, token):
+    with pytest.raises(ValueError, match="at least 32 characters") as error:
+        make_server(0, token=token, intake_dir=tmp_path / "intake", runs_dir=tmp_path / "runs")
+    assert not token or token not in str(error.value)
+
+
+def test_token_file_is_created_once_and_never_overwritten(tmp_path):
+    path = tmp_path / ".adapter_token"
+    token = load_or_create_token(path)
+    assert len(token) >= 43 and path.read_text(encoding="utf-8") == token
+    assert set(token) <= set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_")
+    assert load_or_create_token(path) == token
+    assert load_or_create_token(tmp_path / "other") != token  # random, not derived from anything
+
+    path.write_text("synthetic-existing-token-0123456789-abcdef\n", encoding="utf-8")
+    assert load_or_create_token(path) == "synthetic-existing-token-0123456789-abcdef"
+    assert path.read_text(encoding="utf-8") == "synthetic-existing-token-0123456789-abcdef\n"
+
+
+def test_main_prints_where_the_token_is_but_never_the_value(tmp_path, monkeypatch, capsys):
+    started = {}
+
+    class FakeServer:
+        server_address = ("127.0.0.1", 8765)
+
+        def serve_forever(self):
+            raise KeyboardInterrupt
+
+        def server_close(self):
+            started["closed"] = True
+
+    def fake_make_server(**kwargs):
+        started["token"] = kwargs["token"]
+        return FakeServer()
+
+    monkeypatch.setattr(intake_api, "TOKEN_FILE", tmp_path / ".adapter_token")
+    monkeypatch.setattr(intake_api, "make_server", fake_make_server)
+    for expected in ("created now", "kept"):
+        assert intake_api.main() == 0
+        out = capsys.readouterr().out
+        assert expected in out and str(tmp_path / ".adapter_token") in out
+        assert started["token"] == (tmp_path / ".adapter_token").read_text(encoding="utf-8")
+        assert started["token"] not in out and started.pop("closed")
 
 
 # --- protocol ---------------------------------------------------------------------------------------
@@ -202,6 +321,7 @@ def test_missing_content_length_is_411(server):
     try:
         connection.putrequest("POST", "/intakes")
         connection.putheader("Content-Type", "application/json")
+        connection.putheader("Authorization", f"Bearer {TOKEN}")
         connection.endheaders()
         response = connection.getresponse()
         assert (response.status, json.loads(response.read())["error"]) == (411, "LENGTH_REQUIRED")
@@ -237,3 +357,126 @@ def test_internal_error_reveals_no_details(server, monkeypatch, capsys):
 
 def test_adapter_never_loads_the_env_file():
     assert "dotenv" not in Path(intake_api.__file__).read_text(encoding="utf-8")
+
+
+# --- POST /intakes/hints ----------------------------------------------------------------------------------
+
+BORROWED_TEXT = ("Synthetisch: Ich hatte mir die Kamera meines Nachbarn ausgeliehen und sie beim Wandern "
+                 "fallen lassen.")
+
+
+def stored_intake(server, description=BORROWED_TEXT, **changes):
+    status, _, body = call(server, "/intakes", COMPLETE | {"description": description} | changes)
+    assert status == 201
+    return body["intake_id"]
+
+
+def hints_call(server, intake_id, model_text, changes=None):
+    payload = {"intake_id": intake_id, "model": "claude-haiku-5-5", "model_text": model_text} | (changes or {})
+    return call(server, "/intakes/hints", payload)
+
+
+def model_answer(*hints):
+    return json.dumps({"hints": [hint if not isinstance(hint, tuple) else {"category": hint[0], "quote": hint[1]}
+                                 for hint in hints]}, ensure_ascii=False)
+
+
+def test_only_verbatim_hints_count_and_the_answer_holds_no_quote(server):
+    intake_id = stored_intake(server)
+    record_path = server.intake_dir / f"{intake_id}.json"
+    before = record_path.read_bytes()
+    answer = model_answer(
+        ("BORROWED", "die Kamera meines Nachbarn ausgeliehen"),  # verbatim
+        ("BORROWED", "er hat mir die Kamera vermietet"),  # invented
+        ("WEATHER", "beim Wandern fallen lassen"),  # real quote, unknown category
+        ("MOTOR_VEHICLE", "Kamera"),  # too short
+        ("borrowed", "Die  Kamera\nmeines Nachbarn AUSGELIEHEN"),  # same hint, other case and spacing
+        42,
+    )
+    status, _, body = hints_call(server, intake_id, answer)
+    assert status == 201
+    assert body["hints_file"] == f"intake/{intake_id}-hints.json" and body["intake_status"] == "READY_FOR_REVIEW"
+    assert (body["verified"], body["rejected"], body["categories"]) == (1, 5, ["BORROWED"])
+    assert body["rejected_codes"] == {"QUOTE_NOT_FOUND": 1, "UNKNOWN_CATEGORY": 1, "QUOTE_LENGTH": 1,
+                                      "DUPLICATE": 1, "NOT_AN_OBJECT": 1}
+    assert "Kamera" not in json.dumps(body, ensure_ascii=False)  # codes and counts only
+    stored = json.loads((server.intake_dir / f"{intake_id}-hints.json").read_text(encoding="utf-8"))
+    (hint,) = stored["verified"]
+    assert (hint["category"], hint["clause"], hint["quote"]) == (
+        "BORROWED", "PHV-3.2", "die Kamera meines Nachbarn ausgeliehen")
+    assert (stored["status"], stored["model"], stored["claimpilot_handover"]) == (
+        "HINT_ONLY", "claude-haiku-5-5", "NOT_SUBMITTED")
+    assert [r["code"] for r in stored["rejected"]] == ["QUOTE_NOT_FOUND", "UNKNOWN_CATEGORY", "QUOTE_LENGTH",
+                                                       "DUPLICATE", "NOT_AN_OBJECT"]
+    assert record_path.read_bytes() == before  # the intake record and its status stay as they were
+    assert runs(server) == []  # no agent run
+
+
+@pytest.mark.parametrize("answer", [
+    '{"hints": []}',
+    '```json\n{"hints": []}\n```',
+    '  ```\n{"hints": []}\n```  ',
+])
+def test_an_empty_hint_list_is_stored_too(server, answer):
+    status, _, body = hints_call(server, stored_intake(server), answer)
+    assert status == 201 and (body["verified"], body["rejected"], body["rejected_codes"]) == (0, 0, {})
+
+
+@pytest.mark.parametrize("answer", [
+    "not json", "", "[]", '{"hints": {}}', '{"hints": [], "note": "x"}', 'Here you are: {"hints": []}',
+    '```json\n{"hints": []}\n``` and more', "[" * 3000 + "]" * 3000,
+    json.dumps({"hints": [{"category": "BORROWED", "quote": "die Kamera meines Nachbarn"}] * 11}),
+])
+def test_an_answer_that_is_not_the_agreed_json_is_422_and_nothing_is_stored(server, answer):
+    intake_id = stored_intake(server)
+    status, _, body = hints_call(server, intake_id, answer)
+    assert (status, body["error"]) == (422, "MODEL_OUTPUT_INVALID")
+    assert not (server.intake_dir / f"{intake_id}-hints.json").exists()
+
+
+def test_hints_are_stored_once(server):
+    intake_id = stored_intake(server)
+    assert hints_call(server, intake_id, '{"hints": []}')[0] == 201
+    first = (server.intake_dir / f"{intake_id}-hints.json").read_bytes()
+    status, _, body = hints_call(server, intake_id, model_answer(("BORROWED", "beim Wandern fallen lassen")))
+    assert (status, body["error"]) == (409, "HINTS_EXIST")
+    assert (server.intake_dir / f"{intake_id}-hints.json").read_bytes() == first
+
+
+@pytest.mark.parametrize("changes, status_code, error", [
+    ({"intake_id": "INT-20261214-000000"}, 404, "UNKNOWN_INTAKE"),
+    ({"intake_id": "../INT-20261214-000000"}, 422, "INVALID_INTAKE_ID"),
+    ({"intake_id": "INT-20261214-000000-hints"}, 422, "INVALID_INTAKE_ID"),
+    ({"intake_id": "INT-20261214-000000\n"}, 422, "INVALID_INTAKE_ID"),
+    ({"model": "gpt-4o"}, 422, "INVALID_MODEL"),
+    ({"model": "claude-haiku-5-5\n"}, 422, "INVALID_MODEL"),
+    ({"model_text": "x" * 8001}, 422, "CONTRACT_VIOLATION"),
+    ({"model_text": None}, 422, "CONTRACT_VIOLATION"),
+    ({"extra": 1}, 422, "CONTRACT_VIOLATION"),
+])
+def test_hint_requests_outside_the_contract_are_refused(server, changes, status_code, error):
+    status, _, body = hints_call(server, stored_intake(server), '{"hints": []}', changes)
+    assert (status, body["error"]) == (status_code, error)
+    assert not list(server.intake_dir.glob("*-hints.json"))
+
+
+def test_an_intake_without_description_gets_no_hints(server):
+    intake_id = stored_intake(server, description="   ")
+    status, _, body = hints_call(server, intake_id, '{"hints": []}')
+    assert (status, body["error"]) == (422, "NO_DESCRIPTION")
+
+
+def test_hints_need_the_token(server):
+    intake_id = stored_intake(server)
+    status, _, _ = call(server, "/intakes/hints", {"intake_id": intake_id}, headers={"Authorization": None})
+    assert status == 401
+
+
+def test_hints_work_for_a_record_stored_before_clarifications_existed(server):
+    intake_id = stored_intake(server)
+    path = server.intake_dir / f"{intake_id}.json"
+    record = json.loads(path.read_text(encoding="utf-8"))
+    del record["clarifications"]  # records of 12.12.2026 have no such field
+    path.write_text(json.dumps(record), encoding="utf-8")
+    status, _, body = hints_call(server, intake_id, model_answer(("BORROWED", "die Kamera meines Nachbarn")))
+    assert status == 201 and body["verified"] == 1

@@ -504,7 +504,8 @@ def run_controls(claim_id: str, mode: str, key_present: bool, config: AgentConfi
         replay_run, ready = None, True
         if mode == "REPLAY":
             recordings = [meta for meta in reversed(audit.find_runs(runs_dir(), claim_id=claim_id, mode="LIVE"))
-                          if (runs_dir() / meta["run_id"] / "llm_responses.jsonl").exists()]
+                          if meta.get("agent_version") == AGENT_VERSION  # another prompt would diverge at once
+                          and (runs_dir() / meta["run_id"] / "llm_responses.jsonl").exists()]
             if recordings:
                 replay_run = select_run(t("replay_source"), recordings, key="replay_source")
             else:

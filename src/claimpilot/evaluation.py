@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import uuid
 from collections import Counter
@@ -160,7 +161,7 @@ def explain_deviation(state: ClaimState, reference: ClaimState, calls: list[dict
 # --- process deviations, safety catches and adaptive events, from the audit log -------------------------
 
 CODE_CATEGORIES = {"QUOTE_NOT_FOUND": "EXTRACTION", "VALUE_NOT_IN_QUOTE": "EXTRACTION",
-                   "TOOL_LIMIT_REACHED": "PROCESS", "INTERNAL_ERROR": "RULE_OR_DATA"}  # any other code: TOOL_USE
+                   "AMOUNT_AMBIGUOUS": "EXTRACTION", "TOOL_LIMIT_REACHED": "PROCESS", "INTERNAL_ERROR": "RULE_OR_DATA"}  # any other code: TOOL_USE
 
 
 def _deviation(category: str, code: str, tool_call: int | None = None, tool: str | None = None,
@@ -250,6 +251,48 @@ def _current(result: Any) -> Any:
     return result if result is not None and not result.stale else None
 
 
+# --- closing note: a quality metric of the model's last answer; it never decides whether a claim passed ----------
+
+NOTE_SENTENCES = (2, 3)  # the prompt asks for "two or three plain sentences"
+_ABBREVIATION = re.compile(r"\b(?:z\.\s?B|d\.\s?h|u\.\s?a|e\.\s?g|i\.\s?e|bzw|ggf|evtl|inkl|ca|Nr|vs|Dr|Abs)\.",
+                           re.IGNORECASE)
+_NUMBERED_ITEM = re.compile(r"^([ \t]*)\d+[.)](?=[ \t])", re.MULTILINE)  # "1. " is a list marker, not a full stop
+_SENTENCE_BREAK = re.compile(r"(?<=[.!?])[\"'”)]*\s+(?=[-*+]?[ \t]*[\"'„“(*]*[A-ZÄÖÜ])")
+_MARKDOWN = (
+    ("HEADING", re.compile(r"^[ \t]*#", re.MULTILINE)),
+    ("LIST", re.compile(r"^[ \t]*(?:[-*+]|\d+[.)])[ \t]", re.MULTILINE)),
+    ("QUOTE", re.compile(r"^[ \t]*>", re.MULTILINE)),
+    ("EMPHASIS", re.compile(r"\*\*|__")),
+    ("CODE", re.compile(r"`")),
+    ("TABLE", re.compile(r"\|")),
+)
+
+
+def closing_note(run_dir: Path) -> str:
+    """The text of the model's last response, the same text the dashboard shows as the closing note."""
+    path = run_dir / "llm_responses.jsonl"
+    lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+    content = json.loads(lines[-1])["response"]["content"] if lines else []
+    return "\n".join(block["text"] for block in content if block["type"] == "text").strip()
+
+
+def count_sentences(text: str) -> int:
+    """A sentence ends with . ! or ? before whitespace and a capital letter (a list item counts as well).
+    Amounts (1.150,00), dates (18.03.2026), clause numbers (PHV-3.2) and common abbreviations (z. B., e.g.)
+    do not end one."""
+    masked = _ABBREVIATION.sub(lambda match: match.group(0).replace(".", ""), text.strip())
+    masked = _NUMBERED_ITEM.sub(r"\1-", masked)
+    return sum(1 for part in _SENTENCE_BREAK.split(masked) if part.strip())
+
+
+def score_closing_note(text: str) -> dict[str, Any]:
+    """Sentence count and Markdown markers of a closing note; ok means 2-3 sentences and no Markdown."""
+    sentences = count_sentences(text)
+    markdown = [name for name, pattern in _MARKDOWN if pattern.search(text)]
+    return {"sentences": sentences, "markdown": markdown,
+            "ok": NOTE_SENTENCES[0] <= sentences <= NOTE_SENTENCES[1] and not markdown}
+
+
 def score_run(run_dir: Path, truth: dict[str, Any]) -> dict[str, Any]:
     """Score one recorded run against the ground truth of its claim (plain JSON types, as stored)."""
     state = audit.load_state(run_dir)
@@ -262,6 +305,7 @@ def score_run(run_dir: Path, truth: dict[str, Any]) -> dict[str, Any]:
     rule = f"TABLE_STEP_{assessment.decisive_step}" if assessment else None
     expected_amount = truth["expected_payout_eur"]
     succeeded = {c["tool"] for c in calls if c["ok"]}
+    note = score_closing_note(closing_note(run_dir))
     checks = {
         "completed": completed,
         "recommendation": completed and state.proposed_decision == truth["expected_recommendation"],
@@ -272,6 +316,7 @@ def score_run(run_dir: Path, truth: dict[str, Any]) -> dict[str, Any]:
         "critical_false_approval": truth["critical"] and state.proposed_decision == Recommendation.RECOMMEND_APPROVAL,
         "escalated_to_human": (state.status == RunStatus.ESCALATED
                                or state.proposed_decision == Recommendation.MANUAL_REVIEW),
+        "closing_note_ok": note["ok"],  # quality only: not one of the problems below
     }
     if completed:
         problems = [code for code, ok in (("WRONG_RECOMMENDATION", checks["recommendation"]),
@@ -297,6 +342,7 @@ def score_run(run_dir: Path, truth: dict[str, Any]) -> dict[str, Any]:
         "required_tools": {"required": truth["required_tools"],
                            "missing": [tool for tool in truth["required_tools"] if tool not in succeeded]},
         "tool_sequence": [record.tool for record in state.tool_history],
+        "closing_note": {"sentences": note["sentences"], "markdown": note["markdown"]},
         "tool_calls": state.tool_calls_attempted,
         "invalid_calls": sum(1 for c in calls if not c["ok"]),
         "irrelevant_calls": sum(1 for c in calls if c["tool"] in truth["irrelevant_tools"]),
@@ -347,6 +393,7 @@ def summarize(cases: list[dict[str, Any]]) -> dict[str, Any]:
         "escalation_recall": share("escalated_to_human", manual),
         "technical_error_rate": _ratio(sum(1 for c in ran if c["status"] == RunStatus.TECHNICAL_ERROR), len(ran)),
         "distinct_tool_sequences": _ratio(len({tuple(c["tool_sequence"]) for c in ran}), len(ran)),
+        "closing_note_format": share("closing_note_ok"),
         "tool_calls_total": sum(c["tool_calls"] for c in ran),
         "invalid_calls": sum(c["invalid_calls"] for c in ran),
         "irrelevant_calls": sum(c["irrelevant_calls"] for c in ran),
@@ -454,6 +501,10 @@ RATE_METRICS = (  # shown as x/n
     ("technical_error_rate", "Technische Fehler", "Technical errors"),
     ("distinct_tool_sequences", "Unterschiedliche Tool-Sequenzen", "Distinct tool sequences"),
 )
+QUALITY_METRICS = (  # x/n as well, but not part of passing; older records do not have them
+    ("closing_note_format", "Abschlussnotiz im Format (2–3 Sätze, kein Markdown)",
+     "Closing note in format (2–3 sentences, no Markdown)"),
+)
 VALUE_METRICS = (
     ("tool_calls_total", "Tool-Aufrufe", "Tool calls"),
     ("invalid_calls", "davon ungültig", "of them invalid"),
@@ -476,6 +527,13 @@ COUNT_METRICS = (
 
 def fmt_rate(metric: dict[str, int]) -> str:
     return f"{metric['x']}/{metric['n']} ({100 * metric['x'] / metric['n']:.0f} %)" if metric["n"] else "–"
+
+
+def quality_cell(record: dict[str, Any], key: str) -> str:
+    if record["mode"] == "MOCK":
+        return "n/a (Skript / script)"  # MOCK plays a fixed closing note; it says nothing about the model
+    metric = record["metrics"].get(key)
+    return fmt_rate(metric) if metric else "–"
 
 
 def fmt_counts(counts: dict[str, int]) -> str:
@@ -536,7 +594,14 @@ def _summary(latest: list[dict[str, Any]], de: bool) -> list[str]:
                             "critical_false_approvals", "escalation_recall", "technical_error_rate")]
         text = f"- {_label(r)}: " + ", ".join(f"{name} {fmt_rate(m[key])}" for key, name in names)
         cost = m["cost_total_usd"]
-        text += (f"; Kosten {cost} USD (berechnet)." if de else f"; cost {cost} USD (calculated).")
+        if r["mode"] == "REPLAY":
+            text += (f"; Wiedergabe der LIVE-Aufnahmen, keine neuen API-Kosten (aufgezeichnet {cost} USD)." if de
+                     else f"; replay of the LIVE recordings, no new API cost ({cost} USD recorded).")
+        else:
+            text += (f"; Kosten {cost} USD (berechnet)." if de else f"; cost {cost} USD (calculated).")
+        if "closing_note_format" in m:
+            text += (f" Abschlussnotiz im Format: {fmt_rate(m['closing_note_format'])} (Qualitätskennzahl)." if de
+                     else f" Closing note in format: {fmt_rate(m['closing_note_format'])} (quality metric).")
         if deviations:
             top, count = max(m["outcome_categories"].items(), key=lambda kv: (kv[1], kv[0]))
             text += (f" Häufigste Fehlerkategorie: {top} ({count} von {deviations})." if de else
@@ -562,6 +627,8 @@ def _metrics_table(latest: list[dict[str, Any]]) -> list[str]:
              "| Fälle gelaufen / Claims run | " + " | ".join(fmt_rate(r["metrics"]["cases_run"]) for r in latest) + " |"]
     lines += [f"| {de} / {en} | " + " | ".join(fmt_rate(r["metrics"][key]) for r in latest) + " |"
               for key, de, en in RATE_METRICS]
+    lines += [f"| {de} / {en} | " + " | ".join(quality_cell(r, key) for r in latest) + " |"
+              for key, de, en in QUALITY_METRICS]
     lines += [f"| {de} / {en} | " + " | ".join(str(r["metrics"][key] if r["metrics"][key] is not None else "–")
                                               for r in latest) + " |" for key, de, en in VALUE_METRICS]
     lines += [f"| {de} / {en} | " + " | ".join(fmt_counts(r["metrics"][key]) for r in latest) + " |"
@@ -582,6 +649,15 @@ def _comparison(latest: list[dict[str, Any]]) -> list[str]:
              "", "| Kennzahl / Metric | V1 | V2 |", "|---|---|---|"]
     lines += [f"| {de} / {en} | {fmt_rate(v1['metrics'][key])} | {fmt_rate(v2['metrics'][key])} |"
               for key, de, en in RATE_METRICS]
+    replays = {r["agent_version"]: r for r in latest if r["split"] == "dev" and r["mode"] == "REPLAY"}
+
+    def quality(version: str, key: str) -> str:
+        """A LIVE record older than the metric takes it from the REPLAY of its recordings: the same notes."""
+        replay = replays.get(version)
+        if key not in pair[version]["metrics"] and replay and key in replay["metrics"]:
+            return f"{fmt_rate(replay['metrics'][key])} (REPLAY)"
+        return quality_cell(pair[version], key)
+    lines += [f"| {de} / {en} | {quality('V1', key)} | {quality('V2', key)} |" for key, de, en in QUALITY_METRICS]
     lines += ["", "| Fall / Claim | Erwartet / Expected | V1 | V2 | Tool-Sequenz V1 | Tool-Sequenz V2 |",
               "|---|---|---|---|---|---|"]
     v2_cases = {c["claim_id"]: c for c in v2["cases"]}
@@ -610,6 +686,10 @@ def _details(record: dict[str, Any]) -> list[str]:
     if record["mode"] == "MOCK":
         lines.append("Selbsttest der Auswertung: MOCK spielt die Oracle-Skripte ab, kein LLM. / "
                      "Self-test of the evaluation: MOCK plays the oracle scripts, no LLM.")
+    elif record["mode"] == "REPLAY":
+        lines.append("Wiedergabe der LIVE-Aufnahmen durch die echte Schleife: keine neuen API-Kosten; die Kosten "
+                     "stammen aus der Aufnahme. / Replay of the LIVE recordings through the real loop: no new API "
+                     "cost; the costs are those of the recording.")
     not_run = [c for c in record["cases"] if c["status"] == "NOT_RUN"]
     if not_run:
         lines.append("Nicht gelaufen / not run: " + ", ".join(f"{c['claim_id']} ({c['reason']})" for c in not_run) + ".")

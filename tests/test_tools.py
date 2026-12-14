@@ -142,6 +142,16 @@ def test_unverifiable_line_item_makes_invoice_unverified():
     assert state.invoice_result.status == InvoiceStatus.UNVERIFIED
 
 
+def test_ambiguous_amount_is_rejected_with_its_own_code():
+    state, ctx, _ = read("CLM-2026-001", ["D1", "D2", "D3", "D4"])
+    args = step(oracle_steps("CLM-2026-001"), "validate_invoice")["input"]
+    args["line_items"][0]["amount"] = "219,000"  # thousands or decimals? without the check: 219000.00
+    outcome = execute_tool("validate_invoice", args, state, ctx)
+    assert outcome.error_codes == ["AMOUNT_AMBIGUOUS"]
+    assert "with cents" in outcome.text
+    assert state.invoice_result.status == InvoiceStatus.UNVERIFIED
+
+
 def test_purchase_receipt_is_not_an_invoice():
     state, ctx, _ = read("CLM-2026-001", ["D1", "D2", "D3", "D4"])
     args = step(oracle_steps("CLM-2026-001"), "validate_invoice")["input"] | {"doc_id": "D3"}

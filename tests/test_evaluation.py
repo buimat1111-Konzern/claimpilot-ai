@@ -8,7 +8,7 @@ from helpers import GROUND_TRUTH, oracle_steps, step
 
 from claimpilot import evaluation
 from claimpilot import insurance_rules as rules
-from claimpilot.agent import AgentConfig, run_agent
+from claimpilot.agent import AGENT_VERSION, AgentConfig, run_agent
 from claimpilot.guardrails import Limits
 from claimpilot.llm import LLMError, MockLLM, text_block, tool_block, turn
 from claimpilot.state import Msg, Recommendation
@@ -248,7 +248,7 @@ def test_report_says_that_no_live_evaluation_exists_yet(tmp_path):
     text = evaluation.write_report(evaluation.load_records(evals), tmp_path / "report.md",
                                    tmp_path / "rca.md").read_text(encoding="utf-8")
     assert "Noch keine Live-Evaluation des Agenten." in text and "No live evaluation of the agent yet." in text
-    assert "Selbsttest holdout · MOCK · V1: 4/4 (100 %) Empfehlungen korrekt, 0 Abweichungen." in text
+    assert f"Selbsttest holdout · MOCK · {AGENT_VERSION}: 4/4 (100 %) Empfehlungen korrekt, 0 Abweichungen." in text
     assert "Kein Vergleich" in text and "Noch keine RCA. / No RCA yet." in text
 
 
@@ -269,3 +269,90 @@ def test_text_from_documents_is_inline_code_in_the_report():
     assert evaluation.md_code("a|b`c\n**d**") == "`a¦b'c **d**`"
     assert evaluation.md_code(["OWNER", "BORROWED"]) == "`OWNER, BORROWED`"
     assert evaluation.md_code(None) == evaluation.md_code([]) == "–"
+
+
+# --- closing note (quality metric, not part of passing) ----------------------------------------------------
+
+
+@pytest.mark.parametrize("text, sentences", [
+    ("The assessment recommends approval with 1.150,00 EUR. The reviewer should check D2.", 2),
+    ("Damage on 18.03.2026, invoice 4.950,00 EUR (PHV-3.2). Check it. Then release it.", 3),
+    ("Bitte z. B. die Rechnung prüfen, d. h. die Summe. Danach freigeben.", 2),
+    ("Check the invoice, e.g. the total. Then approve it.", 2),
+    ("Is it covered? Yes! The reviewer decides.", 3),
+    ('He wrote "Pay now." Then he left.', 2),
+    ("First paragraph.\n\nSecond paragraph here. Third one.", 3),
+    ("Two findings.\n\n- **Liability:** confirmed. She admits it.\n- Invoice: valid.\n1. Next step.", 5),
+    ("One sentence without a final stop", 1),
+    ("", 0),
+])
+def test_sentences_are_counted_without_amounts_dates_and_abbreviations(text, sentences):
+    assert evaluation.count_sentences(text) == sentences
+
+
+@pytest.mark.parametrize("text, markdown", [
+    ("The assessment returned **MANUAL_REVIEW**. Check D2.", ["EMPHASIS"]),
+    ("Two findings. The reviewer checks them:\n- Liability: confirmed.\n- Invoice: valid.", ["LIST"]),
+    ("Two findings. The reviewer checks them:\n1. Liability.\n2. Invoice.", ["LIST"]),
+    ("# Result\nApproval. Check the invoice.", ["HEADING"]),
+    ("The invoice `D2` adds up. Check it.", ["CODE"]),
+    ("| Item | EUR |\n| Lamp | 149,90 |", ["TABLE"]),
+    ("> Approve. Check it.", ["QUOTE"]),
+    ("RECOMMEND_APPROVAL with open item MISSING_DOC:RECHNUNG. Check D2 - the total - first.", []),
+])
+def test_markdown_in_a_closing_note_is_named(text, markdown):
+    assert evaluation.score_closing_note(text)["markdown"] == markdown
+
+
+@pytest.mark.parametrize("text, ok", [
+    ("Approval with 189,00 EUR. The reviewer should check the invoice first.", True),
+    ("Approval. The invoice adds up. The reviewer should check D2 first.", True),
+    ("Approval.", False),
+    ("Approval. The invoice adds up. Coverage is fine. The reviewer should check D2 first.", False),
+    ("Approval with **189,00 EUR**. The reviewer should check the invoice first.", False),
+])
+def test_closing_note_is_ok_with_two_or_three_plain_sentences(text, ok):
+    assert evaluation.score_closing_note(text)["ok"] is ok
+
+
+def test_closing_note_is_scored_but_never_decides_whether_a_claim_passed(tmp_path):
+    steps = oracle_steps("CLM-2026-001")
+    plain = score(tmp_path, "CLM-2026-001", tool_turns(steps) + [
+        turn(text_block("Approval with 189,00 EUR. The reviewer should check the invoice first."))])
+    listed = score(tmp_path, "CLM-2026-001", tool_turns(steps) + [
+        turn(text_block("**Approval.**\n- Invoice: fine.\n- Liability: fine."))])
+    assert plain["checks"]["closing_note_ok"] and plain["closing_note"] == {"sentences": 2, "markdown": []}
+    assert not listed["checks"]["closing_note_ok"] and listed["closing_note"]["markdown"] == ["LIST", "EMPHASIS"]
+    assert plain["deviation"] is None and listed["deviation"] is None  # same result, only the note differs
+    record = evaluation.build_record("dev", "REPLAY", [plain, listed], Limits())
+    assert record["metrics"]["closing_note_format"] == {"x": 1, "n": 2}
+
+
+def test_report_shows_the_closing_note_metric_only_where_it_means_something(tmp_path):
+    evals = tmp_path / "evals"
+    mock = evaluation.run_eval("holdout", "MOCK", runs_dir=tmp_path / "runs", evals_dir=evals)
+    assert mock["metrics"]["closing_note_format"] == {"x": 0, "n": 4}  # the script ends with one fixed sentence
+    case = score(tmp_path / "runs", "CLM-2026-001", tool_turns(oracle_steps("CLM-2026-001")) + [
+        turn(text_block("Approval with 189,00 EUR. The reviewer should check the invoice first."))])
+    replay = evaluation.build_record("dev", "REPLAY", [case], Limits())
+    older = evaluation.build_record("dev", "LIVE", [case], Limits())
+    del older["metrics"]["closing_note_format"]  # records written before the metric existed
+    text = evaluation.write_report([mock, replay, older], tmp_path / "report.md",
+                                   tmp_path / "rca.md").read_text(encoding="utf-8")
+    row = next(line for line in text.splitlines() if line.startswith("| Abschlussnotiz im Format"))
+    assert row.endswith("| – | 1/1 (100 %) | n/a (Skript / script) |")  # dev LIVE, dev REPLAY, holdout MOCK
+    assert "Abschlussnotiz im Format: 1/1 (100 %) (Qualitätskennzahl)." in text
+    assert "Wiedergabe der LIVE-Aufnahmen, keine neuen API-Kosten" in text
+    assert "Replay of the LIVE recordings through the real loop: no new API cost" in text
+
+
+def test_comparison_takes_the_closing_note_of_an_older_live_record_from_its_replay(tmp_path):
+    note = turn(text_block("Approval with 189,00 EUR. The reviewer should check the invoice first."))
+    case = score(tmp_path, "CLM-2026-001", tool_turns(oracle_steps("CLM-2026-001")) + [note])
+    v1_live, v1_replay, v2_live = (evaluation.build_record("dev", mode, [case], Limits()) | {"agent_version": version}
+                                   for mode, version in (("LIVE", "V1"), ("REPLAY", "V1"), ("LIVE", "V2")))
+    del v1_live["metrics"]["closing_note_format"]  # written before the metric existed
+    text = evaluation.write_report([v1_live, v1_replay, v2_live], tmp_path / "report.md",
+                                   tmp_path / "rca.md").read_text(encoding="utf-8")
+    assert "| Abschlussnotiz im Format (2–3 Sätze, kein Markdown) / Closing note in format (2–3 sentences, " \
+           "no Markdown) | 1/1 (100 %) (REPLAY) | 1/1 (100 %) |" in text

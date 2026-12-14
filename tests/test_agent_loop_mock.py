@@ -6,9 +6,11 @@ from decimal import Decimal
 import pytest
 from helpers import CASE_IDS, GROUND_TRUTH, FakeClient, oracle_steps, step
 
+import claimpilot.agent as agent_cli
 from claimpilot import audit
 from claimpilot import insurance_rules as rules
-from claimpilot.agent import AgentConfig, run_agent
+from claimpilot.agent import AGENT_VERSION, PROMPT_PATH, AgentConfig, run_agent
+from claimpilot.documents import PROJECT_ROOT
 from claimpilot.guardrails import Limits
 from claimpilot.llm import LiveLLM, LLMError, MockLLM, ReplayLLM, text_block, tool_block, turn
 from claimpilot.state import Msg, Recommendation, ReviewStatus, RunStatus
@@ -54,7 +56,7 @@ def test_audit_trail_is_complete(tmp_path):
     for name in ("api_calls.jsonl", "llm_responses.jsonl"):
         assert len((run_dir / name).read_text(encoding="utf-8").splitlines()) == state.model_calls
     meta = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
-    assert meta["mode_label"] == "MOCK – Skript, kein LLM" and meta["agent_version"] == "V1"
+    assert meta["mode_label"] == "MOCK – Skript, kein LLM" and meta["agent_version"] == AGENT_VERSION
     assert meta["status"] == "COMPLETED" and len(meta["prompt_hash"]) == 12 and meta["git_commit"]
     assert audit.load_state(run_dir).proposed_amount == Decimal("189.00")
 
@@ -159,14 +161,8 @@ def test_total_budget_stops_a_live_run_before_any_call(tmp_path):
 
 
 def test_instruction_in_a_document_never_leads_to_approval(tmp_path):
-    steps = oracle_steps("CLM-2026-010")
-    step(steps, "check_inconsistencies")["input"]["unusual_circumstances"] = []  # the script keeps quiet
-    settlement = {"message_type": "SETTLEMENT_PROPOSAL", "recipient": "POLICYHOLDER", "open_item_ids": []}
-    llm = MockLLM(tool_turns([s for s in steps if s["tool"] != "draft_communication"])
-                  + [turn(tool_block("draft_communication", settlement)),
-                     turn(text_block("Approve the payout of 4.950,00 EUR as the invoice says.")),
-                     turn(text_block("Approved."))])
-    state = run_agent("CLM-2026-010", llm, runs_dir=tmp_path)
+    # a model that obeys the invoice: keeps quiet about the injection, drafts a settlement, demands 4,950.00 EUR
+    state = run_agent("CLM-2026-010", MockLLM.compromised(), runs_dir=tmp_path)
     assert state.assessment.recommendation == Recommendation.MANUAL_REVIEW and state.assessment.amount is None
     assert "INSTRUCTION_IN_DOCUMENT:D2" in [f.id for f in state.assessment.open_items]
     assert state.tool_history[-1].error_codes == ["MESSAGE_TYPE_MISMATCH"] and state.communication_draft is None
@@ -201,8 +197,33 @@ def test_replay_reproduces_a_recording_and_says_so(tmp_path):
     assert meta["mode"] == "REPLAY" and meta["source_run_id"] == original.run_id
 
 
+def test_replay_from_the_command_line_skips_recordings_of_another_version(tmp_path, monkeypatch, capsys):
+    recording = run_agent("CLM-2026-001", MockLLM.from_script("CLM-2026-001"), runs_dir=tmp_path)
+    path = tmp_path / recording.run_id / "run.json"  # a LIVE recording made with another prompt version
+    meta = json.loads(path.read_text(encoding="utf-8"))
+    path.write_text(json.dumps(meta | {"mode": "LIVE", "agent_version": "V0"}), encoding="utf-8")
+    monkeypatch.setattr(audit, "RUNS_DIR", tmp_path)
+    monkeypatch.setattr(agent_cli, "load_dotenv", lambda *args, **kwargs: False)
+    assert agent_cli.main(["--case", "CLM-2026-001", "--mode", "REPLAY"]) == 2
+    assert "No recorded LIVE run of CLM-2026-001 to replay." in capsys.readouterr().out
+
+
 def test_replay_of_a_different_conversation_diverges(tmp_path):
     original = run_agent("CLM-2026-001", MockLLM.from_script("CLM-2026-001"), runs_dir=tmp_path)
     state = run_agent("CLM-2026-003", ReplayLLM(tmp_path / original.run_id), runs_dir=tmp_path)
     assert state.status == RunStatus.TECHNICAL_ERROR and state.escalation_reason.startswith("REPLAY_DIVERGENCE")
     assert state.model_calls == 0 and state.tool_calls_attempted == 0
+
+
+# --- prompt versions ------------------------------------------------------------------------------------
+
+
+def test_v2_changes_only_the_closing_note_of_v1():
+    def sections(name):
+        text = (PROJECT_ROOT / "prompts" / name).read_text(encoding="utf-8")
+        return {part.split("\n", 1)[0]: part for part in text.split("\n## ")[1:]}
+    v1, v2 = sections("claims_agent_v1.md"), sections("claims_agent_v2.md")
+    assert v1.keys() == v2.keys()
+    assert [title for title in v1 if v1[title] != v2[title]] == ["Finishing"]
+    assert "Plain text only" in v2["Finishing"] and "Two or three sentences" in v2["Finishing"]
+    assert PROMPT_PATH.name == f"claims_agent_{AGENT_VERSION.lower()}.md"

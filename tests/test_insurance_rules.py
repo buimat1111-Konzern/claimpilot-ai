@@ -44,10 +44,21 @@ def test_policy_constants_match_policy_file():
 @pytest.mark.parametrize("text, expected", [
     ("1.150,00", "1150.00"), ("289,00 EUR", "289.00"), ("ca. 250 EUR", "250.00"), ("1150.00", "1150.00"),
     ("189", "189.00"), ("€ 6,90", "6.90"), ("1,150.00", "1150.00"), ("zwei", None), ("", None),
+    ("1.150.000", "1150000.00"), ("289,555", None), ("1.150", None), ("1,150", None), ("ca. 1.150 EUR", None),
 ])
 def test_parse_amount(text, expected):
     result = rules.parse_amount(text)
     assert (None if result is None else str(result)) == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("289,555", True), ("1.150", True), ("1,150 EUR", True), ("€ 12.500", True),
+    ("1.150,00", False), ("1,150.00", False), ("289,55", False), ("1150", False), ("1.150.000", False),
+    ("289,5555", False), ("zwei", False),
+])
+def test_ambiguous_amount_is_recognised(text, expected):
+    """One separator with exactly three digits after it: a thousands separator or a decimal separator?"""
+    assert rules.is_ambiguous_amount(text) is expected
 
 
 def test_find_amounts_ignores_dates_and_counts():

@@ -21,6 +21,12 @@
               "name": "claim_id",
               "value": "CLM-2026-001",
               "type": "string"
+            },
+            {
+              "id": "0c8014af-6700-4092-af16-0016d1528af9",
+              "name": "scenario",
+              "value": "STANDARD",
+              "type": "string"
             }
           ]
         },
@@ -39,6 +45,8 @@
       "parameters": {
         "method": "POST",
         "url": "http://127.0.0.1:8765/demo/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ $json }}",

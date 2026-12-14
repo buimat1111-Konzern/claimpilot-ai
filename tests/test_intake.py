@@ -7,7 +7,9 @@ import pytest
 from pydantic import ValidationError
 
 from claimpilot.documents import list_case_ids, load_case, load_policy
+from claimpilot import insurance_rules as rules
 from claimpilot.intake import (
+    HINT_CLAUSES,
     INTAKE_ID_PATTERN,
     RECEIPT_NOTE,
     SUPPORTED_DOCUMENT_TYPES,
@@ -97,6 +99,36 @@ def test_invalid_amounts(raw):
     assert record.intake_status == IntakeStatus.INVALID
     assert [issue.field for issue in record.validation_errors] == ["reported_amount_eur"]
     assert record.normalized.reported_amount_eur is None
+
+
+@pytest.mark.parametrize("raw", ["289,555", "1.150", "1,150 EUR"])
+def test_ambiguous_amount_is_asked_back_not_guessed(raw):
+    record = check(reported_amount_eur=raw)
+    assert record.intake_status == IntakeStatus.INCOMPLETE
+    assert [(i.field, i.code) for i in record.clarifications] == [("reported_amount_eur", "AMOUNT_AMBIGUOUS")]
+    assert record.normalized.reported_amount_eur is None  # no number is kept
+    assert (record.missing_fields, record.missing_document_categories, record.validation_errors) == ([], [], [])
+    assert "Nicht eindeutig: gemeldeter Schadenbetrag in EUR" in record.summary.de
+    draft = record.follow_up_draft
+    assert "Rückfrage zu Ihren Angaben" in draft.subject
+    assert "Bitte nennen Sie den Betrag mit Cent" in draft.body and "- " not in draft.body  # nothing listed missing
+
+
+def test_ambiguous_amount_next_to_a_missing_document():
+    record = check(reported_amount_eur="289,555", document_types=["SCHADENMELDUNG", "RECHNUNG"])
+    assert record.intake_status == IntakeStatus.INCOMPLETE
+    assert record.summary.de == ("Unvollständig. Es fehlt: Policendaten. Nicht eindeutig: gemeldeter Schadenbetrag "
+                                 "in EUR. Rückfrageentwurf erstellt, nicht versendet.")
+    body = record.follow_up_draft.body
+    assert "- Policendaten" in body and "Bitte nennen Sie den Betrag mit Cent" in body
+    assert "289,555" not in body  # fixed texts only
+
+
+def test_invalid_entry_beats_an_ambiguous_amount():
+    record = check(reported_amount_eur="1.150", damage_date="gestern")
+    assert record.intake_status == IntakeStatus.INVALID
+    assert [i.code for i in record.clarifications] == ["AMOUNT_AMBIGUOUS"]  # still reported
+    assert record.follow_up_draft is None
 
 
 @pytest.mark.parametrize("raw, code", [
@@ -212,3 +244,11 @@ def test_save_record_refuses_a_foreign_id(tmp_path):
     with pytest.raises(ValueError):
         save_record(record, tmp_path)
     assert list(tmp_path.iterdir()) == []
+
+
+def test_every_hint_category_points_to_an_exclusion_of_the_policy():
+    clauses = {clause["id"]: clause for clause in load_policy()["clauses"]}
+    assert HINT_CLAUSES.keys() == rules.TRIPWIRE_LABELS.keys()  # the same categories as the agent's tripwires
+    for clause_id in HINT_CLAUSES.values():
+        assert clauses[clause_id]["title_en"].startswith("Exclusion")
+    assert len(set(HINT_CLAUSES.values())) == len(HINT_CLAUSES)

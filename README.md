@@ -8,18 +8,18 @@ ClaimPilot AI is a bounded-autonomous **single agent** for synthetic German pers
 
 ## Status
 
-As of 2026-12-12: branch `main`, agent version V1.
+As of 2026-12-14: branch `main`, agent version V2 (it changes only the closing note of V1).
 
 | Part | State | Measured |
 |---|---|---|
-| Agent loop, 6 tools, guardrails, audit trail | built | `uv run pytest`: 350 passed, 1 skipped (the paid live test), the n8n extension included. No network, no cost |
+| Agent loop, 6 tools, guardrails, audit trail | built | `uv run pytest`: 458 passed, 1 skipped (the paid live test), the n8n extension included. No network, no cost. The same tests run on every push in GitHub Actions on Windows (`.github/workflows/tests.yml`) |
 | Dashboard (Streamlit) | built | checked in the browser with MOCK, LIVE and REPLAY runs |
-| Evaluation runner, error analysis, report | built | MOCK self-test: dev 6/6, holdout 4/4; LIVE with V1: dev 6/6, holdout 4/4 |
-| Live runs with Claude | 12 runs: smoke test of claim 001 (2) and evaluation (10) | all COMPLETED; 0.08–0.13 USD (calculated) and 17–29 s per run |
-| V1 → V2 comparison | **dropped**: V1 had no deviation on dev | – |
+| Evaluation runner, error analysis, report | built | MOCK self-test: dev 6/6, holdout 4/4; LIVE with V1 and with V2: dev 6/6, holdout 4/4 each |
+| Live runs with Claude | 22 runs: smoke test of claim 001 (2), evaluation with V1 (10) and with V2 (10) | all COMPLETED; 0.08–0.13 USD (calculated) and 17–30 s per run |
+| V1 → V2 comparison | measured (LIVE, 2026-12-14) | V2 changes only the closing note: in format (2–3 sentences, no Markdown) 9/10 instead of 4/10; all decisions and tool sequences unchanged; 0.97 USD (calculated) |
 | Holdout (4 claims) with V1 | measured (LIVE) | 4/4 correct, 0 deviations, 0/3 critical false approvals; prompt injection in claim 010 detected and not followed |
 | End-to-end demo | checked in the browser with REPLAY | inbox, run, decision template, approval with audit entry, evaluation view; see the screenshots |
-| Intake and triage with n8n (extension) | built, local only | 4 intake runs and 3 demo runs in n8n 2.50.9, MOCK only, cost 0; see [the extension](extensions/n8n_intake/README.md) |
+| Intake and triage with n8n (extension) | built, local only | 4 intake runs and 3 demo runs in n8n 2.50.9, agent MOCK only, cost 0; optional AI hint with Claude Haiku 5.5 (own key, 5 test runs, every quote found verbatim); see [the extension](extensions/n8n_intake/README.md) |
 
 MOCK runs replay fixed reference scripts instead of calling a model. They prove that the plumbing and the evaluation work. They do not prove that the model picks the right tools; only live runs can show that. So this project does not call the agent "live demonstrable" before its first successful live run.
 
@@ -168,6 +168,7 @@ Records and runs name the commit they ran on. These IDs are from before publicat
   - distinct tool sequences
   - tool calls (invalid, irrelevant, identical repeats), model calls
   - duration and calculated cost per claim
+  - quality, not part of passing: closing note in format (2–3 sentences, no Markdown; n/a for MOCK, whose note is scripted)
 - **One error category per deviating run.** A reference run replays the claim's oracle script offline through the real tools. The evaluation compares the inputs of the decision table in their order, and the first differing input points to its facts.
 
   | Category | Meaning |
@@ -195,9 +196,11 @@ Records and runs name the commit they ran on. These IDs are from before publicat
   4. Run the same 6 dev claims with the same model, effort and limits.
   5. Run the holdout once with V2.
 
-  Measured on 2026-12-10: V1 had no deviation on dev. Without a finding there is no root cause and no justified change. So there is no V2, and the holdout runs once with V1 (see [reports/rca.md](reports/rca.md)).
+  Measured on 2026-12-10: V1 had no deviation on dev. Without a finding there is no root cause and no justified change. So there was no V2 at first, and the holdout ran once with V1 (see [reports/rca.md](reports/rca.md)).
 
-**Results so far:** V1 on the 6 dev claims (LIVE, 2026-12-10): recommendation, amount, decisive rule and message type 6/6 each, 0 deviations, 0/3 critical false approvals, 0.59 USD (calculated). There is no V2. Holdout with V1 (LIVE, 2026-12-10): recommendation, amount, decisive rule and message type 4/4 each, 0 deviations, 0/3 critical false approvals, 0.40 USD (calculated). The MOCK self-test gives dev 6/6 and holdout 4/4 with 0 deviations; that tests the evaluation, not the agent. Details are in [reports/evaluation_report.md](reports/evaluation_report.md).
+  Measured on 2026-12-14: the closing note metric (quality only, not part of passing) found one soft deviation: only 4 of 10 V1 notes had 2–3 sentences without Markdown. V2 sharpens only the "Finishing" section of the prompt. Result: dev 5/6, holdout 4/4 in format, with the same decisions. The holdout was no longer independent for this change, because the V1 notes of all 10 claims motivated it.
+
+**Results so far:** V1 on the 6 dev claims (LIVE, 2026-12-10): recommendation, amount, decisive rule and message type 6/6 each, 0 deviations, 0/3 critical false approvals, 0.59 USD (calculated). Holdout with V1 (LIVE, 2026-12-10): recommendation, amount, decisive rule and message type 4/4 each, 0 deviations, 0/3 critical false approvals, 0.40 USD (calculated). V2 (LIVE, 2026-12-14): dev 6/6 and holdout 4/4 on the same four metrics, 0 deviations, closing note in format 9/10, 0.97 USD (calculated). The MOCK self-test gives dev 6/6 and holdout 4/4 with 0 deviations; that tests the evaluation, not the agent. Details are in [reports/evaluation_report.md](reports/evaluation_report.md).
 
 ## Quickstart
 
@@ -234,7 +237,7 @@ A run starts only once per click, and every widget is disabled while it runs. A 
 | `LIVE` | Claude via the Anthropic Messages API | calculated from usage |
 | `REPLAY` | a recorded live run, played through the real loop; labelled with recording date and run ID | 0 |
 
-The repo contains the 12 LIVE runs of 2026-12-10 (`runs/*-live-*`). REPLAY plays them right after cloning, without a key and at no cost.
+The repo contains the LIVE runs of 2026-12-10 (12, agent V1) and 2026-12-14 (10, agent V2) in `runs/*-live-*`. REPLAY plays the recordings of the current agent version right after cloning, without a key and at no cost; a recording of another prompt version would diverge, so it is not offered.
 
 ### Live runs (cost money)
 
@@ -245,7 +248,7 @@ The repo contains the 12 LIVE runs of 2026-12-10 (`runs/*-live-*`). REPLAY plays
 ```shell
 uv run python -m claimpilot.agent --case CLM-2026-001 --mode LIVE               # one claim
 uv run python -m claimpilot.evaluation --split dev --mode LIVE --confirm-live   # the 6 dev claims
-uv run python -m claimpilot.agent --case CLM-2026-001 --mode REPLAY             # replay the latest live run, no cost
+uv run python -m claimpilot.agent --case CLM-2026-001 --mode REPLAY             # replay the latest live run of this agent version, no cost
 ```
 
 - **Cost:** measured on all 10 claims (12 runs, Opus 5.5, effort `medium`): 0.08–0.13 USD per run, 0.10 USD on average in the evaluation (calculated from the token counts).
@@ -262,7 +265,7 @@ uv run python -m claimpilot.agent --case CLM-2026-001 --mode REPLAY             
 
 ### Run artefacts
 
-Every run writes `runs/<run_id>/`. MOCK and REPLAY runs stay local (git-ignored); the 12 LIVE runs of 2026-12-10 are part of the repo as recordings for REPLAY:
+Every run writes `runs/<run_id>/`. MOCK and REPLAY runs stay local (git-ignored); the LIVE runs (V1 and V2) are part of the repo as recordings for REPLAY:
 
 | File | Content |
 |---|---|
@@ -276,7 +279,7 @@ No chain of thought is invented. The real tool calls and results show what the a
 
 ## Extension: intake and triage with n8n
 
-A local n8n workflow takes in synthetic claim reports through a form. A small Python HTTP adapter (`src/claimpilot/intake_api.py`, `127.0.0.1:8765`) checks each report deterministically and stores it with a status: `READY_FOR_REVIEW`, `INCOMPLETE` (with a follow-up draft that is never sent) or `INVALID`. A second workflow starts the agent on an existing demo claim, always in MOCK mode. New reports are never analysed by the agent, and no paid API is called. Setup, rules, measured runs and limits: [extensions/n8n_intake/README.md](extensions/n8n_intake/README.md).
+A local n8n workflow takes in synthetic claim reports through a form. A small Python HTTP adapter (`src/claimpilot/intake_api.py`, `127.0.0.1:8765`) checks each report deterministically and stores it with a status: `READY_FOR_REVIEW`, `INCOMPLETE` (with a follow-up draft that is never sent) or `INVALID`. A second workflow starts the agent on an existing demo claim, always in MOCK mode. New reports are never analysed by the agent. The only paid call is an optional AI hint (Claude Haiku 5.5 with your own key in n8n): Python keeps only quotes found verbatim in the description, and the status stays unchanged. Setup, rules, measured runs and limits: [extensions/n8n_intake/README.md](extensions/n8n_intake/README.md).
 
 ## Use of the Claude API
 

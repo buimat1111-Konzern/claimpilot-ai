@@ -30,8 +30,8 @@ from claimpilot.llm import LLMError, LLMResponse, create_llm, fingerprint
 from claimpilot.state import ClaimState, ReviewStatus, RunStatus, ToolCallRecord
 from claimpilot.tools import TOOL_DEFINITIONS, CaseContext, ToolOutcome, execute_tool
 
-AGENT_VERSION = "V1"
-PROMPT_PATH = PROJECT_ROOT / "prompts" / "claims_agent_v1.md"
+AGENT_VERSION = "V2"  # V2 changes only the closing note in "Finishing"; V1 stays in prompts/ for its recordings
+PROMPT_PATH = PROJECT_ROOT / "prompts" / "claims_agent_v2.md"
 MAX_GATE_BLOCKS = 2  # a second blocked completion escalates the run
 EventHandler = Callable[[str, dict[str, Any]], None]
 
@@ -264,7 +264,7 @@ def main(argv: list[str] | None = None) -> int:
                                      description="Run the ClaimPilot agent on one synthetic claim.")
     parser.add_argument("--case", required=True, help="claim ID, e.g. CLM-2026-001")
     parser.add_argument("--mode", choices=["MOCK", "LIVE", "REPLAY"], help="default: CLAIMPILOT_MODE or MOCK")
-    parser.add_argument("--replay-run", help="REPLAY: run ID of the recording (default: latest LIVE run of the case)")
+    parser.add_argument("--replay-run", help="REPLAY: run ID of the recording (default: latest LIVE run of the case and agent version)")
     args = parser.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -276,7 +276,8 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     replay_dir = None
     if mode == "REPLAY":
-        recorded = [r["run_id"] for r in audit.find_runs(claim_id=args.case, mode="LIVE")]
+        recorded = [r["run_id"] for r in audit.find_runs(audit.RUNS_DIR, claim_id=args.case, mode="LIVE")
+                    if r.get("agent_version") == AGENT_VERSION]  # another prompt would diverge at once
         run_id = args.replay_run or (recorded[-1] if recorded else None)
         if run_id is None:
             print(f"No recorded LIVE run of {args.case} to replay.")

@@ -135,6 +135,8 @@ def _derive(spec: FactSpec, value: str, quote: str) -> tuple[str | None, str | N
         ok = parsed is not None and parsed in rules.find_dates(quote)
         return (parsed.isoformat(), None) if ok else (None, "VALUE_NOT_IN_QUOTE")
     if spec.kind == "AMOUNT":
+        if rules.is_ambiguous_amount(value):
+            return None, "AMOUNT_AMBIGUOUS"
         amount = rules.parse_amount(value)
         ok = amount is not None and amount in rules.find_amounts(quote)
         return (str(amount), None) if ok else (None, "VALUE_NOT_IN_QUOTE")
@@ -181,6 +183,9 @@ def _verify(tool: str, key: str, spec: FactSpec, value: str, doc_id: str, quote:
     if code == "SCHEMA_INVALID":
         return verdict(code, f"{squash(value)!r} is not allowed for {key}; allowed: {', '.join(sorted(spec.allowed))}.",
                        page=page)
+    if code == "AMOUNT_AMBIGUOUS":
+        return verdict(code, f"{squash(value)!r} is ambiguous (thousands or decimal separator); "
+                             "give the amount with cents as printed, e.g. 1.150,00.", page=page)
     if code:
         return verdict(code, f"The value {squash(value)!r} does not follow from the quote.", page=page)
     return verdict(canonical=canonical, page=page)

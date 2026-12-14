@@ -3,6 +3,8 @@
 .env.*
 !.env.example
 .streamlit/secrets.toml
+# Token between n8n and the local intake adapter (created by the adapter at its first start)
+.adapter_token
 
 # Python / tooling
 .venv/

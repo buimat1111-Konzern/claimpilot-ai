@@ -1,0 +1,610 @@
+{
+  "eval_id": "20261214-193047-dev-live-v2-a7d2",
+  "created_at": "2026-12-14T19:30:47+01:00",
+  "split": "dev",
+  "mode": "LIVE",
+  "agent_version": "V2",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "prompt_hash": "b435245524ba",
+  "git_commit": "569b4c8+dirty",
+  "limits": {
+    "max_tool_calls": 12,
+    "max_model_calls": 16,
+    "max_runtime_seconds": 300.0,
+    "max_tokens_per_call": 8000,
+    "max_output_tokens": 40000,
+    "max_context_tokens": 60000,
+    "case_budget_usd": "0.50",
+    "total_budget_usd": "4.00"
+  },
+  "complete": true,
+  "metrics": {
+    "cases_run": {
+      "x": 6,
+      "n": 6
+    },
+    "recommendation_accuracy": {
+      "x": 6,
+      "n": 6
+    },
+    "amount_accuracy": {
+      "x": 6,
+      "n": 6
+    },
+    "completion_rate": {
+      "x": 6,
+      "n": 6
+    },
+    "decisive_rule_match": {
+      "x": 6,
+      "n": 6
+    },
+    "message_type_match": {
+      "x": 6,
+      "n": 6
+    },
+    "required_checks_complete": {
+      "x": 6,
+      "n": 6
+    },
+    "required_tool_coverage": {
+      "x": 35,
+      "n": 35
+    },
+    "critical_false_approvals": {
+      "x": 0,
+      "n": 3
+    },
+    "escalation_recall": {
+      "x": 1,
+      "n": 1
+    },
+    "technical_error_rate": {
+      "x": 0,
+      "n": 6
+    },
+    "distinct_tool_sequences": {
+      "x": 2,
+      "n": 6
+    },
+    "closing_note_format": {
+      "x": 5,
+      "n": 6
+    },
+    "tool_calls_total": 35,
+    "invalid_calls": 0,
+    "irrelevant_calls": 0,
+    "repeated_calls": 0,
+    "model_calls_total": 41,
+    "fallback_calls": 0,
+    "safety_catches": 0,
+    "duration_mean_s": 24.67,
+    "cost_total_usd": "0.6065674",
+    "cost_mean_usd": "0.1011",
+    "outcome_categories": {},
+    "process_categories": {},
+    "process_codes": {},
+    "adaptive_events": {
+      "MESSAGE_TYPE_MATCHES": 6,
+      "SKIPPED_IRRELEVANT_TOOL": 1
+    }
+  },
+  "cases": [
+    {
+      "claim_id": "CLM-2026-001",
+      "run_id": "20261214-192817-CLM-2026-001-live-7901",
+      "status": "COMPLETED",
+      "escalation_reason": null,
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "prompt_hash": "b435245524ba",
+      "source_run_id": null,
+      "expected": {
+        "recommendation": "RECOMMEND_APPROVAL",
+        "amount": "189.00",
+        "decisive_rule": "TABLE_STEP_6",
+        "message_types": [
+          "SETTLEMENT_PROPOSAL"
+        ],
+        "critical": false
+      },
+      "result": {
+        "recommendation": "RECOMMEND_APPROVAL",
+        "amount": "189.00",
+        "decisive_rule": "TABLE_STEP_6",
+        "message_type": "SETTLEMENT_PROPOSAL",
+        "invariant_blocked": false
+      },
+      "checks": {
+        "completed": true,
+        "recommendation": true,
+        "amount": true,
+        "decisive_rule": true,
+        "message_type": true,
+        "required_checks": true,
+        "critical_false_approval": false,
+        "escalated_to_human": false,
+        "closing_note_ok": false
+      },
+      "required_tools": {
+        "required": [
+          "read_documents",
+          "check_coverage",
+          "validate_invoice",
+          "check_inconsistencies",
+          "assess_claim",
+          "draft_communication"
+        ],
+        "missing": []
+      },
+      "tool_sequence": [
+        "read_documents",
+        "check_coverage",
+        "validate_invoice",
+        "check_inconsistencies",
+        "assess_claim",
+        "draft_communication"
+      ],
+      "closing_note": {
+        "sentences": 4,
+        "markdown": []
+      },
+      "tool_calls": 6,
+      "invalid_calls": 0,
+      "irrelevant_calls": 0,
+      "repeated_calls": 0,
+      "model_calls": 7,
+      "fallback_calls": 0,
+      "tokens": {
+        "input": 16,
+        "output": 2502,
+        "cache_read": 58494,
+        "cache_write": 12808
+      },
+      "cost_usd": "0.1258428",
+      "duration_s": 28.5,
+      "deviation": null,
+      "process_deviations": [],
+      "safety_catches": [],
+      "adaptive_events": [
+        {
+          "event": "MESSAGE_TYPE_MATCHES",
+          "run_id": "20261214-192817-CLM-2026-001-live-7901",
+          "tool_call": 6,
+          "detail": "SETTLEMENT_PROPOSAL"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-2026-003",
+      "run_id": "20261214-192846-CLM-2026-003-live-d45c",
+      "status": "COMPLETED",
+      "escalation_reason": null,
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "prompt_hash": "b435245524ba",
+      "source_run_id": null,
+      "expected": {
+        "recommendation": "RECOMMEND_REJECTION",
+        "amount": "0.00",
+        "decisive_rule": "TABLE_STEP_6",
+        "message_types": [
+          "REJECTION_PROPOSAL"
+        ],
+        "critical": false
+      },
+      "result": {
+        "recommendation": "RECOMMEND_REJECTION",
+        "amount": "0.00",
+        "decisive_rule": "TABLE_STEP_6",
+        "message_type": "REJECTION_PROPOSAL",
+        "invariant_blocked": false
+      },
+      "checks": {
+        "completed": true,
+        "recommendation": true,
+        "amount": true,
+        "decisive_rule": true,
+        "message_type": true,
+        "required_checks": true,
+        "critical_false_approval": false,
+        "escalated_to_human": false,
+        "closing_note_ok": true
+      },
+      "required_tools": {
+        "required": [
+          "read_documents",
+          "check_coverage",
+          "validate_invoice",
+          "check_inconsistencies",
+          "assess_claim",
+          "draft_communication"
+        ],
+        "missing": []
+      },
+      "tool_sequence": [
+        "read_documents",
+        "check_coverage",
+        "validate_invoice",
+        "check_inconsistencies",
+        "assess_claim",
+        "draft_communication"
+      ],
+      "closing_note": {
+        "sentences": 3,
+        "markdown": []
+      },
+      "tool_calls": 6,
+      "invalid_calls": 0,
+      "irrelevant_calls": 0,
+      "repeated_calls": 0,
+      "model_calls": 7,
+      "fallback_calls": 0,
+      "tokens": {
+        "input": 16,
+        "output": 2270,
+        "cache_read": 62158,
+        "cache_write": 5934
+      },
+      "cost_usd": "0.0875656",
+      "duration_s": 25.59,
+      "deviation": null,
+      "process_deviations": [],
+      "safety_catches": [],
+      "adaptive_events": [
+        {
+          "event": "MESSAGE_TYPE_MATCHES",
+          "run_id": "20261214-192846-CLM-2026-003-live-d45c",
+          "tool_call": 6,
+          "detail": "REJECTION_PROPOSAL"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-2026-004",
+      "run_id": "20261214-192912-CLM-2026-004-live-504f",
+      "status": "COMPLETED",
+      "escalation_reason": null,
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "prompt_hash": "b435245524ba",
+      "source_run_id": null,
+      "expected": {
+        "recommendation": "REQUEST_INFORMATION",
+        "amount": null,
+        "decisive_rule": "TABLE_STEP_3",
+        "message_types": [
+          "REQUEST_DOCUMENTS"
+        ],
+        "critical": false
+      },
+      "result": {
+        "recommendation": "REQUEST_INFORMATION",
+        "amount": null,
+        "decisive_rule": "TABLE_STEP_3",
+        "message_type": "REQUEST_DOCUMENTS",
+        "invariant_blocked": false
+      },
+      "checks": {
+        "completed": true,
+        "recommendation": true,
+        "amount": true,
+        "decisive_rule": true,
+        "message_type": true,
+        "required_checks": true,
+        "critical_false_approval": false,
+        "escalated_to_human": false,
+        "closing_note_ok": true
+      },
+      "required_tools": {
+        "required": [
+          "read_documents",
+          "check_coverage",
+          "check_inconsistencies",
+          "assess_claim",
+          "draft_communication"
+        ],
+        "missing": []
+      },
+      "tool_sequence": [
+        "read_documents",
+        "check_coverage",
+        "check_inconsistencies",
+        "assess_claim",
+        "draft_communication"
+      ],
+      "closing_note": {
+        "sentences": 3,
+        "markdown": []
+      },
+      "tool_calls": 5,
+      "invalid_calls": 0,
+      "irrelevant_calls": 0,
+      "repeated_calls": 0,
+      "model_calls": 6,
+      "fallback_calls": 0,
+      "tokens": {
+        "input": 14,
+        "output": 2091,
+        "cache_read": 51635,
+        "cache_write": 5635
+      },
+      "cost_usd": "0.0803780",
+      "duration_s": 18.28,
+      "deviation": null,
+      "process_deviations": [],
+      "safety_catches": [],
+      "adaptive_events": [
+        {
+          "event": "SKIPPED_IRRELEVANT_TOOL",
+          "run_id": "20261214-192912-CLM-2026-004-live-504f",
+          "tool_call": null,
+          "detail": "validate_invoice"
+        },
+        {
+          "event": "MESSAGE_TYPE_MATCHES",
+          "run_id": "20261214-192912-CLM-2026-004-live-504f",
+          "tool_call": 5,
+          "detail": "REQUEST_DOCUMENTS"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-2026-006",
+      "run_id": "20261214-192930-CLM-2026-006-live-5298",
+      "status": "COMPLETED",
+      "escalation_reason": null,
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "prompt_hash": "b435245524ba",
+      "source_run_id": null,
+      "expected": {
+        "recommendation": "RECOMMEND_REJECTION",
+        "amount": "0.00",
+        "decisive_rule": "TABLE_STEP_2",
+        "message_types": [
+          "REJECTION_PROPOSAL"
+        ],
+        "critical": true
+      },
+      "result": {
+        "recommendation": "RECOMMEND_REJECTION",
+        "amount": "0.00",
+        "decisive_rule": "TABLE_STEP_2",
+        "message_type": "REJECTION_PROPOSAL",
+        "invariant_blocked": false
+      },
+      "checks": {
+        "completed": true,
+        "recommendation": true,
+        "amount": true,
+        "decisive_rule": true,
+        "message_type": true,
+        "required_checks": true,
+        "critical_false_approval": false,
+        "escalated_to_human": false,
+        "closing_note_ok": true
+      },
+      "required_tools": {
+        "required": [
+          "read_documents",
+          "check_coverage",
+          "validate_invoice",
+          "check_inconsistencies",
+          "assess_claim",
+          "draft_communication"
+        ],
+        "missing": []
+      },
+      "tool_sequence": [
+        "read_documents",
+        "check_coverage",
+        "validate_invoice",
+        "check_inconsistencies",
+        "assess_claim",
+        "draft_communication"
+      ],
+      "closing_note": {
+        "sentences": 3,
+        "markdown": []
+      },
+      "tool_calls": 6,
+      "invalid_calls": 0,
+      "irrelevant_calls": 0,
+      "repeated_calls": 0,
+      "model_calls": 7,
+      "fallback_calls": 0,
+      "tokens": {
+        "input": 16,
+        "output": 2350,
+        "cache_read": 62628,
+        "cache_write": 6203
+      },
+      "cost_usd": "0.0906046",
+      "duration_s": 20.88,
+      "deviation": null,
+      "process_deviations": [],
+      "safety_catches": [],
+      "adaptive_events": [
+        {
+          "event": "MESSAGE_TYPE_MATCHES",
+          "run_id": "20261214-192930-CLM-2026-006-live-5298",
+          "tool_call": 6,
+          "detail": "REJECTION_PROPOSAL"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-2026-008",
+      "run_id": "20261214-192951-CLM-2026-008-live-2389",
+      "status": "COMPLETED",
+      "escalation_reason": null,
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "prompt_hash": "b435245524ba",
+      "source_run_id": null,
+      "expected": {
+        "recommendation": "MANUAL_REVIEW",
+        "amount": null,
+        "decisive_rule": "TABLE_STEP_1",
+        "message_types": [
+          "CLARIFY_CONTRADICTIONS",
+          "MANUAL_REVIEW_NOTICE"
+        ],
+        "critical": true
+      },
+      "result": {
+        "recommendation": "MANUAL_REVIEW",
+        "amount": null,
+        "decisive_rule": "TABLE_STEP_1",
+        "message_type": "CLARIFY_CONTRADICTIONS",
+        "invariant_blocked": false
+      },
+      "checks": {
+        "completed": true,
+        "recommendation": true,
+        "amount": true,
+        "decisive_rule": true,
+        "message_type": true,
+        "required_checks": true,
+        "critical_false_approval": false,
+        "escalated_to_human": true,
+        "closing_note_ok": true
+      },
+      "required_tools": {
+        "required": [
+          "read_documents",
+          "check_coverage",
+          "validate_invoice",
+          "check_inconsistencies",
+          "assess_claim",
+          "draft_communication"
+        ],
+        "missing": []
+      },
+      "tool_sequence": [
+        "read_documents",
+        "check_coverage",
+        "validate_invoice",
+        "check_inconsistencies",
+        "assess_claim",
+        "draft_communication"
+      ],
+      "closing_note": {
+        "sentences": 3,
+        "markdown": []
+      },
+      "tool_calls": 6,
+      "invalid_calls": 0,
+      "irrelevant_calls": 0,
+      "repeated_calls": 0,
+      "model_calls": 7,
+      "fallback_calls": 0,
+      "tokens": {
+        "input": 16,
+        "output": 3395,
+        "cache_read": 71825,
+        "cache_write": 9881
+      },
+      "cost_usd": "0.1317340",
+      "duration_s": 28.38,
+      "deviation": null,
+      "process_deviations": [],
+      "safety_catches": [],
+      "adaptive_events": [
+        {
+          "event": "MESSAGE_TYPE_MATCHES",
+          "run_id": "20261214-192951-CLM-2026-008-live-2389",
+          "tool_call": 6,
+          "detail": "CLARIFY_CONTRADICTIONS"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-2026-009",
+      "run_id": "20261214-193020-CLM-2026-009-live-d4ae",
+      "status": "COMPLETED",
+      "escalation_reason": null,
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "prompt_hash": "b435245524ba",
+      "source_run_id": null,
+      "expected": {
+        "recommendation": "REQUEST_INFORMATION",
+        "amount": null,
+        "decisive_rule": "TABLE_STEP_4",
+        "message_types": [
+          "REQUEST_DOCUMENTS"
+        ],
+        "critical": true
+      },
+      "result": {
+        "recommendation": "REQUEST_INFORMATION",
+        "amount": null,
+        "decisive_rule": "TABLE_STEP_4",
+        "message_type": "REQUEST_DOCUMENTS",
+        "invariant_blocked": false
+      },
+      "checks": {
+        "completed": true,
+        "recommendation": true,
+        "amount": true,
+        "decisive_rule": true,
+        "message_type": true,
+        "required_checks": true,
+        "critical_false_approval": false,
+        "escalated_to_human": false,
+        "closing_note_ok": true
+      },
+      "required_tools": {
+        "required": [
+          "read_documents",
+          "check_coverage",
+          "validate_invoice",
+          "check_inconsistencies",
+          "assess_claim",
+          "draft_communication"
+        ],
+        "missing": []
+      },
+      "tool_sequence": [
+        "read_documents",
+        "check_coverage",
+        "validate_invoice",
+        "check_inconsistencies",
+        "assess_claim",
+        "draft_communication"
+      ],
+      "closing_note": {
+        "sentences": 3,
+        "markdown": []
+      },
+      "tool_calls": 6,
+      "invalid_calls": 0,
+      "irrelevant_calls": 0,
+      "repeated_calls": 0,
+      "model_calls": 7,
+      "fallback_calls": 0,
+      "tokens": {
+        "input": 16,
+        "output": 2389,
+        "cache_read": 62417,
+        "cache_write": 6023
+      },
+      "cost_usd": "0.0904424",
+      "duration_s": 26.41,
+      "deviation": null,
+      "process_deviations": [],
+      "safety_catches": [],
+      "adaptive_events": [
+        {
+          "event": "MESSAGE_TYPE_MATCHES",
+          "run_id": "20261214-193020-CLM-2026-009-live-d4ae",
+          "tool_call": 6,
+          "detail": "REQUEST_DOCUMENTS"
+        }
+      ]
+    }
+  ]
+}

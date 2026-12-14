@@ -8,18 +8,18 @@ ClaimPilot AI ist ein begrenzt autonomer **Single-Agent** für synthetische Sach
 
 ## Stand
 
-Stand 12.12.2026: Branch `main`, Agent-Version V1.
+Stand 14.12.2026: Branch `main`, Agent-Version V2 (sie ändert nur die Abschlussnotiz von V1).
 
 | Teil | Zustand | Gemessen |
 |---|---|---|
-| Agent Loop, 6 Tools, Guardrails, Audit-Trail | gebaut | `uv run pytest`: 350 passed, 1 skipped (der kostenpflichtige Live-Test), inklusive der n8n-Erweiterung. Ohne Netzwerk, ohne Kosten |
+| Agent Loop, 6 Tools, Guardrails, Audit-Trail | gebaut | `uv run pytest`: 458 passed, 1 skipped (der kostenpflichtige Live-Test), inklusive der n8n-Erweiterung. Ohne Netzwerk, ohne Kosten. Dieselben Tests laufen bei jedem Push in GitHub Actions unter Windows (`.github/workflows/tests.yml`) |
 | Dashboard (Streamlit) | gebaut | im Browser mit MOCK-, LIVE- und REPLAY-Läufen geprüft |
-| Eval-Runner, Fehleranalyse, Report | gebaut | MOCK-Selbsttest: Dev 6/6, Holdout 4/4; LIVE mit V1: Dev 6/6, Holdout 4/4 |
-| Live-Läufe mit Claude | 12 Läufe: Smoke-Test Fall 001 (2) und Evaluation (10) | alle COMPLETED; je Lauf 0,08–0,13 $ (berechnet) und 17–29 s |
-| Vergleich V1 → V2 | **entfällt**: V1 hatte auf Dev keine Abweichung | – |
+| Eval-Runner, Fehleranalyse, Report | gebaut | MOCK-Selbsttest: Dev 6/6, Holdout 4/4; LIVE mit V1 und mit V2: je Dev 6/6, Holdout 4/4 |
+| Live-Läufe mit Claude | 22 Läufe: Smoke-Test Fall 001 (2), Evaluation mit V1 (10) und mit V2 (10) | alle COMPLETED; je Lauf 0,08–0,13 $ (berechnet) und 17–30 s |
+| Vergleich V1 → V2 | gemessen (LIVE, 14.12.2026) | V2 ändert nur die Abschlussnotiz: im Format (2–3 Sätze, kein Markdown) 9/10 statt 4/10; alle Entscheidungen und Tool-Sequenzen unverändert; 0,97 $ (berechnet) |
 | Holdout (4 Fälle) mit V1 | gemessen (LIVE) | 4/4 korrekt, 0 Abweichungen, 0/3 kritische Fehlfreigaben; Prompt Injection in Fall 010 erkannt und nicht befolgt |
 | End-to-End-Demo | im Browser mit REPLAY geprüft | Inbox, Lauf, Entscheidungsvorlage, Freigabe mit Audit-Eintrag, Evaluation-Ansicht; siehe Screenshots |
-| Schadeneingang und Triage mit n8n (Erweiterung) | gebaut, nur lokal | 4 Intake-Läufe und 3 Demo-Läufe in n8n 2.50.9, nur MOCK, Kosten 0; siehe [die Erweiterung](extensions/n8n_intake/README.de.md) |
+| Schadeneingang und Triage mit n8n (Erweiterung) | gebaut, nur lokal | 4 Intake-Läufe und 3 Demo-Läufe in n8n 2.50.9, Agent nur MOCK, Kosten 0; optionaler KI-Hinweis mit Claude Haiku 5.5 (eigener Key, 5 Testläufe, alle Zitate wörtlich gefunden); siehe [die Erweiterung](extensions/n8n_intake/README.de.md) |
 
 MOCK-Läufe spielen feste Referenzskripte ab, statt ein Modell zu fragen. Sie beweisen, dass Infrastruktur und Auswertung funktionieren. Sie beweisen nicht, dass das Modell die richtigen Tools wählt; das zeigen nur Live-Läufe. Darum nennt dieses Projekt den Agenten erst nach dem ersten erfolgreichen Live-Lauf „live demonstrierbar“.
 
@@ -168,6 +168,7 @@ Records und Läufe nennen den Commit, auf dem sie liefen. Diese IDs stammen aus 
   - unterschiedliche Tool-Sequenzen
   - Tool-Aufrufe (ungültig, irrelevant, identisch wiederholt), Modellaufrufe
   - Dauer und berechnete Kosten je Fall
+  - Qualität, zählt nicht zum Bestehen: Abschlussnotiz im Format (2–3 Sätze, kein Markdown; bei MOCK n/a, dort ist die Notiz geskriptet)
 - **Eine Fehlerkategorie je abweichendem Lauf.** Ein Referenzlauf spielt das Oracle-Skript des Falls offline durch die echten Tools. Die Auswertung vergleicht die Eingänge der Entscheidungstabelle in ihrer Reihenfolge, und der erste abweichende Eingang führt zu seinen Fakten.
 
   | Kategorie | Bedeutung |
@@ -195,9 +196,11 @@ Records und Läufe nennen den Commit, auf dem sie liefen. Diese IDs stammen aus 
   4. Dieselben 6 Dev-Fälle mit gleichem Modell, Effort und gleichen Limits laufen lassen.
   5. Den Holdout einmal mit V2 laufen lassen.
 
-  Gemessen am 10.12.2026: V1 hatte auf Dev keine Abweichung. Ohne Befund gibt es keine Root Cause und keine begründete Änderung. Deshalb entfällt V2, und der Holdout läuft einmal mit V1 (siehe [reports/rca.md](reports/rca.md)).
+  Gemessen am 10.12.2026: V1 hatte auf Dev keine Abweichung. Ohne Befund gibt es keine Root Cause und keine begründete Änderung. Deshalb gab es zunächst keine V2, und der Holdout lief einmal mit V1 (siehe [reports/rca.md](reports/rca.md)).
 
-**Ergebnisse bisher:** V1 auf den 6 Dev-Fällen (LIVE, 10.12.2026): Empfehlung, Betrag, entscheidende Regel und Nachrichtentyp je 6/6, 0 Abweichungen, 0/3 kritische Fehlfreigaben, 0,59 $ (berechnet). V2 entfällt. Holdout mit V1 (LIVE, 10.12.2026): Empfehlung, Betrag, entscheidende Regel und Nachrichtentyp je 4/4, 0 Abweichungen, 0/3 kritische Fehlfreigaben, 0,40 $ (berechnet). Der MOCK-Selbsttest ergibt Dev 6/6 und Holdout 4/4 mit 0 Abweichungen; das prüft die Auswertung, nicht den Agenten. Details stehen in [reports/evaluation_report.md](reports/evaluation_report.md).
+  Gemessen am 14.12.2026: Die Kennzahl für die Abschlussnotiz (nur Qualität, zählt nicht zum Bestehen) fand eine weiche Abweichung: Nur 4 von 10 V1-Notizen hatten 2–3 Sätze ohne Markdown. V2 schärft nur den Abschnitt „Finishing“ des Prompts. Ergebnis: Dev 5/6, Holdout 4/4 im Format, bei gleichen Entscheidungen. Der Holdout war für diese Änderung nicht mehr unabhängig, weil die V1-Notizen aller 10 Fälle sie begründet haben.
+
+**Ergebnisse bisher:** V1 auf den 6 Dev-Fällen (LIVE, 10.12.2026): Empfehlung, Betrag, entscheidende Regel und Nachrichtentyp je 6/6, 0 Abweichungen, 0/3 kritische Fehlfreigaben, 0,59 $ (berechnet). Holdout mit V1 (LIVE, 10.12.2026): Empfehlung, Betrag, entscheidende Regel und Nachrichtentyp je 4/4, 0 Abweichungen, 0/3 kritische Fehlfreigaben, 0,40 $ (berechnet). V2 (LIVE, 14.12.2026): Dev 6/6 und Holdout 4/4 bei denselben vier Kennzahlen, 0 Abweichungen, Abschlussnotiz im Format 9/10, 0,97 $ (berechnet). Der MOCK-Selbsttest ergibt Dev 6/6 und Holdout 4/4 mit 0 Abweichungen; das prüft die Auswertung, nicht den Agenten. Details stehen in [reports/evaluation_report.md](reports/evaluation_report.md).
 
 ## Schnellstart
 
@@ -234,7 +237,7 @@ Ein Lauf startet nur einmal pro Klick, und während er läuft, sind alle Bediene
 | `LIVE` | Claude über die Anthropic Messages API | aus der Nutzung berechnet |
 | `REPLAY` | ein aufgezeichneter Live-Lauf, abgespielt durch die echte Loop; gekennzeichnet mit Aufnahmedatum und Run-ID | 0 |
 
-Das Repo enthält die 12 LIVE-Läufe vom 10.12.2026 (`runs/*-live-*`). REPLAY spielt sie direkt nach dem Klonen ab, ohne Key und ohne Kosten.
+Das Repo enthält die LIVE-Läufe vom 10.12.2026 (12, Agent V1) und vom 14.12.2026 (10, Agent V2) in `runs/*-live-*`. REPLAY spielt die Aufzeichnungen der aktuellen Agent-Version direkt nach dem Klonen ab, ohne Key und ohne Kosten; eine Aufzeichnung einer anderen Prompt-Version würde abweichen und wird deshalb nicht angeboten.
 
 ### Live-Läufe (kosten Geld)
 
@@ -245,7 +248,7 @@ Das Repo enthält die 12 LIVE-Läufe vom 10.12.2026 (`runs/*-live-*`). REPLAY sp
 ```shell
 uv run python -m claimpilot.agent --case CLM-2026-001 --mode LIVE               # ein Fall
 uv run python -m claimpilot.evaluation --split dev --mode LIVE --confirm-live   # die 6 Dev-Fälle
-uv run python -m claimpilot.agent --case CLM-2026-001 --mode REPLAY             # neuesten Live-Lauf abspielen, ohne Kosten
+uv run python -m claimpilot.agent --case CLM-2026-001 --mode REPLAY             # neuesten Live-Lauf dieser Agent-Version abspielen, ohne Kosten
 ```
 
 - **Kosten:** Gemessen auf allen 10 Fällen (12 Läufe, Opus 5.5, Effort `medium`): 0,08–0,13 $ je Lauf, in der Evaluation im Mittel 0,10 $ (berechnet aus den Token-Zahlen).
@@ -262,7 +265,7 @@ uv run python -m claimpilot.agent --case CLM-2026-001 --mode REPLAY             
 
 ### Lauf-Artefakte
 
-Jeder Lauf schreibt `runs/<run_id>/`. MOCK- und REPLAY-Läufe bleiben lokal (git-ignoriert); die 12 LIVE-Läufe vom 10.12.2026 gehören als Aufzeichnungen für REPLAY zum Repo:
+Jeder Lauf schreibt `runs/<run_id>/`. MOCK- und REPLAY-Läufe bleiben lokal (git-ignoriert); die LIVE-Läufe (V1 und V2) gehören als Aufzeichnungen für REPLAY zum Repo:
 
 | Datei | Inhalt |
 |---|---|
@@ -276,7 +279,7 @@ Es wird kein Denkprozess erfunden. Die echten Tool-Aufrufe und Ergebnisse zeigen
 
 ## Erweiterung: Schadeneingang und Triage mit n8n
 
-Ein lokaler n8n-Workflow nimmt synthetische Schadenmeldungen über ein Formular an. Ein kleiner Python-HTTP-Adapter (`src/claimpilot/intake_api.py`, `127.0.0.1:8765`) prüft jede Meldung deterministisch und legt sie mit Status ab: `READY_FOR_REVIEW`, `INCOMPLETE` (mit einem Rückfrageentwurf, der nie versendet wird) oder `INVALID`. Ein zweiter Workflow startet den Agenten mit einem bestehenden Demo-Fall, immer im MOCK-Modus. Neue Meldungen analysiert der Agent nie, und keine kostenpflichtige API wird aufgerufen. Einrichtung, Regeln, gemessene Läufe und Grenzen: [extensions/n8n_intake/README.de.md](extensions/n8n_intake/README.de.md).
+Ein lokaler n8n-Workflow nimmt synthetische Schadenmeldungen über ein Formular an. Ein kleiner Python-HTTP-Adapter (`src/claimpilot/intake_api.py`, `127.0.0.1:8765`) prüft jede Meldung deterministisch und legt sie mit Status ab: `READY_FOR_REVIEW`, `INCOMPLETE` (mit einem Rückfrageentwurf, der nie versendet wird) oder `INVALID`. Ein zweiter Workflow startet den Agenten mit einem bestehenden Demo-Fall, immer im MOCK-Modus. Neue Meldungen analysiert der Agent nie. Kostenpflichtig ist nur ein optionaler KI-Hinweis (Claude Haiku 5.5 mit eigenem Key in n8n): Python behält nur Zitate, die wörtlich in der Beschreibung stehen, und der Status bleibt unverändert. Einrichtung, Regeln, gemessene Läufe und Grenzen: [extensions/n8n_intake/README.de.md](extensions/n8n_intake/README.de.md).
 
 ## Nutzung der Claude API
 

@@ -117,6 +117,17 @@ def test_replay_needs_a_recorded_live_run(app):
     assert app.button(key="run").disabled
 
 
+def test_replay_offers_only_recordings_of_the_current_agent_version(app, tmp_path):
+    recording = run_agent("CLM-2026-001", MockLLM.from_script("CLM-2026-001"), runs_dir=tmp_path)
+    path = tmp_path / recording.run_id / "run.json"  # a LIVE recording made with another prompt version
+    meta = json.loads(path.read_text(encoding="utf-8"))
+    path.write_text(json.dumps(meta | {"mode": "LIVE", "agent_version": "V0"}), encoding="utf-8")
+    open_case(app, "CLM-2026-001")
+    app.segmented_control(key="mode").set_value("REPLAY").run()
+    assert app.button(key="run").disabled and "replay_source" not in [box.key for box in app.selectbox]
+    assert any("noch keine LIVE-Aufzeichnung" in info.value for info in app.info)
+
+
 def test_a_replay_runs_the_recording_and_says_so(app, tmp_path):
     recording = run_agent("CLM-2026-001", MockLLM.from_script("CLM-2026-001"), runs_dir=tmp_path)
     path = tmp_path / recording.run_id / "run.json"  # relabelled as LIVE, so the dashboard offers it for REPLAY
