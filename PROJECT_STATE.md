@@ -13,7 +13,7 @@ Stand: 14.12.2026 · Branch `main` · Agent-Version: V2 (Prompt `prompts/claims_
 | 5 | Evaluation V1 → V2 auf 6 Dev-Fällen, Holdout mit 4 Fällen (kostenpflichtig) | erledigt (10.12.2026: V1 LIVE auf Dev 6/6 und Holdout 4/4, keine Abweichung; V2 entfällt mangels Befund. Nachtrag 14.12.2026: V2 für die Abschlussnotiz, siehe Härtung 1.3b) |
 | 6 | End-to-End-Demo, README DE/EN, Demo-Skript (kostenpflichtig, falls LIVE) | erledigt bis auf die Probe mit Stoppuhr (10.12.2026: End-to-End-Demo mit REPLAY im Browser geprüft, ohne Kosten) |
 | Erweiterung A | Schadeneingang und Triage mit n8n: Intake-Prüfung in Python, lokaler HTTP-Adapter, zwei n8n-Workflows (nur MOCK, ohne Kosten) | erledigt (12.12.2026, Abschnitt „Erweiterung A“) |
-| Härtung Stufe 1 | Sechs kleine Maßnahmen gegen bekannte Grenzen: mehrdeutige Beträge, Token für den Adapter, ungetestete n8n-Zweige, Kennzahl für die Abschlussnotiz, KI-Hinweis im Intake, CI | in Arbeit (ab 14.12.2026, Abschnitt „Härtung Stufe 1“) |
+| Härtung Stufe 1 | Sechs kleine Maßnahmen gegen bekannte Grenzen: mehrdeutige Beträge, Token für den Adapter, ungetestete n8n-Zweige, Kennzahl für die Abschlussnotiz, KI-Hinweis im Intake, CI | erledigt (14.12.2026, Commit `db9e2d4`, Abschnitt „Härtung Stufe 1“) |
 
 ## Gemessene Ergebnisse
 
@@ -309,9 +309,9 @@ Sechs kleine Maßnahmen gegen bekannte Grenzen, jede einzeln geprüft und freige
 - **Kosten (berechnet):** Dev 0,6066 $, Holdout 0,3644 $, zusammen 0,9710 $ (Schätzung vorher etwa 1,00 $). LIVE seit Projektbeginn: 2,2121 $.
 - **REPLAY der V2-Aufnahmen (0 $):** Dev 6/6, Holdout 4/4, keine `REPLAY_DIVERGENCE`; die Kommandozeile spielt 001 aus der V2-Aufnahme ab.
 - **Entscheidung:** V2 bleibt aktiv, weil sich keine Entscheidung geändert hat (Regel aus dem Plan). Grenze: Der Holdout war für V2 nicht mehr unabhängig, weil die V1-Notizen aller 10 Fälle die Änderung begründet haben.
-- **Repo:** Die 10 neuen LIVE-Läufe (`runs/20261214-19*-live-*`) kommen mit dem nächsten Commit als Aufnahmen dazu; geprüft ohne API-Key. V1-Prompt und V1-Aufnahmen bleiben.
+- **Repo:** Die 10 neuen LIVE-Läufe (`runs/20261214-19*-live-*`) sind seit Commit `db9e2d4` als Aufnahmen im Repo; geprüft ohne API-Key. V1-Prompt und V1-Aufnahmen bleiben.
 - **Tests:** `uv run pytest` ergibt **426 passed, 1 skipped** (+4: V2 ändert nur „Finishing“, Dashboard und Kommandozeile bieten keine fremde Version zum REPLAY an, Vergleich zeigt die Notiz-Kennzahl).
-- **Grenze:** Das Dashboard zeigt die Notiz-Kennzahl noch nicht, nur der Bericht. Git-Tag `agent-v2` fehlt noch; er gehört zum Commit.
+- **Grenze:** Das Dashboard zeigt die Notiz-Kennzahl noch nicht, nur der Bericht. Git-Tag `agent-v2` zeigt auf Commit `db9e2d4`.
 
 **KI-Hinweis im Intake mit Claude Haiku 5.5 (14.12.2026, eigener Key des Nutzers):**
 - **Ablauf:** Ein zweiter Zweig am Erfolgs-Ausgang von „An ClaimPilot prüfen“, unterhalb des Switch: „Beschreibung vorhanden?“ → n8n-Herstellerknoten „Anthropic → Message a model“ (`claude-haiku-5-5`, höchstens 2.000 Tokens, keine Sampling-Optionen, keine Tools) → `POST /intakes/hints` mit `intake_id`, `model` und der Rohantwort. Bei `executionOrder: v1` läuft der höhere Zweig zuerst, also erst die Endseite. Fehler beider Knoten enden still in „KI-Hinweis übersprungen“.
@@ -337,7 +337,8 @@ Sechs kleine Maßnahmen gegen bekannte Grenzen, jede einzeln geprüft und freige
 - **Datei:** `.github/workflows/tests.yml`. Läuft bei jedem Push und Pull Request auf `windows-latest`, wie die Entwicklung; nur Leserechte (`contents: read`), keine Secrets, höchstens 15 Minuten.
 - **Schritte:** Zeilenenden unverändert lassen (`core.autocrlf false`); `actions/checkout` v7.0.1 ohne gespeicherte Zugangsdaten; `astral-sh/setup-uv` v10.4.2 mit uv 0.13.13 wie lokal; `uv sync --locked`; `uv run pytest`. Beide Actions sind auf ihren Commit-SHA festgelegt, nicht auf einen verschiebbaren Tag.
 - **Vorher geprüft:** `uv lock --check` ist aktuell. In einer Kopie nur der Dateien, die ins Repo gehören (ohne `.env`, `.adapter_token`, `intake/`, lokale Läufe und lokale Dokumente), ergibt `pytest` **458 passed, 1 skipped**, wie im Projektordner. Der Live-Test bleibt ohne `CLAIMPILOT_RUN_LIVE_TESTS=1` übersprungen.
-- **Erster Lauf auf GitHub:** steht aus; er braucht Commit und Push.
+- **Erste Läufe auf GitHub (14.12.2026, Commit `db9e2d4`):** beide grün (`success`): einer für den Push auf `main`, einer für den Tag `agent-v2`. Lauf auf `main`: Job 2:03 min, davon `uv sync --locked` 4 s und `uv run pytest` 91 s. Die Testzahl steht im Log des Laufs; die API gibt das Log ohne Anmeldung nicht heraus (HTTP 403), darum steht hier nur der Status.
+- **Fund:** Auch der Push eines Tags startet einen Lauf, weil `on: push` keinen Filter hat. Harmlos und für ein öffentliches Repo kostenlos; ließe sich auf Branches begrenzen.
 - **Grenze:** nur Windows (Entscheidung vom 14.12.2026), nicht geprüft unter Linux oder macOS.
 
 ## Umgebung
@@ -385,3 +386,4 @@ Details: `data/ground_truth/expected.json`. Herleitung: `docs/MASTER_PLAN.md`.
 - [x] Härtung 1.3a: Kennzahl für die Abschlussnotiz, V1-Basis im REPLAY 3/6 Dev, 1/4 Holdout (14.12.2026)
 - [x] Härtung 1.3b: Prompt V2, LIVE 9/10 Notizen im Format, Entscheidungen unverändert, 0,97 $ (14.12.2026)
 - [x] Härtung 1.4: KI-Hinweis im Intake mit Claude Haiku 5.5, 5 echte n8n-Läufe, alle Zitate wörtlich, Status unverändert (14.12.2026)
+- [x] Härtung 1.6: Tests bei jedem Push in GitHub Actions unter Windows, erste Läufe grün (14.12.2026)
